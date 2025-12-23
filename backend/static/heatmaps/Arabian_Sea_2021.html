@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_67dacff74f2876c22f5904ae74a2d5a0 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/iso8601-js-period@0.2.1/iso8601.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-timedimension@1.1.1/dist/leaflet.timedimension.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/default.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-timedimension@1.1.1/dist/leaflet.timedimension.control.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_67dacff74f2876c22f5904ae74a2d5a0" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_67dacff74f2876c22f5904ae74a2d5a0 = L.map(
+                "map_67dacff74f2876c22f5904ae74a2d5a0",
+                {
+                    center: [15.0, 60.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_67dacff74f2876c22f5904ae74a2d5a0);
+
+            
+
+        
+    
+            var tile_layer_3c504df7fac790e4ac79b5048336703e = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3c504df7fac790e4ac79b5048336703e.addTo(map_67dacff74f2876c22f5904ae74a2d5a0);
+        
+    
+            L.Control.TimeDimensionCustom = L.Control.TimeDimension.extend({
+                _getDisplayDateFormat: function(date){
+                    var newdate = new moment(date);
+                    console.log(newdate)
+                    return newdate.format("YYYY");
+                }
+            });
+            map_67dacff74f2876c22f5904ae74a2d5a0.timeDimension = L.timeDimension(
+                {
+                    period: "P1Y",
+                }
+            );
+            var timeDimensionControl = new L.Control.TimeDimensionCustom(
+                {
+  "position": "bottomleft",
+  "minSpeed": 0.1,
+  "maxSpeed": 10,
+  "autoPlay": false,
+  "loopButton": false,
+  "timeSliderDragUpdate": true,
+  "speedSlider": true,
+  "playerOptions": {
+  "transitionTime": 200,
+  "loop": false,
+  "startOver": true,
+},
+}
+            );
+            map_67dacff74f2876c22f5904ae74a2d5a0.addControl(this.timeDimensionControl);
+
+            var geoJsonLayer = L.geoJson({"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 5.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 5.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 5.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 5.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 5.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 5.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 9.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 9.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 9.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 9.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 9.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 9.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 13.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 13.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 13.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 13.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 13.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 13.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 17.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 17.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 17.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 17.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 17.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 17.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 21.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 21.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 21.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 21.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 21.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 21.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 25.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 25.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 25.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 25.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 25.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 25.0]}, "properties": {"time": "2019-01-01", "popup": "Year: 2019<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 5.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 5.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 5.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 5.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 5.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 5.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 9.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 9.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 9.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 9.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 9.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 9.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 13.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 13.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 13.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 13.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 13.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 13.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 17.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 17.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 17.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 17.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 17.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 17.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 21.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 21.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 21.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 21.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 21.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 21.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 25.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 25.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 25.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 25.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 25.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 25.0]}, "properties": {"time": "2020-01-01", "popup": "Year: 2020<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 5.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 5.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 5.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 5.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 5.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 5.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 9.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 9.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 9.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 9.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 9.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 9.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 13.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 13.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 13.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 13.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 13.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 13.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 17.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 17.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 17.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 17.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 17.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 17.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 21.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 21.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 21.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 21.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 21.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 21.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 25.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 25.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 25.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 25.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 25.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 25.0]}, "properties": {"time": "2021-01-01", "popup": "Year: 2021<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 5.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 5.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 5.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 5.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 5.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 5.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 9.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 9.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 9.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 9.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 9.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 9.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 13.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 13.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 13.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 13.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 13.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 13.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 17.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 17.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 17.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 17.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 17.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 17.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 21.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 21.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 21.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 21.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 21.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 21.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 25.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 25.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 25.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 25.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 25.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 25.0]}, "properties": {"time": "2022-01-01", "popup": "Year: 2022<br>Severity: Very Low", "icon": "circle", "iconstyle": {"fillColor": "#16a34a", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 5.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 5.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 5.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 5.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 5.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 5.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 9.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 9.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 9.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 9.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 9.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 9.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 13.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 13.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 13.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 13.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 13.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 13.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 17.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 17.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 17.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 17.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 17.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 17.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 21.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Extreme", "icon": "circle", "iconstyle": {"fillColor": "#dc2626", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 21.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 21.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 21.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 21.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 21.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Low", "icon": "circle", "iconstyle": {"fillColor": "#84cc16", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [50.0, 25.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.0, 25.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [60.0, 25.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [65.0, 25.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [70.0, 25.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: Medium", "icon": "circle", "iconstyle": {"fillColor": "#facc15", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [75.0, 25.0]}, "properties": {"time": "2023-01-01", "popup": "Year: 2023<br>Severity: High", "icon": "circle", "iconstyle": {"fillColor": "#fb923c", "fillOpacity": 0.85, "stroke": "true", "radius": 10}}}]}, {
+                    pointToLayer: function (feature, latLng) {
+                        if (feature.properties.icon == 'marker') {
+                            if(feature.properties.iconstyle){
+                                return new L.Marker(latLng, {
+                                    icon: L.icon(feature.properties.iconstyle)});
+                            }
+                            //else
+                            return new L.Marker(latLng);
+                        }
+                        if (feature.properties.icon == 'circle') {
+                            if (feature.properties.iconstyle) {
+                                return new L.circleMarker(latLng, feature.properties.iconstyle)
+                                };
+                            //else
+                            return new L.circleMarker(latLng);
+                        }
+                        //else
+
+                        return new L.Marker(latLng);
+                    },
+                    style: function (feature) {
+                        return feature.properties.style;
+                    },
+                    onEachFeature: function(feature, layer) {
+                        if (feature.properties.popup) {
+                        layer.bindPopup(feature.properties.popup);
+                        }
+                        if (feature.properties.tooltip) {
+                        layer.bindTooltip(feature.properties.tooltip);
+                        }
+                    }
+                })
+
+            var timestamped_geo_json_f1dd526ffa8a417b5f4b8d57a9afebb2 = L.timeDimension.layer.geoJson(
+                geoJsonLayer,
+                {
+                    updateTimeDimension: true,
+                    addlastPoint: true,
+                    duration: undefined,
+                }
+            ).addTo(map_67dacff74f2876c22f5904ae74a2d5a0);
+        
+    
+            var feature_group_43d976e8744912107afa29b1a02e6f5d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_625aa8fcf559ae9dc371d072aade7600 = L.heatLayer(
+                [[5.0, 50.0, 0.5032569291074509], [5.0, 55.0, 0.59047664941255], [5.0, 60.0, 0.682575992351844], [5.0, 65.0, 0.3483387798557278], [5.0, 70.0, 0.3374344520995344], [5.0, 75.0, 0.3451483925215837], [9.0, 50.0, 0.3722008019890637], [9.0, 55.0, 0.37656639803243397], [9.0, 60.0, 0.4386990656833109], [9.0, 65.0, 0.5060825187618533], [9.0, 70.0, 0.8001917539253899], [9.0, 75.0, 0.5355987764793128], [13.0, 50.0, 0.26765927172904275], [13.0, 55.0, 0.6699709976991624], [13.0, 60.0, 0.7516534602391864], [13.0, 65.0, 0.7666773166489782], [13.0, 70.0, 0.6849064594029652], [13.0, 75.0, 0.46840924741562384], [17.0, 50.0, 0.5573459126401457], [17.0, 55.0, 0.8164223473542667], [17.0, 60.0, 0.4325624967055593], [17.0, 65.0, 0.44839719732153654], [17.0, 70.0, 0.5083926791070178], [17.0, 75.0, 0.6691265237688945], [21.0, 50.0, 0.610750557156859], [21.0, 55.0, 0.5654976031318499], [21.0, 60.0, 0.4172729481032157], [21.0, 65.0, 0.4767657779290056], [21.0, 70.0, 0.51564917292096], [21.0, 75.0, 0.7208688843345934], [25.0, 50.0, 0.36262157890119273], [25.0, 55.0, 0.1790853952525991], [25.0, 60.0, 0.2677858461254088], [25.0, 65.0, 0.31925120699069826], [25.0, 70.0, 0.8143065227374335], [25.0, 75.0, 0.700023273116369]],
+                {
+  "minOpacity": 0.35,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 22,
+}
+            );
+        
+    
+            heat_map_625aa8fcf559ae9dc371d072aade7600.addTo(feature_group_43d976e8744912107afa29b1a02e6f5d);
+        
+    
+            feature_group_43d976e8744912107afa29b1a02e6f5d.addTo(map_67dacff74f2876c22f5904ae74a2d5a0);
+        
+    
+            var feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c78b78daed5ffdc4420fddd2bdf81fab = L.circleMarker(
+                [5.0, 50.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_10bf4dd63bd9f65e69f99e6c2234c84f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_39c0e966c921df047c755ffb07a7d402 = $(`<div id="html_39c0e966c921df047c755ffb07a7d402" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.503             </div>`)[0];
+                popup_10bf4dd63bd9f65e69f99e6c2234c84f.setContent(html_39c0e966c921df047c755ffb07a7d402);
+            
+        
+
+        circle_marker_c78b78daed5ffdc4420fddd2bdf81fab.bindPopup(popup_10bf4dd63bd9f65e69f99e6c2234c84f)
+        ;
+
+        
+    
+    
+            var circle_marker_5537836831c4f87fc254c107572abfb8 = L.circleMarker(
+                [5.0, 55.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_974d24f380b0d832f65f687e636294f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38086ba1b81952b2c692ab4eb5662ec4 = $(`<div id="html_38086ba1b81952b2c692ab4eb5662ec4" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.590             </div>`)[0];
+                popup_974d24f380b0d832f65f687e636294f4.setContent(html_38086ba1b81952b2c692ab4eb5662ec4);
+            
+        
+
+        circle_marker_5537836831c4f87fc254c107572abfb8.bindPopup(popup_974d24f380b0d832f65f687e636294f4)
+        ;
+
+        
+    
+    
+            var circle_marker_27ad37562bcec51cd2ed61f9892b5b45 = L.circleMarker(
+                [5.0, 60.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_01ab1e2ecc916e175fc1cca586cf693b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5a6a70a5b1959c6db0558026cfe3d03 = $(`<div id="html_e5a6a70a5b1959c6db0558026cfe3d03" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.683             </div>`)[0];
+                popup_01ab1e2ecc916e175fc1cca586cf693b.setContent(html_e5a6a70a5b1959c6db0558026cfe3d03);
+            
+        
+
+        circle_marker_27ad37562bcec51cd2ed61f9892b5b45.bindPopup(popup_01ab1e2ecc916e175fc1cca586cf693b)
+        ;
+
+        
+    
+    
+            var circle_marker_70a1b0a697e843913e1ac250118e28b6 = L.circleMarker(
+                [5.0, 65.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_cde79ce3cf21356766a3745d92327a77 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_419c7e8f67ac6f4a4ffb3ef81e817864 = $(`<div id="html_419c7e8f67ac6f4a4ffb3ef81e817864" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.348             </div>`)[0];
+                popup_cde79ce3cf21356766a3745d92327a77.setContent(html_419c7e8f67ac6f4a4ffb3ef81e817864);
+            
+        
+
+        circle_marker_70a1b0a697e843913e1ac250118e28b6.bindPopup(popup_cde79ce3cf21356766a3745d92327a77)
+        ;
+
+        
+    
+    
+            var circle_marker_e67a9ce652e0721c3b65e8ba702b0441 = L.circleMarker(
+                [5.0, 70.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_b3e12173d34eab0baad90ce3fd9fc56b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0bcd2866b8b811d738bdbc8034ea5ba = $(`<div id="html_a0bcd2866b8b811d738bdbc8034ea5ba" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.337             </div>`)[0];
+                popup_b3e12173d34eab0baad90ce3fd9fc56b.setContent(html_a0bcd2866b8b811d738bdbc8034ea5ba);
+            
+        
+
+        circle_marker_e67a9ce652e0721c3b65e8ba702b0441.bindPopup(popup_b3e12173d34eab0baad90ce3fd9fc56b)
+        ;
+
+        
+    
+    
+            var circle_marker_6e3522b2cedc09a0f05f4a8b4d53f0ba = L.circleMarker(
+                [5.0, 75.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_41138dd1f2b17b0d0ca842698efdb68a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f09686112110facf1081074306be2921 = $(`<div id="html_f09686112110facf1081074306be2921" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.345             </div>`)[0];
+                popup_41138dd1f2b17b0d0ca842698efdb68a.setContent(html_f09686112110facf1081074306be2921);
+            
+        
+
+        circle_marker_6e3522b2cedc09a0f05f4a8b4d53f0ba.bindPopup(popup_41138dd1f2b17b0d0ca842698efdb68a)
+        ;
+
+        
+    
+    
+            var circle_marker_e580f8b231e3a9e88fb5e308e561857b = L.circleMarker(
+                [9.0, 50.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_f8b70a57f768e7c842c2aeac5799b16b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_920656ac7d4ef35c3e2df27e1bf54ed3 = $(`<div id="html_920656ac7d4ef35c3e2df27e1bf54ed3" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.372             </div>`)[0];
+                popup_f8b70a57f768e7c842c2aeac5799b16b.setContent(html_920656ac7d4ef35c3e2df27e1bf54ed3);
+            
+        
+
+        circle_marker_e580f8b231e3a9e88fb5e308e561857b.bindPopup(popup_f8b70a57f768e7c842c2aeac5799b16b)
+        ;
+
+        
+    
+    
+            var circle_marker_5b8f64bb553e801058c9a988240e760f = L.circleMarker(
+                [9.0, 55.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_e8df37f183da5333d9e83f0d016cf7fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f431a40fd5f4e60e6b058114e82e7953 = $(`<div id="html_f431a40fd5f4e60e6b058114e82e7953" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.377             </div>`)[0];
+                popup_e8df37f183da5333d9e83f0d016cf7fd.setContent(html_f431a40fd5f4e60e6b058114e82e7953);
+            
+        
+
+        circle_marker_5b8f64bb553e801058c9a988240e760f.bindPopup(popup_e8df37f183da5333d9e83f0d016cf7fd)
+        ;
+
+        
+    
+    
+            var circle_marker_7ed598539ea90b89d9ca65824f10bac9 = L.circleMarker(
+                [9.0, 60.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_096aafb485042ef72cd093d6b45835d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc7a902b2dc720c8035ef39f9b5344dc = $(`<div id="html_bc7a902b2dc720c8035ef39f9b5344dc" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.439             </div>`)[0];
+                popup_096aafb485042ef72cd093d6b45835d6.setContent(html_bc7a902b2dc720c8035ef39f9b5344dc);
+            
+        
+
+        circle_marker_7ed598539ea90b89d9ca65824f10bac9.bindPopup(popup_096aafb485042ef72cd093d6b45835d6)
+        ;
+
+        
+    
+    
+            var circle_marker_4194a6c41d2c18eda62c280229ea7c04 = L.circleMarker(
+                [9.0, 65.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_8404dcdd86298b365b9c6a28b3f360a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67f3bea4a5723d8274610a2dbbc191c3 = $(`<div id="html_67f3bea4a5723d8274610a2dbbc191c3" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.506             </div>`)[0];
+                popup_8404dcdd86298b365b9c6a28b3f360a5.setContent(html_67f3bea4a5723d8274610a2dbbc191c3);
+            
+        
+
+        circle_marker_4194a6c41d2c18eda62c280229ea7c04.bindPopup(popup_8404dcdd86298b365b9c6a28b3f360a5)
+        ;
+
+        
+    
+    
+            var circle_marker_8bf261904ebd662f95e9efb3980d115a = L.circleMarker(
+                [9.0, 70.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_8a9c76fff40ea35ef2b5eca3df8cedab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70cc28c0d3024020a2307a3772631f4a = $(`<div id="html_70cc28c0d3024020a2307a3772631f4a" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Extreme<br>             <b>Severity Index:</b> 0.800             </div>`)[0];
+                popup_8a9c76fff40ea35ef2b5eca3df8cedab.setContent(html_70cc28c0d3024020a2307a3772631f4a);
+            
+        
+
+        circle_marker_8bf261904ebd662f95e9efb3980d115a.bindPopup(popup_8a9c76fff40ea35ef2b5eca3df8cedab)
+        ;
+
+        
+    
+    
+            var circle_marker_013d340a7f1cb60eb10a772543712e7a = L.circleMarker(
+                [9.0, 75.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_866e059ff47c93766d13dc291377bf36 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e45e36b06cf687dbc92a199d0320c35a = $(`<div id="html_e45e36b06cf687dbc92a199d0320c35a" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.536             </div>`)[0];
+                popup_866e059ff47c93766d13dc291377bf36.setContent(html_e45e36b06cf687dbc92a199d0320c35a);
+            
+        
+
+        circle_marker_013d340a7f1cb60eb10a772543712e7a.bindPopup(popup_866e059ff47c93766d13dc291377bf36)
+        ;
+
+        
+    
+    
+            var circle_marker_c9667c3b263e7804679991bcd7534dda = L.circleMarker(
+                [13.0, 50.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_68f2dcc75256999a5d6f1350f637c81f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_73bb40e279d926725f9a7f293f946046 = $(`<div id="html_73bb40e279d926725f9a7f293f946046" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.268             </div>`)[0];
+                popup_68f2dcc75256999a5d6f1350f637c81f.setContent(html_73bb40e279d926725f9a7f293f946046);
+            
+        
+
+        circle_marker_c9667c3b263e7804679991bcd7534dda.bindPopup(popup_68f2dcc75256999a5d6f1350f637c81f)
+        ;
+
+        
+    
+    
+            var circle_marker_ded5387c473e1eabf4833ad7e88bddf2 = L.circleMarker(
+                [13.0, 55.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_5148ad754e4896828035a26d86102afb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f72a8f1a017daf0d5821c6c97d45ec8 = $(`<div id="html_0f72a8f1a017daf0d5821c6c97d45ec8" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.670             </div>`)[0];
+                popup_5148ad754e4896828035a26d86102afb.setContent(html_0f72a8f1a017daf0d5821c6c97d45ec8);
+            
+        
+
+        circle_marker_ded5387c473e1eabf4833ad7e88bddf2.bindPopup(popup_5148ad754e4896828035a26d86102afb)
+        ;
+
+        
+    
+    
+            var circle_marker_9c4a1e780413a3c175dc6efc7e4d08c2 = L.circleMarker(
+                [13.0, 60.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_3b70c8789388339b9ce4cbde30392c0a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5c08ac38878c364ad883442e5deb492 = $(`<div id="html_a5c08ac38878c364ad883442e5deb492" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.752             </div>`)[0];
+                popup_3b70c8789388339b9ce4cbde30392c0a.setContent(html_a5c08ac38878c364ad883442e5deb492);
+            
+        
+
+        circle_marker_9c4a1e780413a3c175dc6efc7e4d08c2.bindPopup(popup_3b70c8789388339b9ce4cbde30392c0a)
+        ;
+
+        
+    
+    
+            var circle_marker_40fe85255e258abbd92d01c61022f20f = L.circleMarker(
+                [13.0, 65.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_d787439d77e35dfc85c7ef076fb27f86 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_504b2815fa403ba4cdfb3880edb20e67 = $(`<div id="html_504b2815fa403ba4cdfb3880edb20e67" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.767             </div>`)[0];
+                popup_d787439d77e35dfc85c7ef076fb27f86.setContent(html_504b2815fa403ba4cdfb3880edb20e67);
+            
+        
+
+        circle_marker_40fe85255e258abbd92d01c61022f20f.bindPopup(popup_d787439d77e35dfc85c7ef076fb27f86)
+        ;
+
+        
+    
+    
+            var circle_marker_fd7b3cfce8a4248369f806b9eb0cebf7 = L.circleMarker(
+                [13.0, 70.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_e795c1e7333928bb333d8630752b5a8f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89960d601aeadad4a7b8c3764b3b7e29 = $(`<div id="html_89960d601aeadad4a7b8c3764b3b7e29" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.685             </div>`)[0];
+                popup_e795c1e7333928bb333d8630752b5a8f.setContent(html_89960d601aeadad4a7b8c3764b3b7e29);
+            
+        
+
+        circle_marker_fd7b3cfce8a4248369f806b9eb0cebf7.bindPopup(popup_e795c1e7333928bb333d8630752b5a8f)
+        ;
+
+        
+    
+    
+            var circle_marker_e8753a0ee36d6256c5e72752ceba739f = L.circleMarker(
+                [13.0, 75.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_f20d9212c16b99b4b685f5b155fff8c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b253cfbfc81b2a2f03d8a429a04d8af = $(`<div id="html_0b253cfbfc81b2a2f03d8a429a04d8af" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.468             </div>`)[0];
+                popup_f20d9212c16b99b4b685f5b155fff8c2.setContent(html_0b253cfbfc81b2a2f03d8a429a04d8af);
+            
+        
+
+        circle_marker_e8753a0ee36d6256c5e72752ceba739f.bindPopup(popup_f20d9212c16b99b4b685f5b155fff8c2)
+        ;
+
+        
+    
+    
+            var circle_marker_693f0e1406899c1f81bd68428070d352 = L.circleMarker(
+                [17.0, 50.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_dc6d9e7a017704f748b0392b52cbd58e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b50d4bc8659de35c2b62a6a4eeddf686 = $(`<div id="html_b50d4bc8659de35c2b62a6a4eeddf686" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.557             </div>`)[0];
+                popup_dc6d9e7a017704f748b0392b52cbd58e.setContent(html_b50d4bc8659de35c2b62a6a4eeddf686);
+            
+        
+
+        circle_marker_693f0e1406899c1f81bd68428070d352.bindPopup(popup_dc6d9e7a017704f748b0392b52cbd58e)
+        ;
+
+        
+    
+    
+            var circle_marker_825fad695983f773ec26325417961247 = L.circleMarker(
+                [17.0, 55.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_2c88317c75a0077e11424331b72d4693 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3adee511ca95544f5841c5dfdd7706f4 = $(`<div id="html_3adee511ca95544f5841c5dfdd7706f4" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Extreme<br>             <b>Severity Index:</b> 0.816             </div>`)[0];
+                popup_2c88317c75a0077e11424331b72d4693.setContent(html_3adee511ca95544f5841c5dfdd7706f4);
+            
+        
+
+        circle_marker_825fad695983f773ec26325417961247.bindPopup(popup_2c88317c75a0077e11424331b72d4693)
+        ;
+
+        
+    
+    
+            var circle_marker_b7abe168da47380a7e29820223b261bc = L.circleMarker(
+                [17.0, 60.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_a39bc941fe1d5560f646c3803f579929 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_91672b8c850d37b4c355219243bf4cfe = $(`<div id="html_91672b8c850d37b4c355219243bf4cfe" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.433             </div>`)[0];
+                popup_a39bc941fe1d5560f646c3803f579929.setContent(html_91672b8c850d37b4c355219243bf4cfe);
+            
+        
+
+        circle_marker_b7abe168da47380a7e29820223b261bc.bindPopup(popup_a39bc941fe1d5560f646c3803f579929)
+        ;
+
+        
+    
+    
+            var circle_marker_3520530f11555ffdb2d34c6edffc7186 = L.circleMarker(
+                [17.0, 65.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_704cc126b821b0889ddf9f474a20eaef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_090e8e2e3b9e80730a80c85301f6adc9 = $(`<div id="html_090e8e2e3b9e80730a80c85301f6adc9" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.448             </div>`)[0];
+                popup_704cc126b821b0889ddf9f474a20eaef.setContent(html_090e8e2e3b9e80730a80c85301f6adc9);
+            
+        
+
+        circle_marker_3520530f11555ffdb2d34c6edffc7186.bindPopup(popup_704cc126b821b0889ddf9f474a20eaef)
+        ;
+
+        
+    
+    
+            var circle_marker_a625c7c30be53c082a6cc659b1bc56c5 = L.circleMarker(
+                [17.0, 70.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_bb4aa827026a28e130f9eaa2996e08a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8c9eadaa5993617d34ce506ba7c8dd45 = $(`<div id="html_8c9eadaa5993617d34ce506ba7c8dd45" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.508             </div>`)[0];
+                popup_bb4aa827026a28e130f9eaa2996e08a0.setContent(html_8c9eadaa5993617d34ce506ba7c8dd45);
+            
+        
+
+        circle_marker_a625c7c30be53c082a6cc659b1bc56c5.bindPopup(popup_bb4aa827026a28e130f9eaa2996e08a0)
+        ;
+
+        
+    
+    
+            var circle_marker_e10896152a152dafa896670c6fd56c3c = L.circleMarker(
+                [17.0, 75.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_40f7a9124107ccdb019480b3ad2e5f84 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45a085d94b29f2367ca7d55e34bade09 = $(`<div id="html_45a085d94b29f2367ca7d55e34bade09" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.669             </div>`)[0];
+                popup_40f7a9124107ccdb019480b3ad2e5f84.setContent(html_45a085d94b29f2367ca7d55e34bade09);
+            
+        
+
+        circle_marker_e10896152a152dafa896670c6fd56c3c.bindPopup(popup_40f7a9124107ccdb019480b3ad2e5f84)
+        ;
+
+        
+    
+    
+            var circle_marker_a9093340ca1c5ab3a7c3e3418f04c2c5 = L.circleMarker(
+                [21.0, 50.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_4cc8bfc4cf8d5d5f1400740f2a690492 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d4a780b93a01d318ce623890da08243c = $(`<div id="html_d4a780b93a01d318ce623890da08243c" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.611             </div>`)[0];
+                popup_4cc8bfc4cf8d5d5f1400740f2a690492.setContent(html_d4a780b93a01d318ce623890da08243c);
+            
+        
+
+        circle_marker_a9093340ca1c5ab3a7c3e3418f04c2c5.bindPopup(popup_4cc8bfc4cf8d5d5f1400740f2a690492)
+        ;
+
+        
+    
+    
+            var circle_marker_6c1f7db8d3438afaa2b0dcb844e38988 = L.circleMarker(
+                [21.0, 55.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_b513bdfc2bfe006decc2b045e7ad2399 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5a17b39cca1ba7499f6c2e058c97b60 = $(`<div id="html_a5a17b39cca1ba7499f6c2e058c97b60" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.565             </div>`)[0];
+                popup_b513bdfc2bfe006decc2b045e7ad2399.setContent(html_a5a17b39cca1ba7499f6c2e058c97b60);
+            
+        
+
+        circle_marker_6c1f7db8d3438afaa2b0dcb844e38988.bindPopup(popup_b513bdfc2bfe006decc2b045e7ad2399)
+        ;
+
+        
+    
+    
+            var circle_marker_00aacac956fe04df69ca2d0e95d7406f = L.circleMarker(
+                [21.0, 60.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_cbe0504818249bca9e88847c1f8b9b0d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d2dd5b272437de817114189057a0eca = $(`<div id="html_8d2dd5b272437de817114189057a0eca" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.417             </div>`)[0];
+                popup_cbe0504818249bca9e88847c1f8b9b0d.setContent(html_8d2dd5b272437de817114189057a0eca);
+            
+        
+
+        circle_marker_00aacac956fe04df69ca2d0e95d7406f.bindPopup(popup_cbe0504818249bca9e88847c1f8b9b0d)
+        ;
+
+        
+    
+    
+            var circle_marker_5785c846bbceccc7238f13978ec1ee16 = L.circleMarker(
+                [21.0, 65.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_8b0468ef07bb3ffdce2f833e41e52755 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f3371db4cd6e89a5d675f5db6e94a0d = $(`<div id="html_5f3371db4cd6e89a5d675f5db6e94a0d" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.477             </div>`)[0];
+                popup_8b0468ef07bb3ffdce2f833e41e52755.setContent(html_5f3371db4cd6e89a5d675f5db6e94a0d);
+            
+        
+
+        circle_marker_5785c846bbceccc7238f13978ec1ee16.bindPopup(popup_8b0468ef07bb3ffdce2f833e41e52755)
+        ;
+
+        
+    
+    
+            var circle_marker_8e0a0be5ff24b002a70abb48744f9281 = L.circleMarker(
+                [21.0, 70.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#facc15", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_f9a56ba9989377f42f0ef92eac39b4ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a8d5527b035cefbb4ff7bebfd5c47a2a = $(`<div id="html_a8d5527b035cefbb4ff7bebfd5c47a2a" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Medium<br>             <b>Severity Index:</b> 0.516             </div>`)[0];
+                popup_f9a56ba9989377f42f0ef92eac39b4ac.setContent(html_a8d5527b035cefbb4ff7bebfd5c47a2a);
+            
+        
+
+        circle_marker_8e0a0be5ff24b002a70abb48744f9281.bindPopup(popup_f9a56ba9989377f42f0ef92eac39b4ac)
+        ;
+
+        
+    
+    
+            var circle_marker_afb973ea7b5566d3ca0f2a5a9cf1279f = L.circleMarker(
+                [21.0, 75.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_32a39d2ab39e2925c6c113f2b88897ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bd212ef492a3ee235c864ec87e145b08 = $(`<div id="html_bd212ef492a3ee235c864ec87e145b08" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.721             </div>`)[0];
+                popup_32a39d2ab39e2925c6c113f2b88897ff.setContent(html_bd212ef492a3ee235c864ec87e145b08);
+            
+        
+
+        circle_marker_afb973ea7b5566d3ca0f2a5a9cf1279f.bindPopup(popup_32a39d2ab39e2925c6c113f2b88897ff)
+        ;
+
+        
+    
+    
+            var circle_marker_e43078197a642bb59fc4c1cc00529077 = L.circleMarker(
+                [25.0, 50.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_081af66150261982611bf802ddd1bd80 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c484be6349423f8f8730ab00b02bc073 = $(`<div id="html_c484be6349423f8f8730ab00b02bc073" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.363             </div>`)[0];
+                popup_081af66150261982611bf802ddd1bd80.setContent(html_c484be6349423f8f8730ab00b02bc073);
+            
+        
+
+        circle_marker_e43078197a642bb59fc4c1cc00529077.bindPopup(popup_081af66150261982611bf802ddd1bd80)
+        ;
+
+        
+    
+    
+            var circle_marker_4292f9cee2484e05916625377582223e = L.circleMarker(
+                [25.0, 55.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_f2f14f3eaeb51815d8bd0404d437c7f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_922a9b9a63f759ff4d414119aba55b38 = $(`<div id="html_922a9b9a63f759ff4d414119aba55b38" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Very Low<br>             <b>Severity Index:</b> 0.179             </div>`)[0];
+                popup_f2f14f3eaeb51815d8bd0404d437c7f0.setContent(html_922a9b9a63f759ff4d414119aba55b38);
+            
+        
+
+        circle_marker_4292f9cee2484e05916625377582223e.bindPopup(popup_f2f14f3eaeb51815d8bd0404d437c7f0)
+        ;
+
+        
+    
+    
+            var circle_marker_e50fbf85a8693e65d58bcfaffb8ea368 = L.circleMarker(
+                [25.0, 60.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_1becef8853fe90de7c1fab53b8fe5bee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5ad4ae28f03f61290f0bea9aa979fca0 = $(`<div id="html_5ad4ae28f03f61290f0bea9aa979fca0" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.268             </div>`)[0];
+                popup_1becef8853fe90de7c1fab53b8fe5bee.setContent(html_5ad4ae28f03f61290f0bea9aa979fca0);
+            
+        
+
+        circle_marker_e50fbf85a8693e65d58bcfaffb8ea368.bindPopup(popup_1becef8853fe90de7c1fab53b8fe5bee)
+        ;
+
+        
+    
+    
+            var circle_marker_8c9ac8186c2497f7fc4bda43d51e2a41 = L.circleMarker(
+                [25.0, 65.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#84cc16", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_bf8a48fe4580f6e88c01043bae689adf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6dc0f06c8371692830a31cc6b723a49d = $(`<div id="html_6dc0f06c8371692830a31cc6b723a49d" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Low<br>             <b>Severity Index:</b> 0.319             </div>`)[0];
+                popup_bf8a48fe4580f6e88c01043bae689adf.setContent(html_6dc0f06c8371692830a31cc6b723a49d);
+            
+        
+
+        circle_marker_8c9ac8186c2497f7fc4bda43d51e2a41.bindPopup(popup_bf8a48fe4580f6e88c01043bae689adf)
+        ;
+
+        
+    
+    
+            var circle_marker_6eebd8255ccebf34b8c8de4a57068b93 = L.circleMarker(
+                [25.0, 70.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_cc6f5f0dcd5f333dd10617310212d2dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1212b404ee50f7ab4d59f3301df8bf32 = $(`<div id="html_1212b404ee50f7ab4d59f3301df8bf32" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> Extreme<br>             <b>Severity Index:</b> 0.814             </div>`)[0];
+                popup_cc6f5f0dcd5f333dd10617310212d2dd.setContent(html_1212b404ee50f7ab4d59f3301df8bf32);
+            
+        
+
+        circle_marker_6eebd8255ccebf34b8c8de4a57068b93.bindPopup(popup_cc6f5f0dcd5f333dd10617310212d2dd)
+        ;
+
+        
+    
+    
+            var circle_marker_74bdde06f6bcdd7ce37a42a5678d8d3d = L.circleMarker(
+                [25.0, 75.0],
+                {"bubblingMouseEvents": true, "color": "#1f2937", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb923c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4);
+        
+    
+        var popup_06ce09e5911cf043986e2b713ec5e24c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7c7e440714fec086ffa800feb0cbe387 = $(`<div id="html_7c7e440714fec086ffa800feb0cbe387" style="width: 100.0%; height: 100.0%;">             <b>Year:</b> 2021<br>             <b>Severity:</b> High<br>             <b>Severity Index:</b> 0.700             </div>`)[0];
+                popup_06ce09e5911cf043986e2b713ec5e24c.setContent(html_7c7e440714fec086ffa800feb0cbe387);
+            
+        
+
+        circle_marker_74bdde06f6bcdd7ce37a42a5678d8d3d.bindPopup(popup_06ce09e5911cf043986e2b713ec5e24c)
+        ;
+
+        
+    
+    
+            feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4.addTo(map_67dacff74f2876c22f5904ae74a2d5a0);
+        
+    
+            var layer_control_ed092db49b8d71d1887af5fcd231e020_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_3c504df7fac790e4ac79b5048336703e,
+                },
+                overlays :  {
+                    "\ud83d\udd25 Severity Heatmap (2021)" : feature_group_43d976e8744912107afa29b1a02e6f5d,
+                    "\ud83d\udccd Severity Markers" : feature_group_ae17ece2a72dd3a8d74d92b42ba98ef4,
+                },
+            };
+            let layer_control_ed092db49b8d71d1887af5fcd231e020 = L.control.layers(
+                layer_control_ed092db49b8d71d1887af5fcd231e020_layers.base_layers,
+                layer_control_ed092db49b8d71d1887af5fcd231e020_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_67dacff74f2876c22f5904ae74a2d5a0);
+
+        
+</script>
+</html>

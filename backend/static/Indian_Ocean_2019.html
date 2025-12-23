@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_bfce171c66120f8528ebed38c593eb75 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_bfce171c66120f8528ebed38c593eb75" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_bfce171c66120f8528ebed38c593eb75 = L.map(
+                "map_bfce171c66120f8528ebed38c593eb75",
+                {
+                    center: [0.0, 75.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 3,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b65460a769ee0db322b3d2bae68b95e5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b65460a769ee0db322b3d2bae68b95e5.addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+            var circle_marker_388a566b79d1a86db9717bfd204a3649 = L.circleMarker(
+                [-20.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_b30c812fb06c7ceae8e36530ce261797 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6413f36fd2439fb8063d1fbf964b3a2f = $(`<div id="html_6413f36fd2439fb8063d1fbf964b3a2f" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.259<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.37<br>         <b>Oil Volume (norm):</b> 0.40<br>         <b>Plastic Density (norm):</b> 0.73<br>         <b>Persistence (norm):</b> 0.61<br>         <b>Event Frequency (norm):</b> 0.25         </div>`)[0];
+                popup_b30c812fb06c7ceae8e36530ce261797.setContent(html_6413f36fd2439fb8063d1fbf964b3a2f);
+            
+        
+
+        circle_marker_388a566b79d1a86db9717bfd204a3649.bindPopup(popup_b30c812fb06c7ceae8e36530ce261797)
+        ;
+
+        
+    
+    
+            circle_marker_388a566b79d1a86db9717bfd204a3649.bindTooltip(
+                `<div>
+                     Low | Index: 0.26
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3bf34752ae6d6955e687e18efe1befc7 = L.circleMarker(
+                [-20.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_f712a097578cecad382d8cd63eb5b35c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7554de02442eba8f5581843a801115cd = $(`<div id="html_7554de02442eba8f5581843a801115cd" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.225<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.14<br>         <b>Oil Volume (norm):</b> 0.06<br>         <b>Plastic Density (norm):</b> 0.87<br>         <b>Persistence (norm):</b> 0.61<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_f712a097578cecad382d8cd63eb5b35c.setContent(html_7554de02442eba8f5581843a801115cd);
+            
+        
+
+        circle_marker_3bf34752ae6d6955e687e18efe1befc7.bindPopup(popup_f712a097578cecad382d8cd63eb5b35c)
+        ;
+
+        
+    
+    
+            circle_marker_3bf34752ae6d6955e687e18efe1befc7.bindTooltip(
+                `<div>
+                     Low | Index: 0.23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97b323bc464565643fdf2f274c50b883 = L.circleMarker(
+                [-20.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_bade9166b5018b2fb4be025945322fb3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e78f2e5542fe5eb01d91ea47e7b9c45a = $(`<div id="html_e78f2e5542fe5eb01d91ea47e7b9c45a" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.163<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.00<br>         <b>Oil Volume (norm):</b> 0.03<br>         <b>Plastic Density (norm):</b> 0.84<br>         <b>Persistence (norm):</b> 0.21<br>         <b>Event Frequency (norm):</b> 0.75         </div>`)[0];
+                popup_bade9166b5018b2fb4be025945322fb3.setContent(html_e78f2e5542fe5eb01d91ea47e7b9c45a);
+            
+        
+
+        circle_marker_97b323bc464565643fdf2f274c50b883.bindPopup(popup_bade9166b5018b2fb4be025945322fb3)
+        ;
+
+        
+    
+    
+            circle_marker_97b323bc464565643fdf2f274c50b883.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fcd4a47c32e57ee6bf25590ffac7ca52 = L.circleMarker(
+                [-20.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_39adc8593ef8c5048f5d4248f1a6ac47 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d907e6d89b201ceb5a10cda843ba4d33 = $(`<div id="html_d907e6d89b201ceb5a10cda843ba4d33" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.081<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.17<br>         <b>Oil Volume (norm):</b> 0.11<br>         <b>Plastic Density (norm):</b> 0.52<br>         <b>Persistence (norm):</b> 0.43<br>         <b>Event Frequency (norm):</b> 0.00         </div>`)[0];
+                popup_39adc8593ef8c5048f5d4248f1a6ac47.setContent(html_d907e6d89b201ceb5a10cda843ba4d33);
+            
+        
+
+        circle_marker_fcd4a47c32e57ee6bf25590ffac7ca52.bindPopup(popup_39adc8593ef8c5048f5d4248f1a6ac47)
+        ;
+
+        
+    
+    
+            circle_marker_fcd4a47c32e57ee6bf25590ffac7ca52.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.08
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c76c29e0f06385f8a88e291c92cc5fc2 = L.circleMarker(
+                [-20.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_1f98d1495705e21b0987e087db38c20f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ce4323019452010a195d6fda4e96d5a6 = $(`<div id="html_ce4323019452010a195d6fda4e96d5a6" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.279<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.52<br>         <b>Oil Volume (norm):</b> 0.43<br>         <b>Plastic Density (norm):</b> 0.02<br>         <b>Persistence (norm):</b> 0.99<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_1f98d1495705e21b0987e087db38c20f.setContent(html_ce4323019452010a195d6fda4e96d5a6);
+            
+        
+
+        circle_marker_c76c29e0f06385f8a88e291c92cc5fc2.bindPopup(popup_1f98d1495705e21b0987e087db38c20f)
+        ;
+
+        
+    
+    
+            circle_marker_c76c29e0f06385f8a88e291c92cc5fc2.bindTooltip(
+                `<div>
+                     Low | Index: 0.28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_271acb3a4cc928f67173e2f8cd3dc794 = L.circleMarker(
+                [-20.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_0b93b98f3722e6d7ec8a55837a4f01dc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_49473bc4c9279538f5db85d2bbc8ddfd = $(`<div id="html_49473bc4c9279538f5db85d2bbc8ddfd" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.429<br>         <b>Severity Level:</b> Medium<br><hr>         <b>Oil Area (norm):</b> 0.37<br>         <b>Oil Volume (norm):</b> 0.42<br>         <b>Plastic Density (norm):</b> 0.46<br>         <b>Persistence (norm):</b> 0.87<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_0b93b98f3722e6d7ec8a55837a4f01dc.setContent(html_49473bc4c9279538f5db85d2bbc8ddfd);
+            
+        
+
+        circle_marker_271acb3a4cc928f67173e2f8cd3dc794.bindPopup(popup_0b93b98f3722e6d7ec8a55837a4f01dc)
+        ;
+
+        
+    
+    
+            circle_marker_271acb3a4cc928f67173e2f8cd3dc794.bindTooltip(
+                `<div>
+                     Medium | Index: 0.43
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e301775f736fcae16808bf40ed6c2786 = L.circleMarker(
+                [-12.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_fdcc415efa287e8f7b24ccecf7e48680 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_11231f74dc4648fd6261e2262c80ddb4 = $(`<div id="html_11231f74dc4648fd6261e2262c80ddb4" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.286<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.45<br>         <b>Oil Volume (norm):</b> 0.27<br>         <b>Plastic Density (norm):</b> 0.95<br>         <b>Persistence (norm):</b> 0.57<br>         <b>Event Frequency (norm):</b> 0.25         </div>`)[0];
+                popup_fdcc415efa287e8f7b24ccecf7e48680.setContent(html_11231f74dc4648fd6261e2262c80ddb4);
+            
+        
+
+        circle_marker_e301775f736fcae16808bf40ed6c2786.bindPopup(popup_fdcc415efa287e8f7b24ccecf7e48680)
+        ;
+
+        
+    
+    
+            circle_marker_e301775f736fcae16808bf40ed6c2786.bindTooltip(
+                `<div>
+                     Low | Index: 0.29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5e702985af035304175d3a90ad95a92 = L.circleMarker(
+                [-12.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_8049765492da735d44f7993ff0ce360e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fc72c78a3a189afb8bc9e9e6b9864a80 = $(`<div id="html_fc72c78a3a189afb8bc9e9e6b9864a80" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.258<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.29<br>         <b>Oil Volume (norm):</b> 0.18<br>         <b>Plastic Density (norm):</b> 0.69<br>         <b>Persistence (norm):</b> 0.44<br>         <b>Event Frequency (norm):</b> 0.75         </div>`)[0];
+                popup_8049765492da735d44f7993ff0ce360e.setContent(html_fc72c78a3a189afb8bc9e9e6b9864a80);
+            
+        
+
+        circle_marker_b5e702985af035304175d3a90ad95a92.bindPopup(popup_8049765492da735d44f7993ff0ce360e)
+        ;
+
+        
+    
+    
+            circle_marker_b5e702985af035304175d3a90ad95a92.bindTooltip(
+                `<div>
+                     Low | Index: 0.26
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1100904ffdd7b7ec0d4069469e1946f3 = L.circleMarker(
+                [-12.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_90a8082625df6a68868534e0ab7ccf6a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_92731000b7a6191d807a9a3d229634ac = $(`<div id="html_92731000b7a6191d807a9a3d229634ac" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.337<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.49<br>         <b>Oil Volume (norm):</b> 0.31<br>         <b>Plastic Density (norm):</b> 0.92<br>         <b>Persistence (norm):</b> 0.26<br>         <b>Event Frequency (norm):</b> 0.75         </div>`)[0];
+                popup_90a8082625df6a68868534e0ab7ccf6a.setContent(html_92731000b7a6191d807a9a3d229634ac);
+            
+        
+
+        circle_marker_1100904ffdd7b7ec0d4069469e1946f3.bindPopup(popup_90a8082625df6a68868534e0ab7ccf6a)
+        ;
+
+        
+    
+    
+            circle_marker_1100904ffdd7b7ec0d4069469e1946f3.bindTooltip(
+                `<div>
+                     Low | Index: 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23557cece4dd2621d679c3543e477b9e = L.circleMarker(
+                [-12.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_773817eafbd1d5082aa82b323b1c9f4b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_da11c34050dacc5b0690a7b0729d060e = $(`<div id="html_da11c34050dacc5b0690a7b0729d060e" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.120<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.30<br>         <b>Oil Volume (norm):</b> 0.26<br>         <b>Plastic Density (norm):</b> 0.54<br>         <b>Persistence (norm):</b> 0.18<br>         <b>Event Frequency (norm):</b> 0.25         </div>`)[0];
+                popup_773817eafbd1d5082aa82b323b1c9f4b.setContent(html_da11c34050dacc5b0690a7b0729d060e);
+            
+        
+
+        circle_marker_23557cece4dd2621d679c3543e477b9e.bindPopup(popup_773817eafbd1d5082aa82b323b1c9f4b)
+        ;
+
+        
+    
+    
+            circle_marker_23557cece4dd2621d679c3543e477b9e.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.12
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bfbfc48774673fcac6aca94667097a4 = L.circleMarker(
+                [-12.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_fea635bc07c48723b6ebe746d8a3ae66 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c311088fc887940d0f77e12a1e62350a = $(`<div id="html_c311088fc887940d0f77e12a1e62350a" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.631<br>         <b>Severity Level:</b> High<br><hr>         <b>Oil Area (norm):</b> 0.78<br>         <b>Oil Volume (norm):</b> 0.83<br>         <b>Plastic Density (norm):</b> 0.90<br>         <b>Persistence (norm):</b> 0.61<br>         <b>Event Frequency (norm):</b> 0.75         </div>`)[0];
+                popup_fea635bc07c48723b6ebe746d8a3ae66.setContent(html_c311088fc887940d0f77e12a1e62350a);
+            
+        
+
+        circle_marker_0bfbfc48774673fcac6aca94667097a4.bindPopup(popup_fea635bc07c48723b6ebe746d8a3ae66)
+        ;
+
+        
+    
+    
+            circle_marker_0bfbfc48774673fcac6aca94667097a4.bindTooltip(
+                `<div>
+                     High | Index: 0.63
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c7668f236ab3b011874605e5c6d10fb = L.circleMarker(
+                [-12.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_fec3e13335826cf905399fe3e11c73ce = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b5d89af33aa75c91734fda3704790d24 = $(`<div id="html_b5d89af33aa75c91734fda3704790d24" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.139<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.03<br>         <b>Oil Volume (norm):</b> 0.00<br>         <b>Plastic Density (norm):</b> 0.38<br>         <b>Persistence (norm):</b> 0.27<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_fec3e13335826cf905399fe3e11c73ce.setContent(html_b5d89af33aa75c91734fda3704790d24);
+            
+        
+
+        circle_marker_1c7668f236ab3b011874605e5c6d10fb.bindPopup(popup_fec3e13335826cf905399fe3e11c73ce)
+        ;
+
+        
+    
+    
+            circle_marker_1c7668f236ab3b011874605e5c6d10fb.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6297ee1187a4a2c1fe75f640706ed118 = L.circleMarker(
+                [-4.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_aa9d5f8d8717e11f09eca43aab65cd1e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c2bd47de4f7be0586e4546201ff14e91 = $(`<div id="html_c2bd47de4f7be0586e4546201ff14e91" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.423<br>         <b>Severity Level:</b> Medium<br><hr>         <b>Oil Area (norm):</b> 0.59<br>         <b>Oil Volume (norm):</b> 0.63<br>         <b>Plastic Density (norm):</b> 0.60<br>         <b>Persistence (norm):</b> 0.28<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_aa9d5f8d8717e11f09eca43aab65cd1e.setContent(html_c2bd47de4f7be0586e4546201ff14e91);
+            
+        
+
+        circle_marker_6297ee1187a4a2c1fe75f640706ed118.bindPopup(popup_aa9d5f8d8717e11f09eca43aab65cd1e)
+        ;
+
+        
+    
+    
+            circle_marker_6297ee1187a4a2c1fe75f640706ed118.bindTooltip(
+                `<div>
+                     Medium | Index: 0.42
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b58b8763d702abcdcc3c8f9eedd77a4 = L.circleMarker(
+                [-4.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_0d8577248f1d7e32519cdefbf65663a2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5f04eb59f7b198ba1e80d2e7a1b1a2be = $(`<div id="html_5f04eb59f7b198ba1e80d2e7a1b1a2be" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.639<br>         <b>Severity Level:</b> High<br><hr>         <b>Oil Area (norm):</b> 0.81<br>         <b>Oil Volume (norm):</b> 0.56<br>         <b>Plastic Density (norm):</b> 1.00<br>         <b>Persistence (norm):</b> 0.78<br>         <b>Event Frequency (norm):</b> 0.75         </div>`)[0];
+                popup_0d8577248f1d7e32519cdefbf65663a2.setContent(html_5f04eb59f7b198ba1e80d2e7a1b1a2be);
+            
+        
+
+        circle_marker_8b58b8763d702abcdcc3c8f9eedd77a4.bindPopup(popup_0d8577248f1d7e32519cdefbf65663a2)
+        ;
+
+        
+    
+    
+            circle_marker_8b58b8763d702abcdcc3c8f9eedd77a4.bindTooltip(
+                `<div>
+                     High | Index: 0.64
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76ec875c2f878eb5eb0dcfa3d532caff = L.circleMarker(
+                [-4.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_defed6c08a4e15fc081d5f09af956e42 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0970b4aa652e4940250a194023676d1b = $(`<div id="html_0970b4aa652e4940250a194023676d1b" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.166<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.28<br>         <b>Oil Volume (norm):</b> 0.16<br>         <b>Plastic Density (norm):</b> 0.18<br>         <b>Persistence (norm):</b> 0.72<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_defed6c08a4e15fc081d5f09af956e42.setContent(html_0970b4aa652e4940250a194023676d1b);
+            
+        
+
+        circle_marker_76ec875c2f878eb5eb0dcfa3d532caff.bindPopup(popup_defed6c08a4e15fc081d5f09af956e42)
+        ;
+
+        
+    
+    
+            circle_marker_76ec875c2f878eb5eb0dcfa3d532caff.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6924743690e473bb2c803ce63442d4f2 = L.circleMarker(
+                [-4.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_2fb8f55308a33ffa3960e5abfba9dff1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_33b0a23a04f9c5498d31bcb6b602e8f6 = $(`<div id="html_33b0a23a04f9c5498d31bcb6b602e8f6" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.154<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.78<br>         <b>Oil Volume (norm):</b> 0.53<br>         <b>Plastic Density (norm):</b> 0.35<br>         <b>Persistence (norm):</b> 0.11<br>         <b>Event Frequency (norm):</b> 0.00         </div>`)[0];
+                popup_2fb8f55308a33ffa3960e5abfba9dff1.setContent(html_33b0a23a04f9c5498d31bcb6b602e8f6);
+            
+        
+
+        circle_marker_6924743690e473bb2c803ce63442d4f2.bindPopup(popup_2fb8f55308a33ffa3960e5abfba9dff1)
+        ;
+
+        
+    
+    
+            circle_marker_6924743690e473bb2c803ce63442d4f2.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7cd37c370ab76fe01897ffeb53dac50 = L.circleMarker(
+                [-4.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_0b53e827db95f41a75522d1d18bc273e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_41d99a621279067e134251404750f235 = $(`<div id="html_41d99a621279067e134251404750f235" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.281<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.62<br>         <b>Oil Volume (norm):</b> 0.49<br>         <b>Plastic Density (norm):</b> 0.04<br>         <b>Persistence (norm):</b> 0.31<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_0b53e827db95f41a75522d1d18bc273e.setContent(html_41d99a621279067e134251404750f235);
+            
+        
+
+        circle_marker_a7cd37c370ab76fe01897ffeb53dac50.bindPopup(popup_0b53e827db95f41a75522d1d18bc273e)
+        ;
+
+        
+    
+    
+            circle_marker_a7cd37c370ab76fe01897ffeb53dac50.bindTooltip(
+                `<div>
+                     Low | Index: 0.28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01ae74113e2e18b56d2ab478fa40602b = L.circleMarker(
+                [-4.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_1e7d553abd3e93d0a537050fc0fecf7e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ed4e481cbb0f6a7804d900cf6c630dfa = $(`<div id="html_ed4e481cbb0f6a7804d900cf6c630dfa" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.607<br>         <b>Severity Level:</b> High<br><hr>         <b>Oil Area (norm):</b> 0.73<br>         <b>Oil Volume (norm):</b> 0.68<br>         <b>Plastic Density (norm):</b> 0.90<br>         <b>Persistence (norm):</b> 0.47<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_1e7d553abd3e93d0a537050fc0fecf7e.setContent(html_ed4e481cbb0f6a7804d900cf6c630dfa);
+            
+        
+
+        circle_marker_01ae74113e2e18b56d2ab478fa40602b.bindPopup(popup_1e7d553abd3e93d0a537050fc0fecf7e)
+        ;
+
+        
+    
+    
+            circle_marker_01ae74113e2e18b56d2ab478fa40602b.bindTooltip(
+                `<div>
+                     High | Index: 0.61
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_68136ea4611a5190fa1b1744e588ca30 = L.circleMarker(
+                [4.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_9644b8e50c31ab9aa3ae4619e63c1bbd = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d3d5dc3757a798f79eb0f3c42ff25091 = $(`<div id="html_d3d5dc3757a798f79eb0f3c42ff25091" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.511<br>         <b>Severity Level:</b> Medium<br><hr>         <b>Oil Area (norm):</b> 0.99<br>         <b>Oil Volume (norm):</b> 1.00<br>         <b>Plastic Density (norm):</b> 0.72<br>         <b>Persistence (norm):</b> 0.23<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_9644b8e50c31ab9aa3ae4619e63c1bbd.setContent(html_d3d5dc3757a798f79eb0f3c42ff25091);
+            
+        
+
+        circle_marker_68136ea4611a5190fa1b1744e588ca30.bindPopup(popup_9644b8e50c31ab9aa3ae4619e63c1bbd)
+        ;
+
+        
+    
+    
+            circle_marker_68136ea4611a5190fa1b1744e588ca30.bindTooltip(
+                `<div>
+                     Medium | Index: 0.51
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_333b5a09f80616ed20a932a61ba803a5 = L.circleMarker(
+                [4.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_f184db30291a9260103e9a6cc0d185d7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_34f2bf49bbd16268ba29fe59de5664b2 = $(`<div id="html_34f2bf49bbd16268ba29fe59de5664b2" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.061<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.52<br>         <b>Oil Volume (norm):</b> 0.43<br>         <b>Plastic Density (norm):</b> 0.00<br>         <b>Persistence (norm):</b> 0.11<br>         <b>Event Frequency (norm):</b> 0.00         </div>`)[0];
+                popup_f184db30291a9260103e9a6cc0d185d7.setContent(html_34f2bf49bbd16268ba29fe59de5664b2);
+            
+        
+
+        circle_marker_333b5a09f80616ed20a932a61ba803a5.bindPopup(popup_f184db30291a9260103e9a6cc0d185d7)
+        ;
+
+        
+    
+    
+            circle_marker_333b5a09f80616ed20a932a61ba803a5.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.06
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c136ab6eb408ab25cf1ad8290c6984f = L.circleMarker(
+                [4.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_9674dee4fd5a8e8048d5951d6fecbf83 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ea4ebac11c4bb4bfef3937733ba8bdb4 = $(`<div id="html_ea4ebac11c4bb4bfef3937733ba8bdb4" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.337<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.30<br>         <b>Oil Volume (norm):</b> 0.26<br>         <b>Plastic Density (norm):</b> 0.92<br>         <b>Persistence (norm):</b> 0.25<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_9674dee4fd5a8e8048d5951d6fecbf83.setContent(html_ea4ebac11c4bb4bfef3937733ba8bdb4);
+            
+        
+
+        circle_marker_7c136ab6eb408ab25cf1ad8290c6984f.bindPopup(popup_9674dee4fd5a8e8048d5951d6fecbf83)
+        ;
+
+        
+    
+    
+            circle_marker_7c136ab6eb408ab25cf1ad8290c6984f.bindTooltip(
+                `<div>
+                     Low | Index: 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be306fbe32d0144a89841d32f7eed681 = L.circleMarker(
+                [4.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_b67fb55ec0c5caa193384fed3d4ce512 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f33a095b31b7a3d2128da4ab701c1ad3 = $(`<div id="html_f33a095b31b7a3d2128da4ab701c1ad3" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.396<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.54<br>         <b>Oil Volume (norm):</b> 0.39<br>         <b>Plastic Density (norm):</b> 0.95<br>         <b>Persistence (norm):</b> 0.61<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_b67fb55ec0c5caa193384fed3d4ce512.setContent(html_f33a095b31b7a3d2128da4ab701c1ad3);
+            
+        
+
+        circle_marker_be306fbe32d0144a89841d32f7eed681.bindPopup(popup_b67fb55ec0c5caa193384fed3d4ce512)
+        ;
+
+        
+    
+    
+            circle_marker_be306fbe32d0144a89841d32f7eed681.bindTooltip(
+                `<div>
+                     Low | Index: 0.40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f6520a256c7c78dce514cc7edd2293b0 = L.circleMarker(
+                [4.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_4c40962a29e68dddde6b5ece831244b4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0070e3a0f17516408b016af72fb46ad3 = $(`<div id="html_0070e3a0f17516408b016af72fb46ad3" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.293<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.15<br>         <b>Oil Volume (norm):</b> 0.17<br>         <b>Plastic Density (norm):</b> 0.81<br>         <b>Persistence (norm):</b> 0.64<br>         <b>Event Frequency (norm):</b> 0.75         </div>`)[0];
+                popup_4c40962a29e68dddde6b5ece831244b4.setContent(html_0070e3a0f17516408b016af72fb46ad3);
+            
+        
+
+        circle_marker_f6520a256c7c78dce514cc7edd2293b0.bindPopup(popup_4c40962a29e68dddde6b5ece831244b4)
+        ;
+
+        
+    
+    
+            circle_marker_f6520a256c7c78dce514cc7edd2293b0.bindTooltip(
+                `<div>
+                     Low | Index: 0.29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da290f7a839ffeb94f6cbd0b081e03ac = L.circleMarker(
+                [4.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_79e3f75b0ffe53867341a80d5e9144e9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cd61a1ff8a14a3e58856e4f7064e0f66 = $(`<div id="html_cd61a1ff8a14a3e58856e4f7064e0f66" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.425<br>         <b>Severity Level:</b> Medium<br><hr>         <b>Oil Area (norm):</b> 0.81<br>         <b>Oil Volume (norm):</b> 0.60<br>         <b>Plastic Density (norm):</b> 0.90<br>         <b>Persistence (norm):</b> 0.55<br>         <b>Event Frequency (norm):</b> 0.25         </div>`)[0];
+                popup_79e3f75b0ffe53867341a80d5e9144e9.setContent(html_cd61a1ff8a14a3e58856e4f7064e0f66);
+            
+        
+
+        circle_marker_da290f7a839ffeb94f6cbd0b081e03ac.bindPopup(popup_79e3f75b0ffe53867341a80d5e9144e9)
+        ;
+
+        
+    
+    
+            circle_marker_da290f7a839ffeb94f6cbd0b081e03ac.bindTooltip(
+                `<div>
+                     Medium | Index: 0.42
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58af5c741261dddecc576140ec54bc7d = L.circleMarker(
+                [12.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_43f4343c6f24002b1ea9b001a04a3dbc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2a41c688120103b8e41ece3da932fb2e = $(`<div id="html_2a41c688120103b8e41ece3da932fb2e" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.169<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.11<br>         <b>Oil Volume (norm):</b> 0.07<br>         <b>Plastic Density (norm):</b> 0.92<br>         <b>Persistence (norm):</b> 0.27<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_43f4343c6f24002b1ea9b001a04a3dbc.setContent(html_2a41c688120103b8e41ece3da932fb2e);
+            
+        
+
+        circle_marker_58af5c741261dddecc576140ec54bc7d.bindPopup(popup_43f4343c6f24002b1ea9b001a04a3dbc)
+        ;
+
+        
+    
+    
+            circle_marker_58af5c741261dddecc576140ec54bc7d.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33f6be9efbefd3236cf87c3467895560 = L.circleMarker(
+                [12.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_fddccced1549fbf707cce12474c56109 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_12240aa04f93ea24c229cf94767a5a90 = $(`<div id="html_12240aa04f93ea24c229cf94767a5a90" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.232<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.42<br>         <b>Oil Volume (norm):</b> 0.43<br>         <b>Plastic Density (norm):</b> 0.87<br>         <b>Persistence (norm):</b> 0.00<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_fddccced1549fbf707cce12474c56109.setContent(html_12240aa04f93ea24c229cf94767a5a90);
+            
+        
+
+        circle_marker_33f6be9efbefd3236cf87c3467895560.bindPopup(popup_fddccced1549fbf707cce12474c56109)
+        ;
+
+        
+    
+    
+            circle_marker_33f6be9efbefd3236cf87c3467895560.bindTooltip(
+                `<div>
+                     Low | Index: 0.23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1372a761efa77aa8574b9623fb3f48bb = L.circleMarker(
+                [12.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_1fac54c4e0d59abe03579d6e79a9e981 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d9b987b24687fcfe9cbb6be769113c2b = $(`<div id="html_d9b987b24687fcfe9cbb6be769113c2b" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.135<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.41<br>         <b>Oil Volume (norm):</b> 0.29<br>         <b>Plastic Density (norm):</b> 0.10<br>         <b>Persistence (norm):</b> 0.34<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_1fac54c4e0d59abe03579d6e79a9e981.setContent(html_d9b987b24687fcfe9cbb6be769113c2b);
+            
+        
+
+        circle_marker_1372a761efa77aa8574b9623fb3f48bb.bindPopup(popup_1fac54c4e0d59abe03579d6e79a9e981)
+        ;
+
+        
+    
+    
+            circle_marker_1372a761efa77aa8574b9623fb3f48bb.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49eb5a847a8362a2c41c731df3963a7b = L.circleMarker(
+                [12.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_80f67bfd461bf16708524c6df63c944b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ae5442b363368be39ccbc2f15ded0f90 = $(`<div id="html_ae5442b363368be39ccbc2f15ded0f90" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.137<br>         <b>Severity Level:</b> Very Low<br><hr>         <b>Oil Area (norm):</b> 0.31<br>         <b>Oil Volume (norm):</b> 0.27<br>         <b>Plastic Density (norm):</b> 0.70<br>         <b>Persistence (norm):</b> 0.37<br>         <b>Event Frequency (norm):</b> 0.00         </div>`)[0];
+                popup_80f67bfd461bf16708524c6df63c944b.setContent(html_ae5442b363368be39ccbc2f15ded0f90);
+            
+        
+
+        circle_marker_49eb5a847a8362a2c41c731df3963a7b.bindPopup(popup_80f67bfd461bf16708524c6df63c944b)
+        ;
+
+        
+    
+    
+            circle_marker_49eb5a847a8362a2c41c731df3963a7b.bindTooltip(
+                `<div>
+                     Very Low | Index: 0.14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ec3b9e82f402a751b38382e0938425b = L.circleMarker(
+                [12.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_284213dc41203dc0f56a9d7d0593a950 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e184d2b51c0b362c908d3e3880fd610d = $(`<div id="html_e184d2b51c0b362c908d3e3880fd610d" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.358<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.24<br>         <b>Oil Volume (norm):</b> 0.17<br>         <b>Plastic Density (norm):</b> 0.70<br>         <b>Persistence (norm):</b> 0.72<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_284213dc41203dc0f56a9d7d0593a950.setContent(html_e184d2b51c0b362c908d3e3880fd610d);
+            
+        
+
+        circle_marker_1ec3b9e82f402a751b38382e0938425b.bindPopup(popup_284213dc41203dc0f56a9d7d0593a950)
+        ;
+
+        
+    
+    
+            circle_marker_1ec3b9e82f402a751b38382e0938425b.bindTooltip(
+                `<div>
+                     Low | Index: 0.36
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a52725d3e1a304eafb4038936242f8a3 = L.circleMarker(
+                [12.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_2c911807c95d5710f4871a6f9ca54525 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_190d630a6704c1110f724462cdb798ef = $(`<div id="html_190d630a6704c1110f724462cdb798ef" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.297<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.27<br>         <b>Oil Volume (norm):</b> 0.16<br>         <b>Plastic Density (norm):</b> 0.61<br>         <b>Persistence (norm):</b> 0.51<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_2c911807c95d5710f4871a6f9ca54525.setContent(html_190d630a6704c1110f724462cdb798ef);
+            
+        
+
+        circle_marker_a52725d3e1a304eafb4038936242f8a3.bindPopup(popup_2c911807c95d5710f4871a6f9ca54525)
+        ;
+
+        
+    
+    
+            circle_marker_a52725d3e1a304eafb4038936242f8a3.bindTooltip(
+                `<div>
+                     Low | Index: 0.30
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71853d35a2c07d80ec3ebc5907f5955a = L.circleMarker(
+                [20.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_2246344cf28af25861cbbe87698073b0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1ef47a3bc1339a1eb19f6fa368570678 = $(`<div id="html_1ef47a3bc1339a1eb19f6fa368570678" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.213<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.34<br>         <b>Oil Volume (norm):</b> 0.31<br>         <b>Plastic Density (norm):</b> 0.68<br>         <b>Persistence (norm):</b> 0.54<br>         <b>Event Frequency (norm):</b> 0.25         </div>`)[0];
+                popup_2246344cf28af25861cbbe87698073b0.setContent(html_1ef47a3bc1339a1eb19f6fa368570678);
+            
+        
+
+        circle_marker_71853d35a2c07d80ec3ebc5907f5955a.bindPopup(popup_2246344cf28af25861cbbe87698073b0)
+        ;
+
+        
+    
+    
+            circle_marker_71853d35a2c07d80ec3ebc5907f5955a.bindTooltip(
+                `<div>
+                     Low | Index: 0.21
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e510bbeacaf8575279c5af883dc67949 = L.circleMarker(
+                [20.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_f3666d28aea1ebf724b5f0f62cbd2341 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5c7127c936de54fcc7f5eecccdf2b44e = $(`<div id="html_5c7127c936de54fcc7f5eecccdf2b44e" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.584<br>         <b>Severity Level:</b> Medium<br><hr>         <b>Oil Area (norm):</b> 1.00<br>         <b>Oil Volume (norm):</b> 0.77<br>         <b>Plastic Density (norm):</b> 0.67<br>         <b>Persistence (norm):</b> 0.77<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_f3666d28aea1ebf724b5f0f62cbd2341.setContent(html_5c7127c936de54fcc7f5eecccdf2b44e);
+            
+        
+
+        circle_marker_e510bbeacaf8575279c5af883dc67949.bindPopup(popup_f3666d28aea1ebf724b5f0f62cbd2341)
+        ;
+
+        
+    
+    
+            circle_marker_e510bbeacaf8575279c5af883dc67949.bindTooltip(
+                `<div>
+                     Medium | Index: 0.58
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_207036238162a793bb6f27a00ff43f08 = L.circleMarker(
+                [20.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_45391609076461074acb07e54f190971 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e32006dddff346e816ff4eaf115c244c = $(`<div id="html_e32006dddff346e816ff4eaf115c244c" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.273<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.23<br>         <b>Oil Volume (norm):</b> 0.24<br>         <b>Plastic Density (norm):</b> 0.46<br>         <b>Persistence (norm):</b> 1.00<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_45391609076461074acb07e54f190971.setContent(html_e32006dddff346e816ff4eaf115c244c);
+            
+        
+
+        circle_marker_207036238162a793bb6f27a00ff43f08.bindPopup(popup_45391609076461074acb07e54f190971)
+        ;
+
+        
+    
+    
+            circle_marker_207036238162a793bb6f27a00ff43f08.bindTooltip(
+                `<div>
+                     Low | Index: 0.27
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_128a723b764de23a79a25f111b2b9211 = L.circleMarker(
+                [20.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_73034b8ead8105a6449b532a282eded1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_43ae12ca76ca4dcbc3616ea717dc07d7 = $(`<div id="html_43ae12ca76ca4dcbc3616ea717dc07d7" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.471<br>         <b>Severity Level:</b> Medium<br><hr>         <b>Oil Area (norm):</b> 0.82<br>         <b>Oil Volume (norm):</b> 0.82<br>         <b>Plastic Density (norm):</b> 0.13<br>         <b>Persistence (norm):</b> 0.52<br>         <b>Event Frequency (norm):</b> 1.00         </div>`)[0];
+                popup_73034b8ead8105a6449b532a282eded1.setContent(html_43ae12ca76ca4dcbc3616ea717dc07d7);
+            
+        
+
+        circle_marker_128a723b764de23a79a25f111b2b9211.bindPopup(popup_73034b8ead8105a6449b532a282eded1)
+        ;
+
+        
+    
+    
+            circle_marker_128a723b764de23a79a25f111b2b9211.bindTooltip(
+                `<div>
+                     Medium | Index: 0.47
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fa9d7cc66af9380c1e11ffebab5c300 = L.circleMarker(
+                [20.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_e75db07f3b904e0d5cb260403e0c7210 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_57b4258dad868968e0d2b485b6cc1c03 = $(`<div id="html_57b4258dad868968e0d2b485b6cc1c03" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.395<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.87<br>         <b>Oil Volume (norm):</b> 0.69<br>         <b>Plastic Density (norm):</b> 0.20<br>         <b>Persistence (norm):</b> 0.72<br>         <b>Event Frequency (norm):</b> 0.50         </div>`)[0];
+                popup_e75db07f3b904e0d5cb260403e0c7210.setContent(html_57b4258dad868968e0d2b485b6cc1c03);
+            
+        
+
+        circle_marker_2fa9d7cc66af9380c1e11ffebab5c300.bindPopup(popup_e75db07f3b904e0d5cb260403e0c7210)
+        ;
+
+        
+    
+    
+            circle_marker_2fa9d7cc66af9380c1e11ffebab5c300.bindTooltip(
+                `<div>
+                     Low | Index: 0.39
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d81b29eff482dceafd6117a6787be37e = L.circleMarker(
+                [20.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_bfce171c66120f8528ebed38c593eb75);
+        
+    
+        var popup_ab55b9dc416f01d36d5957c3a9302a3b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_efbbc33eca4f0fb3eeaa7b443b233425 = $(`<div id="html_efbbc33eca4f0fb3eeaa7b443b233425" style="width: 100.0%; height: 100.0%;">         <b>Region:</b> Indian Ocean<br>         <b>Year:</b> 2019<br><hr>         <b>Pollution Index:</b> 0.221<br>         <b>Severity Level:</b> Low<br><hr>         <b>Oil Area (norm):</b> 0.34<br>         <b>Oil Volume (norm):</b> 0.21<br>         <b>Plastic Density (norm):</b> 0.95<br>         <b>Persistence (norm):</b> 0.40<br>         <b>Event Frequency (norm):</b> 0.25         </div>`)[0];
+                popup_ab55b9dc416f01d36d5957c3a9302a3b.setContent(html_efbbc33eca4f0fb3eeaa7b443b233425);
+            
+        
+
+        circle_marker_d81b29eff482dceafd6117a6787be37e.bindPopup(popup_ab55b9dc416f01d36d5957c3a9302a3b)
+        ;
+
+        
+    
+    
+            circle_marker_d81b29eff482dceafd6117a6787be37e.bindTooltip(
+                `<div>
+                     Low | Index: 0.22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

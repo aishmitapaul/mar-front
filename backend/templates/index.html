@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeaTrace 🌊 | Marine Pollution Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ================= GLOBAL ================= */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial,sans-serif;
+  color:#fff;
+  background:url('/static/backgroung-bg.jpg') no-repeat center center fixed;
+  background-size:cover;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  z-index:-1;
+}
+
+header {
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 2em;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e90ff, #064e3b);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer effect on header */
+header::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05), rgba(255,255,255,0.15));
+  transform: skewX(-25deg);
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+
+/* Floating icons moved downward */
+.floating-icon {
+  position: absolute;
+  font-size: 2em;
+  opacity: 0.7;
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(1) { left: 5%; top: 50px; animation-delay: 0s; }
+.floating-icon:nth-child(2) { right: 10%; top: 55px; animation-delay: 1s; }
+.floating-icon:nth-child(3) { left: 50%; top: 45px; transform: translateX(-50%); animation-delay: 2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+/* ================= NAV ================= */
+nav {
+  display: flex;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  padding: 15px 0;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+nav button {
+  background: linear-gradient(135deg, #1e90ff, #0b66c3);
+  border: none;
+  color: white;
+  padding: 14px 30px;
+  margin: 0 15px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+  background: linear-gradient(135deg, #0b66c3, #1e90ff);
+}
+
+nav button.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 4px;
+  background: #ffea00;
+  border-radius: 2px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.8; }
+  50% { transform: translateX(-50%) scaleX(1.2); opacity: 1; }
+}
+/* ================= BACK TO DASHBOARD ================= */
+.back-dashboard {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #000;
+  background: linear-gradient(135deg, #ffeb3b, #ffc107);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,235,59,0.8);
+  transition: 0.3s ease;
+}
+
+.back-dashboard:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 35px rgba(255,235,59,1);
+}
+
+
+/* ================= SECTIONS ================= */
+section{display:none;padding:35px;}
+section.active{display:block;animation:fade .8s;}
+@keyframes fade{from{opacity:0;transform:translateY(14px);}}
+
+/* ================= COMMON ================= */
+h2{margin-bottom:20px}
+select{
+  padding:14px;
+  border-radius:16px;
+  border:none;
+  margin:10px 12px 10px 0;
+}
+button.action{
+  background:linear-gradient(135deg,#28a745,#1e7e34);
+  color:white;
+  padding:16px 40px;
+  border:none;
+  border-radius:22px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* ================= CARDS ================= */
+.container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  margin-top:30px;
+}
+.card{
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(16px);
+  padding:28px;
+  border-radius:26px;
+  box-shadow:0 16px 40px rgba(0,0,0,.7);
+}
+
+/* ================= ANALYSIS ================= */
+iframe{
+  width:100%;
+  height:470px;
+  border:none;
+  border-radius:22px;
+}
+canvas{max-height:360px}
+
+/* ================= DETECTION ================= */
+.mode-grid{
+  display:flex;
+  justify-content:flex-start;
+  gap:25px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+.mode-card{
+  padding:16px 42px;
+  border-radius:18px;
+  background:rgba(255,255,255,.12);
+  cursor:pointer;
+  border:2px solid rgba(255,255,255,.2);
+  font-weight:900;
+  font-size:16px;
+  transition:.35s;
+}
+.mode-card:hover{
+  transform:scale(1.05);
+}
+.mode-card.active{
+  background:linear-gradient(135deg,#00e5ff,#1de9b6);
+  color:#000;
+  border-color:transparent;
+  box-shadow:0 0 30px rgba(0,229,255,.8);
+}
+
+/* ================= UPLOAD + RUN ================= */
+/* ================= UPLOAD + RUN CLASSY ================= */
+.upload-run-classy {
+  display: flex;
+  justify-content: space-between; /* left & right alignment */
+  align-items: center;
+  gap: 25px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+/* Upload Box */
+.upload-run-classy .upload-box {
+  flex: 1;
+  max-width: 250px;
+  text-align: center;
+  padding: 20px;
+  border-radius: 22px;
+  border: 2px dashed rgba(255,255,255,.5);
+  background: rgba(0,0,0,.55);
+  cursor: pointer;
+  transition: 0.3s, transform 0.3s;
+}
+.upload-run-classy .upload-box:hover {
+  background: rgba(255,255,255,.1);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+
+/* Run Detection Button */
+.upload-run-classy .detect-btn {
+  flex-shrink: 0;
+  padding: 16px 50px;
+  font-size: 16px;
+  font-weight: 900;
+  background: linear-gradient(135deg,#00e68a,#00e68a);
+  color: black;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.3s, transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 25px rgba(0,230,118,.7);
+}
+.upload-run-classy .detect-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 40px rgba(0,230,118,1);
+}
+
+
+/* ================= DETECTION GRID ================= */
+.detect-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:35px;
+  margin-top:20px;
+}
+.image-box{
+  height:280px;
+  background:rgba(0,0,0,.6);
+  border-radius:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.image-box img{max-width:100%;max-height:100%}
+#annotatedPreview img{
+  border:3px solid #ff5252;
+  box-shadow:0 0 30px rgba(255,82,82,.9);
+}
+#detectionInfo{
+  margin-top:10px;font-weight:700;color:#ffeb3b;text-align:center;
+}
+
+/* ================= MITIGATION MODAL ================= */
+#mitigationModal {
+  display: none; /* hidden initially */
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+#mitigationModal .modal-content {
+  position: relative;
+  background: url('/static/mitigation-bg.jpg') no-repeat center center;
+  background-size: cover;
+  border-radius: 24px;
+  padding: 30px 40px;
+  max-width: 450px;
+  width: 90%;
+  color: white;
+  box-shadow: 0 0 50px rgba(0,0,0,0.6);
+  animation: popUp 0.5s ease;
+}
+#mitigationPopup {
+  background: rgba(0,0,0,0.5);
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+#mitigationPopup ul{
+  padding-left: 20px;
+}
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-btn:hover { background: rgba(255,255,255,0.4); }
+@keyframes popUp {0%{transform:scale(0.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+/* ================= AI INSIGHTS ================= */
+.insight-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  margin-top:30px;
+}
+.insight-card{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(14px);
+  padding:28px;
+  border-radius:26px;
+  border-left:6px solid #ffeb3b;
+}
+
+/* ================= AI VIDEO ================= */
+.video-card{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(14px);
+  padding:28px;
+  border-radius:15px;
+  border-left:6px solid #ffeb3b;
+  margin-top:40px;
+}
+.video-wrapper{
+  position:relative;
+  width:100%;
+  padding-top:56.25%;
+  margin-top:15px;
+  border-radius:18px;
+  overflow:hidden;
+}
+.video-wrapper iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:75%;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🌊 SeaTrace: Marine Pollution Intelligence
+<div class="floating-icon">🌐</div>
+<div class="floating-icon">💧</div>
+<div class="floating-icon">🔬</div>
+</header>
+<button onclick="window.location.href='/dashboard'" class="back-dashboard">
+⬅ Back to Dashboard
+</button>
+
+
+<nav>
+<button onclick="showSection('analysis',this)" class="active">📊 Analysis</button>
+<button onclick="showSection('detection',this)">🔬 Detection</button>
+<button onclick="showSection('prediction',this)">🔮 Prediction</button>
+<button onclick="showSection('ai',this)">🧠 AI Insights</button>
+</nav>
+
+<!-- ================= ANALYSIS ================= -->
+<section id="analysis" class="active">
+<h2>📊 Pollution Severity Analysis</h2>
+<select id="region">
+<option>Indian Ocean</option>
+<option>Bay of Bengal</option>
+<option>Arabian Sea</option>
+</select>
+
+<select id="year">
+<option>2019</option><option>2020</option>
+<option>2021</option><option>2022</option>
+<option>2023</option>
+</select>
+
+<button class="action" onclick="loadAnalysis()">Generate Analysis</button>
+
+<div class="container">
+<div class="card">
+<h3>📈 Severity Trend</h3>
+<canvas id="chart"></canvas>
+</div>
+<div class="card">
+<h3>🗺 Pollution Heatmap</h3>
+<iframe id="map"></iframe>
+</div>
+</div>
+</section>
+
+<!-- ================= DETECTION ================= -->
+<section id="detection">
+<h2>🔬 AI-Powered Marine Pollution Detection</h2>
+
+<!-- MODES -->
+<div class="mode-grid">
+<div class="mode-card active" onclick="selectMode('plastic',this)">🧴 Plastic Detection</div>
+<div class="mode-card" onclick="selectMode('oil',this)">🛢 Oil Spill Segmentation</div>
+</div>
+
+<!-- UPLOAD + RUN -->
+<!-- UPLOAD + RUN (Classy Layout) -->
+<div class="upload-run-classy">
+  <div class="upload-box" onclick="imageUpload.click()">
+    <h3>📤 Upload Image</h3>
+    <p style="font-size:14px;opacity:.85">Satellite / Drone</p>
+    <input type="file" id="imageUpload" hidden accept="image/*" onchange="previewImage(event)">
+  </div>
+
+  <button class="detect-btn" onclick="detectPollution()">🚀 RUN DETECTION</button>
+</div>
+
+
+<!-- OUTPUT GRID -->
+<div class="detect-grid">
+<div class="card">
+<h3>📷 Original Image</h3>
+<div class="image-box" id="originalPreview">No Image</div>
+</div>
+
+<div class="card">
+<h3>🧠 Detected Output</h3>
+<div class="image-box" id="annotatedPreview">Awaiting Detection</div>
+<p id="detectionInfo">Plastics Detected: 0 | Oil Spill: No</p>
+</div>
+</div>
+</section>
+
+<!-- ================= MITIGATION MODAL ================= -->
+<div id="mitigationModal">
+  <div class="modal-content">
+    <h3>🚨 Mitigation Strategy</h3>
+    <div id="mitigationPopup"></div>
+    <button class="close-btn" onclick="closeMitigation()">✖ Close</button>
+  </div>
+</div>
+
+<!-- ================= PREDICTION ================= -->
+<section id="prediction">
+<h2>🔮 Pollution Spread Prediction</h2>
+<select id="predictWaterbody">
+<option value="1">Indian Ocean</option>
+<option value="2">Bay of Bengal</option>
+<option value="3">Arabian Sea</option>
+</select>
+<button class="action" onclick="loadPrediction()">Generate Prediction</button>
+
+<div class="card" style="margin-top:30px;">
+<iframe id="predictionMap"></iframe>
+</div>
+</section>
+
+<!-- ================= AI ENVIRONMENTAL INSIGHTS ================= -->
+<section id="ai">
+<h2>🧠 AI Environmental Insights</h2>
+
+<div class="insight-grid">
+<div class="insight-card">
+<h3>Oil Spill Impact</h3>
+<p>Oil spills introduce toxic hydrocarbons that poison marine ecosystems.</p>
+</div>
+<div class="insight-card">
+<h3>Plastic Pollution Impact</h3>
+<p>Plastic ingestion and microplastics cause long-term biodiversity loss.</p>
+</div>
+<div class="insight-card">
+<h3>Long-Term Consequences</h3>
+<p>Marine pollution weakens climate resilience and ocean health.</p>
+</div>
+</div>
+
+<div class="video-card">
+<h3>🎥 Marine Pollution Explained</h3>
+<div class="video-wrapper">
+<iframe src="https://www.youtube.com/embed/8MXJC_518Yc" allowfullscreen></iframe>
+</div>
+</div>
+</section>
+
+<script>
+let chart;
+let mode="plastic";
+
+function showSection(id, btn) {
+  // Switch sections
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  // Update nav buttons
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  // Show / Hide Back button
+  const backBtn = document.getElementById("backBtn");
+
+  if (id === "analysis") {
+    backBtn.style.display = "none"; // hide on dashboard
+  } else {
+    backBtn.style.display = "block"; // show everywhere else
+  }
+}
+// Open correct section when coming from dashboard
+const params = new URLSearchParams(window.location.search);
+const section = params.get("section");
+
+if(section){
+  const map = {
+    analysis: 0,
+    detection: 1,
+    prediction: 2,
+    ai: 3
+  };
+
+  const buttons = document.querySelectorAll("nav button");
+  showSection(section, buttons[map[section]]);
+}
+
+
+
+function selectMode(m,el){
+mode=m;
+document.querySelectorAll(".mode-card").forEach(c=>c.classList.remove("active"));
+el.classList.add("active");
+}
+
+function previewImage(e){
+const r=new FileReader();
+r.onload=()=>originalPreview.innerHTML=`<img src="${r.result}">`;
+r.readAsDataURL(e.target.files[0]);
+}
+
+function detectPollution() {
+    const f = imageUpload.files[0];
+    if (!f) {
+        alert("Please upload an image");
+        return;
+    }
+
+    const fd = new FormData();
+    fd.append("image", f);
+    fd.append("mode", mode);
+
+    fetch("/detect", { method: "POST", body: fd })
+    .then(r => r.json())
+    .then(d => {
+        // Show annotated image
+        annotatedPreview.innerHTML = `<img src="${d.annotated_image}">`;
+
+        let content = '';
+        let infoText = '';
+
+        if (mode === "plastic") {
+            // Only plastics info
+            content = `
+                <ul>
+                    <li>Targeted plastic cleanup ✅</li>
+                    <li>Source reduction ✅</li>
+                    <li>Marine life protection ✅</li>
+                </ul>`;
+            
+        } else if (mode === "oil") {
+            // Only oil info
+            content = `
+                <ul>
+                    <li>Deploy containment booms ✅</li>
+                    <li>Skimming & recovery ✅</li>
+                    <li>Protect coastlines ✅</li>
+                </ul>`;
+            infoText = `Oil Spill Detected: ${d.oil_detected ? "Yes" : "No"}`;
+        }
+
+        // Update UI
+        document.getElementById('detectionInfo').innerText = infoText;
+        document.getElementById('mitigationPopup').innerHTML = content;
+        document.getElementById('mitigationModal').style.display = 'flex';
+    });
+}
+
+
+function closeMitigation(){
+document.getElementById('mitigationModal').style.display='none';
+}
+
+function loadAnalysis(){
+fetch("/generate-heatmap",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({region:region.value,year:year.value})
+})
+.then(r=>r.json())
+.then(d=>{
+map.src=d.map_url;
+if(chart) chart.destroy();
+const ctx=document.getElementById("chart").getContext("2d");
+chart=new Chart(ctx,{
+type:"line",
+data:{
+labels:d.severity_data.years,
+datasets:[{
+label:"Severity Index",
+data:d.severity_data.values,
+borderColor:"#ff4d4d",
+backgroundColor:"rgba(255,77,77,.25)",
+fill:true,
+tension:0.45,
+pointRadius:6,
+pointHoverRadius:10
+}]
+},
+options:{
+plugins:{legend:{labels:{color:"white"}}},
+scales:{x:{ticks:{color:"white"}},y:{ticks:{color:"white"}}}
+}
+});
+});
+}
+
+function loadPrediction(){
+fetch("/predict-heatmap",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({waterbody:predictWaterbody.value})
+})
+.then(r=>r.json())
+.then(d=>predictionMap.src=d.map_url);
+}
+
+loadAnalysis();
+function goToDashboard() {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById("analysis").classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.querySelector("nav button").classList.add("active");
+
+  document.getElementById("backBtn").style.display = "none";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b7a4e30b47d1e7becd9bd71e435cd6c6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_b7a4e30b47d1e7becd9bd71e435cd6c6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b7a4e30b47d1e7becd9bd71e435cd6c6 = L.map(
+                "map_b7a4e30b47d1e7becd9bd71e435cd6c6",
+                {
+                    center: [0.0, 75.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 3,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+
+            
+
+        
+    
+            var tile_layer_c03ad7616e525e99c461af9ccf5263e5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c03ad7616e525e99c461af9ccf5263e5.addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+            var circle_marker_fa8afd65d1c9c3cfd487fba88e8bf959 = L.circleMarker(
+                [-20.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 139893.45000000438, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_05e4674261c8d9912405eec74d04233f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_539bd098b28e11d06170f0a5132b0fce = $(`<div id="html_539bd098b28e11d06170f0a5132b0fce" style="width: 100.0%; height: 100.0%;">Oil Area: 98.76 km²<br>Plastic Density: 2797.77 items/km²</div>`)[0];
+                popup_05e4674261c8d9912405eec74d04233f.setContent(html_539bd098b28e11d06170f0a5132b0fce);
+            
+        
+
+        circle_marker_fa8afd65d1c9c3cfd487fba88e8bf959.bindPopup(popup_05e4674261c8d9912405eec74d04233f)
+        ;
+
+        
+    
+    
+            var circle_marker_a1e24334c0662b095fbc3a6bc6d042f4 = L.circleMarker(
+                [-20.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 242518.2500000007, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_5e6e84e99af9fb52632b30f9658b0a7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09bf6cde1ade2da711c729bfc37a0a2d = $(`<div id="html_09bf6cde1ade2da711c729bfc37a0a2d" style="width: 100.0%; height: 100.0%;">Oil Area: 249.09 km²<br>Plastic Density: 4850.27 items/km²</div>`)[0];
+                popup_5e6e84e99af9fb52632b30f9658b0a7f.setContent(html_09bf6cde1ade2da711c729bfc37a0a2d);
+            
+        
+
+        circle_marker_a1e24334c0662b095fbc3a6bc6d042f4.bindPopup(popup_5e6e84e99af9fb52632b30f9658b0a7f)
+        ;
+
+        
+    
+    
+            var circle_marker_4188a27bed8bd5fcc9f0dd85e44415ce = L.circleMarker(
+                [-20.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 114968.05000000866, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_661ef9010c3e0e036b1a275940a42064 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1a6b816bf6a30255dab6c1d255980a8 = $(`<div id="html_a1a6b816bf6a30255dab6c1d255980a8" style="width: 100.0%; height: 100.0%;">Oil Area: 169.07 km²<br>Plastic Density: 2299.26 items/km²</div>`)[0];
+                popup_661ef9010c3e0e036b1a275940a42064.setContent(html_a1a6b816bf6a30255dab6c1d255980a8);
+            
+        
+
+        circle_marker_4188a27bed8bd5fcc9f0dd85e44415ce.bindPopup(popup_661ef9010c3e0e036b1a275940a42064)
+        ;
+
+        
+    
+    
+            var circle_marker_5042a0eff997c748ceb94f7f9fe0201a = L.circleMarker(
+                [-20.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 246706.5000000014, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_2c8592c9d0c2608edf36e073773c7884 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b6f2513e0198a00fb400dfb91b336e73 = $(`<div id="html_b6f2513e0198a00fb400dfb91b336e73" style="width: 100.0%; height: 100.0%;">Oil Area: 123.59 km²<br>Plastic Density: 4934.03 items/km²</div>`)[0];
+                popup_2c8592c9d0c2608edf36e073773c7884.setContent(html_b6f2513e0198a00fb400dfb91b336e73);
+            
+        
+
+        circle_marker_5042a0eff997c748ceb94f7f9fe0201a.bindPopup(popup_2c8592c9d0c2608edf36e073773c7884)
+        ;
+
+        
+    
+    
+            var circle_marker_584dcab5d839b653893988103a3f35a1 = L.circleMarker(
+                [-20.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 183240.89999999967, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_7f7f35f7c9ab238a44f193dc4fa0d404 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21f80f487df71144b3c3c4befeeb1331 = $(`<div id="html_21f80f487df71144b3c3c4befeeb1331" style="width: 100.0%; height: 100.0%;">Oil Area: 248.93 km²<br>Plastic Density: 3664.72 items/km²</div>`)[0];
+                popup_7f7f35f7c9ab238a44f193dc4fa0d404.setContent(html_21f80f487df71144b3c3c4befeeb1331);
+            
+        
+
+        circle_marker_584dcab5d839b653893988103a3f35a1.bindPopup(popup_7f7f35f7c9ab238a44f193dc4fa0d404)
+        ;
+
+        
+    
+    
+            var circle_marker_179e13491e4bab4b69b468dc36d6b854 = L.circleMarker(
+                [-20.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 273408.29999999376, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_67011c497ea055034e079d5f11c9cf65 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e90a76dfc295b005521aba06b0dd2f9 = $(`<div id="html_7e90a76dfc295b005521aba06b0dd2f9" style="width: 100.0%; height: 100.0%;">Oil Area: 236.79 km²<br>Plastic Density: 5468.07 items/km²</div>`)[0];
+                popup_67011c497ea055034e079d5f11c9cf65.setContent(html_7e90a76dfc295b005521aba06b0dd2f9);
+            
+        
+
+        circle_marker_179e13491e4bab4b69b468dc36d6b854.bindPopup(popup_67011c497ea055034e079d5f11c9cf65)
+        ;
+
+        
+    
+    
+            var circle_marker_efbec4b1eda2586a885e02be21a00424 = L.circleMarker(
+                [-12.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 216004.60000000137, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_608c47b45ef45432dbf480c8a8d37935 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4404da3fcc6e115b64c324a78e202e2 = $(`<div id="html_e4404da3fcc6e115b64c324a78e202e2" style="width: 100.0%; height: 100.0%;">Oil Area: 85.54 km²<br>Plastic Density: 4319.99 items/km²</div>`)[0];
+                popup_608c47b45ef45432dbf480c8a8d37935.setContent(html_e4404da3fcc6e115b64c324a78e202e2);
+            
+        
+
+        circle_marker_efbec4b1eda2586a885e02be21a00424.bindPopup(popup_608c47b45ef45432dbf480c8a8d37935)
+        ;
+
+        
+    
+    
+            var circle_marker_53522d65981ade8092abf77a636e7615 = L.circleMarker(
+                [-12.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 213564.99999999767, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_a6bb0b04b51f44c063f57bdbb213b562 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8aacad49dd9d1ece40272e5daa444bf5 = $(`<div id="html_8aacad49dd9d1ece40272e5daa444bf5" style="width: 100.0%; height: 100.0%;">Oil Area: 181.55 km²<br>Plastic Density: 4271.20 items/km²</div>`)[0];
+                popup_a6bb0b04b51f44c063f57bdbb213b562.setContent(html_8aacad49dd9d1ece40272e5daa444bf5);
+            
+        
+
+        circle_marker_53522d65981ade8092abf77a636e7615.bindPopup(popup_a6bb0b04b51f44c063f57bdbb213b562)
+        ;
+
+        
+    
+    
+            var circle_marker_84775887f7ae749b41377e60e7e921ea = L.circleMarker(
+                [-12.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 195809.5999999973, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_5f1ade681fcb44a027b3455ec2c39fd4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6119e5a79cce98169c027baee618b73e = $(`<div id="html_6119e5a79cce98169c027baee618b73e" style="width: 100.0%; height: 100.0%;">Oil Area: 255.90 km²<br>Plastic Density: 3916.09 items/km²</div>`)[0];
+                popup_5f1ade681fcb44a027b3455ec2c39fd4.setContent(html_6119e5a79cce98169c027baee618b73e);
+            
+        
+
+        circle_marker_84775887f7ae749b41377e60e7e921ea.bindPopup(popup_5f1ade681fcb44a027b3455ec2c39fd4)
+        ;
+
+        
+    
+    
+            var circle_marker_2ee02db171a397ef23902ee078bda9e2 = L.circleMarker(
+                [-12.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 223080.0, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0a2fcd425ba0af4d92fea17b5f5ad36f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_343c0ba34968c7306d94dbb50252ce3b = $(`<div id="html_343c0ba34968c7306d94dbb50252ce3b" style="width: 100.0%; height: 100.0%;">Oil Area: 319.65 km²<br>Plastic Density: 4461.50 items/km²</div>`)[0];
+                popup_0a2fcd425ba0af4d92fea17b5f5ad36f.setContent(html_343c0ba34968c7306d94dbb50252ce3b);
+            
+        
+
+        circle_marker_2ee02db171a397ef23902ee078bda9e2.bindPopup(popup_0a2fcd425ba0af4d92fea17b5f5ad36f)
+        ;
+
+        
+    
+    
+            var circle_marker_98982bff445708baac6f5d3316d1eec9 = L.circleMarker(
+                [-12.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 176039.84999999637, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_188750091b0f0b6a7fdf32dbe8d36baf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49b57df7a4c1ab5db933284086050ad0 = $(`<div id="html_49b57df7a4c1ab5db933284086050ad0" style="width: 100.0%; height: 100.0%;">Oil Area: 132.85 km²<br>Plastic Density: 3520.70 items/km²</div>`)[0];
+                popup_188750091b0f0b6a7fdf32dbe8d36baf.setContent(html_49b57df7a4c1ab5db933284086050ad0);
+            
+        
+
+        circle_marker_98982bff445708baac6f5d3316d1eec9.bindPopup(popup_188750091b0f0b6a7fdf32dbe8d36baf)
+        ;
+
+        
+    
+    
+            var circle_marker_d36348e5603e166d2e93a79b3f2103fd = L.circleMarker(
+                [-12.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 235475.74999999895, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0f8890320f8e34edb2896e7a326978e4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81ce700e8321c9f62a21dc6446c34397 = $(`<div id="html_81ce700e8321c9f62a21dc6446c34397" style="width: 100.0%; height: 100.0%;">Oil Area: 194.19 km²<br>Plastic Density: 4709.41 items/km²</div>`)[0];
+                popup_0f8890320f8e34edb2896e7a326978e4.setContent(html_81ce700e8321c9f62a21dc6446c34397);
+            
+        
+
+        circle_marker_d36348e5603e166d2e93a79b3f2103fd.bindPopup(popup_0f8890320f8e34edb2896e7a326978e4)
+        ;
+
+        
+    
+    
+            var circle_marker_b239b34e557d34a66ccb0af581f982d4 = L.circleMarker(
+                [-4.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 163760.0500000012, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0dc4b6317d25db8008607202c2f43bd7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a45dfc01f3dc3630b6e373716f50859a = $(`<div id="html_a45dfc01f3dc3630b6e373716f50859a" style="width: 100.0%; height: 100.0%;">Oil Area: 259.85 km²<br>Plastic Density: 3275.10 items/km²</div>`)[0];
+                popup_0dc4b6317d25db8008607202c2f43bd7.setContent(html_a45dfc01f3dc3630b6e373716f50859a);
+            
+        
+
+        circle_marker_b239b34e557d34a66ccb0af581f982d4.bindPopup(popup_0dc4b6317d25db8008607202c2f43bd7)
+        ;
+
+        
+    
+    
+            var circle_marker_dd7d4a818051c17db21e2a14945164c3 = L.circleMarker(
+                [-4.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 180165.9000000055, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_c3a62f4491e49a3a7fb1ecc2b9a9a067 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f381c681901ef8b93c7e751eaa33456 = $(`<div id="html_3f381c681901ef8b93c7e751eaa33456" style="width: 100.0%; height: 100.0%;">Oil Area: 0.00 km²<br>Plastic Density: 3603.22 items/km²</div>`)[0];
+                popup_c3a62f4491e49a3a7fb1ecc2b9a9a067.setContent(html_3f381c681901ef8b93c7e751eaa33456);
+            
+        
+
+        circle_marker_dd7d4a818051c17db21e2a14945164c3.bindPopup(popup_c3a62f4491e49a3a7fb1ecc2b9a9a067)
+        ;
+
+        
+    
+    
+            var circle_marker_062b2c1debb152348e226de66ed0e127 = L.circleMarker(
+                [-4.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 228919.05000000086, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_198ea487657ab1006ba6ef5a1345e0d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d9055f7bb82a4d13edf87b92a62403e = $(`<div id="html_9d9055f7bb82a4d13edf87b92a62403e" style="width: 100.0%; height: 100.0%;">Oil Area: 92.84 km²<br>Plastic Density: 4578.28 items/km²</div>`)[0];
+                popup_198ea487657ab1006ba6ef5a1345e0d2.setContent(html_9d9055f7bb82a4d13edf87b92a62403e);
+            
+        
+
+        circle_marker_062b2c1debb152348e226de66ed0e127.bindPopup(popup_198ea487657ab1006ba6ef5a1345e0d2)
+        ;
+
+        
+    
+    
+            var circle_marker_8329b902133aa3ffb62f1bdf791bbcb5 = L.circleMarker(
+                [-4.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 147223.40000000084, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_655760e1ce02bbce7efb3a84b9888650 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_13e66263f9d41708c99fad9d450935a3 = $(`<div id="html_13e66263f9d41708c99fad9d450935a3" style="width: 100.0%; height: 100.0%;">Oil Area: 186.42 km²<br>Plastic Density: 2944.37 items/km²</div>`)[0];
+                popup_655760e1ce02bbce7efb3a84b9888650.setContent(html_13e66263f9d41708c99fad9d450935a3);
+            
+        
+
+        circle_marker_8329b902133aa3ffb62f1bdf791bbcb5.bindPopup(popup_655760e1ce02bbce7efb3a84b9888650)
+        ;
+
+        
+    
+    
+            var circle_marker_11e2d17e3921dba42eeec107333387df = L.circleMarker(
+                [-4.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 226164.6000000005, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_9b143832462b26a7e72495c60a1a1205 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1aa0ede6b5212f344e8049741533f364 = $(`<div id="html_1aa0ede6b5212f344e8049741533f364" style="width: 100.0%; height: 100.0%;">Oil Area: 201.41 km²<br>Plastic Density: 4523.19 items/km²</div>`)[0];
+                popup_9b143832462b26a7e72495c60a1a1205.setContent(html_1aa0ede6b5212f344e8049741533f364);
+            
+        
+
+        circle_marker_11e2d17e3921dba42eeec107333387df.bindPopup(popup_9b143832462b26a7e72495c60a1a1205)
+        ;
+
+        
+    
+    
+            var circle_marker_228cc49e3571681ec53660e7a97b9051 = L.circleMarker(
+                [-4.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 128354.2499999993, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_3d5b57e0332e0fddd453f4a6ea6b2cfb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de745a2b7cf042a480c32aaefa4cbbfc = $(`<div id="html_de745a2b7cf042a480c32aaefa4cbbfc" style="width: 100.0%; height: 100.0%;">Oil Area: 67.65 km²<br>Plastic Density: 2566.98 items/km²</div>`)[0];
+                popup_3d5b57e0332e0fddd453f4a6ea6b2cfb.setContent(html_de745a2b7cf042a480c32aaefa4cbbfc);
+            
+        
+
+        circle_marker_228cc49e3571681ec53660e7a97b9051.bindPopup(popup_3d5b57e0332e0fddd453f4a6ea6b2cfb)
+        ;
+
+        
+    
+    
+            var circle_marker_912806219d5bec1ffd2a983529d60a5f = L.circleMarker(
+                [4.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 222205.90000000055, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0d97cb96f73b447b588cb9812b0f45e4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90d25cf6edc6bf55b15d8a363471f046 = $(`<div id="html_90d25cf6edc6bf55b15d8a363471f046" style="width: 100.0%; height: 100.0%;">Oil Area: 143.38 km²<br>Plastic Density: 4444.02 items/km²</div>`)[0];
+                popup_0d97cb96f73b447b588cb9812b0f45e4.setContent(html_90d25cf6edc6bf55b15d8a363471f046);
+            
+        
+
+        circle_marker_912806219d5bec1ffd2a983529d60a5f.bindPopup(popup_0d97cb96f73b447b588cb9812b0f45e4)
+        ;
+
+        
+    
+    
+            var circle_marker_a1990434729b07e705bb41dcc8b20637 = L.circleMarker(
+                [4.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 246699.650000002, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_f6f8230d9ccaa76f6d9dece34eb0fa52 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d598168f2b03072348d6883b30027774 = $(`<div id="html_d598168f2b03072348d6883b30027774" style="width: 100.0%; height: 100.0%;">Oil Area: 168.46 km²<br>Plastic Density: 4933.89 items/km²</div>`)[0];
+                popup_f6f8230d9ccaa76f6d9dece34eb0fa52.setContent(html_d598168f2b03072348d6883b30027774);
+            
+        
+
+        circle_marker_a1990434729b07e705bb41dcc8b20637.bindPopup(popup_f6f8230d9ccaa76f6d9dece34eb0fa52)
+        ;
+
+        
+    
+    
+            var circle_marker_ae312cac08f73b07b7ecba290e22cf99 = L.circleMarker(
+                [4.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 205192.69999999786, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_ef359bf2a7e2c1c006c877958cf7c372 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27aea50d8d2541fa6cd460c8feb03306 = $(`<div id="html_27aea50d8d2541fa6cd460c8feb03306" style="width: 100.0%; height: 100.0%;">Oil Area: 242.63 km²<br>Plastic Density: 4103.75 items/km²</div>`)[0];
+                popup_ef359bf2a7e2c1c006c877958cf7c372.setContent(html_27aea50d8d2541fa6cd460c8feb03306);
+            
+        
+
+        circle_marker_ae312cac08f73b07b7ecba290e22cf99.bindPopup(popup_ef359bf2a7e2c1c006c877958cf7c372)
+        ;
+
+        
+    
+    
+            var circle_marker_d92a02cc4d6c79de010937b1afe81875 = L.circleMarker(
+                [4.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 135393.60000000568, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_f74643a07d4f6685900b42462d5a11c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_99714ddf36e770f529de354c181fc18b = $(`<div id="html_99714ddf36e770f529de354c181fc18b" style="width: 100.0%; height: 100.0%;">Oil Area: 99.14 km²<br>Plastic Density: 2707.77 items/km²</div>`)[0];
+                popup_f74643a07d4f6685900b42462d5a11c1.setContent(html_99714ddf36e770f529de354c181fc18b);
+            
+        
+
+        circle_marker_d92a02cc4d6c79de010937b1afe81875.bindPopup(popup_f74643a07d4f6685900b42462d5a11c1)
+        ;
+
+        
+    
+    
+            var circle_marker_d2f29193cfaf9ca1086a4c72bbb31362 = L.circleMarker(
+                [4.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 308427.9500000016, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_f8e8c293980893d3717910cf15193316 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c6685f5c956c9e27795103b3ab66d11 = $(`<div id="html_0c6685f5c956c9e27795103b3ab66d11" style="width: 100.0%; height: 100.0%;">Oil Area: 181.01 km²<br>Plastic Density: 6168.46 items/km²</div>`)[0];
+                popup_f8e8c293980893d3717910cf15193316.setContent(html_0c6685f5c956c9e27795103b3ab66d11);
+            
+        
+
+        circle_marker_d2f29193cfaf9ca1086a4c72bbb31362.bindPopup(popup_f8e8c293980893d3717910cf15193316)
+        ;
+
+        
+    
+    
+            var circle_marker_4512b2b0f64159d47fe3fe81e3c23b09 = L.circleMarker(
+                [4.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 147782.15000000317, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_7bc701163dcbbb2605ba7c97aa9b396c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_abfd74b6375798d02d6e6e6318a9a085 = $(`<div id="html_abfd74b6375798d02d6e6e6318a9a085" style="width: 100.0%; height: 100.0%;">Oil Area: 77.69 km²<br>Plastic Density: 2955.54 items/km²</div>`)[0];
+                popup_7bc701163dcbbb2605ba7c97aa9b396c.setContent(html_abfd74b6375798d02d6e6e6318a9a085);
+            
+        
+
+        circle_marker_4512b2b0f64159d47fe3fe81e3c23b09.bindPopup(popup_7bc701163dcbbb2605ba7c97aa9b396c)
+        ;
+
+        
+    
+    
+            var circle_marker_7c97336944e21a45862d1e5dc6e152c2 = L.circleMarker(
+                [12.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 204697.90000000037, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_7dbff7b9bda7ae6c2b12b07b2da9cb0a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44c6dcd43134210027a0611ee3f8450b = $(`<div id="html_44c6dcd43134210027a0611ee3f8450b" style="width: 100.0%; height: 100.0%;">Oil Area: 269.30 km²<br>Plastic Density: 4093.86 items/km²</div>`)[0];
+                popup_7dbff7b9bda7ae6c2b12b07b2da9cb0a.setContent(html_44c6dcd43134210027a0611ee3f8450b);
+            
+        
+
+        circle_marker_7c97336944e21a45862d1e5dc6e152c2.bindPopup(popup_7dbff7b9bda7ae6c2b12b07b2da9cb0a)
+        ;
+
+        
+    
+    
+            var circle_marker_315722184ad075d44d0924c9b95ee408 = L.circleMarker(
+                [12.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 243660.4500000013, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_2f1d686a2d3ce164c1a5b9aebe96d8fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_311ac8bfe99e7c06b9173a4f1d28f6b5 = $(`<div id="html_311ac8bfe99e7c06b9173a4f1d28f6b5" style="width: 100.0%; height: 100.0%;">Oil Area: 165.11 km²<br>Plastic Density: 4873.11 items/km²</div>`)[0];
+                popup_2f1d686a2d3ce164c1a5b9aebe96d8fd.setContent(html_311ac8bfe99e7c06b9173a4f1d28f6b5);
+            
+        
+
+        circle_marker_315722184ad075d44d0924c9b95ee408.bindPopup(popup_2f1d686a2d3ce164c1a5b9aebe96d8fd)
+        ;
+
+        
+    
+    
+            var circle_marker_74485f1e6815035d44224f7382410dcf = L.circleMarker(
+                [12.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 223999.1999999981, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_ebc23032a2391afc702593e24ed36ed9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_93d078c4ef51f8148eb022ebda308c67 = $(`<div id="html_93d078c4ef51f8148eb022ebda308c67" style="width: 100.0%; height: 100.0%;">Oil Area: 206.53 km²<br>Plastic Density: 4479.88 items/km²</div>`)[0];
+                popup_ebc23032a2391afc702593e24ed36ed9.setContent(html_93d078c4ef51f8148eb022ebda308c67);
+            
+        
+
+        circle_marker_74485f1e6815035d44224f7382410dcf.bindPopup(popup_ebc23032a2391afc702593e24ed36ed9)
+        ;
+
+        
+    
+    
+            var circle_marker_7b0704f10fd67e422082b9228deefaa2 = L.circleMarker(
+                [12.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 226052.0500000003, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_34e21e983344bb28347701f550aa4cde = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_117d99f4f2cf95ec6d33cb3c3c201c32 = $(`<div id="html_117d99f4f2cf95ec6d33cb3c3c201c32" style="width: 100.0%; height: 100.0%;">Oil Area: 135.97 km²<br>Plastic Density: 4520.94 items/km²</div>`)[0];
+                popup_34e21e983344bb28347701f550aa4cde.setContent(html_117d99f4f2cf95ec6d33cb3c3c201c32);
+            
+        
+
+        circle_marker_7b0704f10fd67e422082b9228deefaa2.bindPopup(popup_34e21e983344bb28347701f550aa4cde)
+        ;
+
+        
+    
+    
+            var circle_marker_14bbbbc29611d6d5ee35ccbe93042e55 = L.circleMarker(
+                [12.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 212516.05000000098, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_d74234f6429f102c8a9d08e9311c94de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_667795a8a4f027353046023a8901d787 = $(`<div id="html_667795a8a4f027353046023a8901d787" style="width: 100.0%; height: 100.0%;">Oil Area: 173.20 km²<br>Plastic Density: 4250.22 items/km²</div>`)[0];
+                popup_d74234f6429f102c8a9d08e9311c94de.setContent(html_667795a8a4f027353046023a8901d787);
+            
+        
+
+        circle_marker_14bbbbc29611d6d5ee35ccbe93042e55.bindPopup(popup_d74234f6429f102c8a9d08e9311c94de)
+        ;
+
+        
+    
+    
+            var circle_marker_907c6481f72287965e22af746ff7de22 = L.circleMarker(
+                [12.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 146772.3000000068, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0c96f132111318a5e1d07ad4bfd25c03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4ff6fba88192c2515c0b8571f052fd1 = $(`<div id="html_a4ff6fba88192c2515c0b8571f052fd1" style="width: 100.0%; height: 100.0%;">Oil Area: 163.21 km²<br>Plastic Density: 2935.35 items/km²</div>`)[0];
+                popup_0c96f132111318a5e1d07ad4bfd25c03.setContent(html_a4ff6fba88192c2515c0b8571f052fd1);
+            
+        
+
+        circle_marker_907c6481f72287965e22af746ff7de22.bindPopup(popup_0c96f132111318a5e1d07ad4bfd25c03)
+        ;
+
+        
+    
+    
+            var circle_marker_8665efa73792093396c9912145658ca6 = L.circleMarker(
+                [20.0, 40.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 194575.34999999887, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0e1588002fdd8e548ff20235db6d6ed6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac38bcf184e60a4dc4375345a4ae1539 = $(`<div id="html_ac38bcf184e60a4dc4375345a4ae1539" style="width: 100.0%; height: 100.0%;">Oil Area: 226.86 km²<br>Plastic Density: 3891.41 items/km²</div>`)[0];
+                popup_0e1588002fdd8e548ff20235db6d6ed6.setContent(html_ac38bcf184e60a4dc4375345a4ae1539);
+            
+        
+
+        circle_marker_8665efa73792093396c9912145658ca6.bindPopup(popup_0e1588002fdd8e548ff20235db6d6ed6)
+        ;
+
+        
+    
+    
+            var circle_marker_a30d017a8922dcc0c88e2b38ccd0bf6c = L.circleMarker(
+                [20.0, 52.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 162075.84999999788, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_96b90529da5baafcaf13ca8a77675107 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_991316746872b4fd1c6997bc25bae3ed = $(`<div id="html_991316746872b4fd1c6997bc25bae3ed" style="width: 100.0%; height: 100.0%;">Oil Area: 14.43 km²<br>Plastic Density: 3241.42 items/km²</div>`)[0];
+                popup_96b90529da5baafcaf13ca8a77675107.setContent(html_991316746872b4fd1c6997bc25bae3ed);
+            
+        
+
+        circle_marker_a30d017a8922dcc0c88e2b38ccd0bf6c.bindPopup(popup_96b90529da5baafcaf13ca8a77675107)
+        ;
+
+        
+    
+    
+            var circle_marker_dd48cef2e461bf22760b745763ed5a4f = L.circleMarker(
+                [20.0, 64.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 194675.44999999925, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_82520d46cbd102f3f6ed2d01fdf1ba67 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3bcd842410c6e9da3cdfa95736cf58f = $(`<div id="html_d3bcd842410c6e9da3cdfa95736cf58f" style="width: 100.0%; height: 100.0%;">Oil Area: 214.49 km²<br>Plastic Density: 3893.41 items/km²</div>`)[0];
+                popup_82520d46cbd102f3f6ed2d01fdf1ba67.setContent(html_d3bcd842410c6e9da3cdfa95736cf58f);
+            
+        
+
+        circle_marker_dd48cef2e461bf22760b745763ed5a4f.bindPopup(popup_82520d46cbd102f3f6ed2d01fdf1ba67)
+        ;
+
+        
+    
+    
+            var circle_marker_790bf126d99e4ce4ee29ff6045f97665 = L.circleMarker(
+                [20.0, 76.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 246315.70000000182, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_6654b574e53bb87707dd1de296caea6d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f10235328cf88bc5f614a9a44334c57 = $(`<div id="html_9f10235328cf88bc5f614a9a44334c57" style="width: 100.0%; height: 100.0%;">Oil Area: 178.20 km²<br>Plastic Density: 4926.21 items/km²</div>`)[0];
+                popup_6654b574e53bb87707dd1de296caea6d.setContent(html_9f10235328cf88bc5f614a9a44334c57);
+            
+        
+
+        circle_marker_790bf126d99e4ce4ee29ff6045f97665.bindPopup(popup_6654b574e53bb87707dd1de296caea6d)
+        ;
+
+        
+    
+    
+            var circle_marker_44f61655cc870c6f0d300d73c06e9f7b = L.circleMarker(
+                [20.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 292777.350000008, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_0c1d58906c0848fbb83d01a08a3029ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cdec29e85ec51e31f4dd03472b967733 = $(`<div id="html_cdec29e85ec51e31f4dd03472b967733" style="width: 100.0%; height: 100.0%;">Oil Area: 108.11 km²<br>Plastic Density: 5855.45 items/km²</div>`)[0];
+                popup_0c1d58906c0848fbb83d01a08a3029ff.setContent(html_cdec29e85ec51e31f4dd03472b967733);
+            
+        
+
+        circle_marker_44f61655cc870c6f0d300d73c06e9f7b.bindPopup(popup_0c1d58906c0848fbb83d01a08a3029ff)
+        ;
+
+        
+    
+    
+            var circle_marker_9cf3a6ccf16a9b55a8521b136280caff = L.circleMarker(
+                [20.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 196970.7499999972, "stroke": true, "weight": 3}
+            ).addTo(map_b7a4e30b47d1e7becd9bd71e435cd6c6);
+        
+    
+        var popup_df57dcdc0faaf074f7d681abe34be12f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4d4e7ae2171eb6165ea94fac293e871 = $(`<div id="html_a4d4e7ae2171eb6165ea94fac293e871" style="width: 100.0%; height: 100.0%;">Oil Area: 166.87 km²<br>Plastic Density: 3939.31 items/km²</div>`)[0];
+                popup_df57dcdc0faaf074f7d681abe34be12f.setContent(html_a4d4e7ae2171eb6165ea94fac293e871);
+            
+        
+
+        circle_marker_9cf3a6ccf16a9b55a8521b136280caff.bindPopup(popup_df57dcdc0faaf074f7d681abe34be12f)
+        ;
+
+        
+    
+</script>
+</html>

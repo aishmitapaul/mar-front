@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a8c7531aa5b742b46f448e7615c1943c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_a8c7531aa5b742b46f448e7615c1943c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a8c7531aa5b742b46f448e7615c1943c = L.map(
+                "map_a8c7531aa5b742b46f448e7615c1943c",
+                {
+                    center: [15.0, 90.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_62394beb909610a415bb86551681a883 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_62394beb909610a415bb86551681a883.addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+            var heat_map_d944b0d4fdcabdea6790dc1933b87aad = L.heatLayer(
+                [[5.0, 80.0, 0.25762671858419056], [5.0, 84.0, 0.1739968253620364], [5.0, 88.0, 0.3826188277248568], [5.0, 92.0, 0.5335202910126201], [5.0, 96.0, 0.34330498811830557], [5.0, 100.0, 0.3665853976589276], [8.4, 80.0, 0.09149727487483855], [8.4, 84.0, 0.26661969146038433], [8.4, 88.0, 0.19252299906480894], [8.4, 92.0, 0.19902645538522154], [8.4, 96.0, 0.22594124014812902], [8.4, 100.0, 0.14129360498430035], [11.8, 80.0, 0.19430230521322545], [11.8, 84.0, 0.17098759968843713], [11.8, 88.0, 0.44549766572736305], [11.8, 92.0, 0.15238268317500572], [11.8, 96.0, 0.3369390848720225], [11.8, 100.0, 0.266606141316511], [15.2, 80.0, 0.5055925818217847], [15.2, 84.0, 0.13314267282789044], [15.2, 88.0, 0.1510879321638765], [15.2, 92.0, 0.2044188216626399], [15.2, 96.0, 0.3488217937258809], [15.2, 100.0, 0.6581092731300727], [18.6, 80.0, 0.24559907399855405], [18.6, 84.0, 0.376834428226385], [18.6, 88.0, 0.34668722928810086], [18.6, 92.0, 0.5737726817405419], [18.6, 96.0, 0.2932435785750189], [18.6, 100.0, 0.21025280511748493], [22.0, 80.0, 0.16783601600121933], [22.0, 84.0, 0.3073219824528656], [22.0, 88.0, 0.29089251605122096], [22.0, 92.0, 0.14539288481126597], [22.0, 96.0, 0.31037878490206916], [22.0, 100.0, 0.30816385460535317]],
+                {
+  "minOpacity": 0.4,
+  "maxZoom": 18,
+  "radius": 28,
+  "blur": 22,
+}
+            );
+        
+    
+            heat_map_d944b0d4fdcabdea6790dc1933b87aad.addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+            var circle_marker_5fa48d54c90072939147f093ed9469dc = L.circleMarker(
+                [5.0, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_a22059f06a2490222fe76cefe4de79a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47aad8c74f9216209d9d7b240e982604 = $(`<div id="html_47aad8c74f9216209d9d7b240e982604" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.26</div>`)[0];
+                popup_a22059f06a2490222fe76cefe4de79a6.setContent(html_47aad8c74f9216209d9d7b240e982604);
+            
+        
+
+        circle_marker_5fa48d54c90072939147f093ed9469dc.bindPopup(popup_a22059f06a2490222fe76cefe4de79a6)
+        ;
+
+        
+    
+    
+            var circle_marker_fbacca6de9b7dbf990f2154900e0a92c = L.circleMarker(
+                [5.0, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_49815a092092952680c0e90f840b5065 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b07d983dac1d49c0cd32ab6768d59390 = $(`<div id="html_b07d983dac1d49c0cd32ab6768d59390" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.17</div>`)[0];
+                popup_49815a092092952680c0e90f840b5065.setContent(html_b07d983dac1d49c0cd32ab6768d59390);
+            
+        
+
+        circle_marker_fbacca6de9b7dbf990f2154900e0a92c.bindPopup(popup_49815a092092952680c0e90f840b5065)
+        ;
+
+        
+    
+    
+            var circle_marker_2ba4152fed808e8c816e0b991f85abb5 = L.circleMarker(
+                [5.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_7bcc7a0c71a0ed6cd0bd8f17e4f040cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6658357b5cbb432e78a6ef1858a8adb2 = $(`<div id="html_6658357b5cbb432e78a6ef1858a8adb2" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.38</div>`)[0];
+                popup_7bcc7a0c71a0ed6cd0bd8f17e4f040cd.setContent(html_6658357b5cbb432e78a6ef1858a8adb2);
+            
+        
+
+        circle_marker_2ba4152fed808e8c816e0b991f85abb5.bindPopup(popup_7bcc7a0c71a0ed6cd0bd8f17e4f040cd)
+        ;
+
+        
+    
+    
+            var circle_marker_11e5ee078a4665a1cbc9a6e1ed296ce4 = L.circleMarker(
+                [5.0, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_c86c10cff22a3181d6bd2ca8136153a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3096cdde2474b2f95b566e2870f55796 = $(`<div id="html_3096cdde2474b2f95b566e2870f55796" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Medium<br><b>Pollution Index:</b> 0.53</div>`)[0];
+                popup_c86c10cff22a3181d6bd2ca8136153a4.setContent(html_3096cdde2474b2f95b566e2870f55796);
+            
+        
+
+        circle_marker_11e5ee078a4665a1cbc9a6e1ed296ce4.bindPopup(popup_c86c10cff22a3181d6bd2ca8136153a4)
+        ;
+
+        
+    
+    
+            var circle_marker_f45a4455eab0df8ce62d08dbeff7f3fe = L.circleMarker(
+                [5.0, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_a080a24d18f1dfe6aff46d83a3f695d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_149406b1a14922673eb69ef1051411bf = $(`<div id="html_149406b1a14922673eb69ef1051411bf" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.34</div>`)[0];
+                popup_a080a24d18f1dfe6aff46d83a3f695d3.setContent(html_149406b1a14922673eb69ef1051411bf);
+            
+        
+
+        circle_marker_f45a4455eab0df8ce62d08dbeff7f3fe.bindPopup(popup_a080a24d18f1dfe6aff46d83a3f695d3)
+        ;
+
+        
+    
+    
+            var circle_marker_f2b24e1f1be19b2bc1960a531514e7fd = L.circleMarker(
+                [5.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_385fd95f030dedda40502e4ac8a784a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55aec255b4d22cf02e0d855920e5dc5f = $(`<div id="html_55aec255b4d22cf02e0d855920e5dc5f" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.37</div>`)[0];
+                popup_385fd95f030dedda40502e4ac8a784a2.setContent(html_55aec255b4d22cf02e0d855920e5dc5f);
+            
+        
+
+        circle_marker_f2b24e1f1be19b2bc1960a531514e7fd.bindPopup(popup_385fd95f030dedda40502e4ac8a784a2)
+        ;
+
+        
+    
+    
+            var circle_marker_c606a4b909012e4dc87cd0de05a1941a = L.circleMarker(
+                [8.4, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_278ea3b7548c6a01ce5d33083f252cd7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90f8094c600eed6163313744f6d65d45 = $(`<div id="html_90f8094c600eed6163313744f6d65d45" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.09</div>`)[0];
+                popup_278ea3b7548c6a01ce5d33083f252cd7.setContent(html_90f8094c600eed6163313744f6d65d45);
+            
+        
+
+        circle_marker_c606a4b909012e4dc87cd0de05a1941a.bindPopup(popup_278ea3b7548c6a01ce5d33083f252cd7)
+        ;
+
+        
+    
+    
+            var circle_marker_401616dfd35a8e62e0820edad74a2599 = L.circleMarker(
+                [8.4, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_61765d08af1901c2addc947f82c8c52d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3544dacbeba8dbd67eed33e3b0c0104b = $(`<div id="html_3544dacbeba8dbd67eed33e3b0c0104b" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.27</div>`)[0];
+                popup_61765d08af1901c2addc947f82c8c52d.setContent(html_3544dacbeba8dbd67eed33e3b0c0104b);
+            
+        
+
+        circle_marker_401616dfd35a8e62e0820edad74a2599.bindPopup(popup_61765d08af1901c2addc947f82c8c52d)
+        ;
+
+        
+    
+    
+            var circle_marker_ad862364333f37e99c4c10f65cf543bb = L.circleMarker(
+                [8.4, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_e7a4affd0cba7a805ab63c8de2a8cb3b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8bd42735a46c4cb8648276027610b9e0 = $(`<div id="html_8bd42735a46c4cb8648276027610b9e0" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.19</div>`)[0];
+                popup_e7a4affd0cba7a805ab63c8de2a8cb3b.setContent(html_8bd42735a46c4cb8648276027610b9e0);
+            
+        
+
+        circle_marker_ad862364333f37e99c4c10f65cf543bb.bindPopup(popup_e7a4affd0cba7a805ab63c8de2a8cb3b)
+        ;
+
+        
+    
+    
+            var circle_marker_22ef4ef0db05dd497c9138b516d83a35 = L.circleMarker(
+                [8.4, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_c48cd454603ad125aaf49b0ba89888d2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16b0564e46428a2de546468c22ac8fac = $(`<div id="html_16b0564e46428a2de546468c22ac8fac" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.20</div>`)[0];
+                popup_c48cd454603ad125aaf49b0ba89888d2.setContent(html_16b0564e46428a2de546468c22ac8fac);
+            
+        
+
+        circle_marker_22ef4ef0db05dd497c9138b516d83a35.bindPopup(popup_c48cd454603ad125aaf49b0ba89888d2)
+        ;
+
+        
+    
+    
+            var circle_marker_efa7ef8069a4ae392e866d6bec71e7dd = L.circleMarker(
+                [8.4, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_1afc29952462132fcb8be7d353650c1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9cab17bec2877b37aee81ecb16d2bb4 = $(`<div id="html_a9cab17bec2877b37aee81ecb16d2bb4" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.23</div>`)[0];
+                popup_1afc29952462132fcb8be7d353650c1f.setContent(html_a9cab17bec2877b37aee81ecb16d2bb4);
+            
+        
+
+        circle_marker_efa7ef8069a4ae392e866d6bec71e7dd.bindPopup(popup_1afc29952462132fcb8be7d353650c1f)
+        ;
+
+        
+    
+    
+            var circle_marker_64aa26a59aad2613b43aba8c612d1e50 = L.circleMarker(
+                [8.4, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_b5bb1b410427648a279dd81f511cbd48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca444bb71417d5e587e4992ef141ebe9 = $(`<div id="html_ca444bb71417d5e587e4992ef141ebe9" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.14</div>`)[0];
+                popup_b5bb1b410427648a279dd81f511cbd48.setContent(html_ca444bb71417d5e587e4992ef141ebe9);
+            
+        
+
+        circle_marker_64aa26a59aad2613b43aba8c612d1e50.bindPopup(popup_b5bb1b410427648a279dd81f511cbd48)
+        ;
+
+        
+    
+    
+            var circle_marker_1bd838229b70ef8e57848d3e5a1fe7fe = L.circleMarker(
+                [11.8, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_1c3a700471413386fa475a473d8eecc2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6676af723890728262f4fc0c975b2420 = $(`<div id="html_6676af723890728262f4fc0c975b2420" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.19</div>`)[0];
+                popup_1c3a700471413386fa475a473d8eecc2.setContent(html_6676af723890728262f4fc0c975b2420);
+            
+        
+
+        circle_marker_1bd838229b70ef8e57848d3e5a1fe7fe.bindPopup(popup_1c3a700471413386fa475a473d8eecc2)
+        ;
+
+        
+    
+    
+            var circle_marker_44863b10e45997622fe24b912fea96fe = L.circleMarker(
+                [11.8, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_40ed5ae902daa2183631df2095379c3d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6dd233d01e5b6e41977fd26d4944b4d = $(`<div id="html_f6dd233d01e5b6e41977fd26d4944b4d" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.17</div>`)[0];
+                popup_40ed5ae902daa2183631df2095379c3d.setContent(html_f6dd233d01e5b6e41977fd26d4944b4d);
+            
+        
+
+        circle_marker_44863b10e45997622fe24b912fea96fe.bindPopup(popup_40ed5ae902daa2183631df2095379c3d)
+        ;
+
+        
+    
+    
+            var circle_marker_444735b7fcbae380f250c1f65a9e6d75 = L.circleMarker(
+                [11.8, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_dc0002e37fa1f429db7385e86545297e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae8be771f7aec3792153857a1146e90d = $(`<div id="html_ae8be771f7aec3792153857a1146e90d" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Medium<br><b>Pollution Index:</b> 0.45</div>`)[0];
+                popup_dc0002e37fa1f429db7385e86545297e.setContent(html_ae8be771f7aec3792153857a1146e90d);
+            
+        
+
+        circle_marker_444735b7fcbae380f250c1f65a9e6d75.bindPopup(popup_dc0002e37fa1f429db7385e86545297e)
+        ;
+
+        
+    
+    
+            var circle_marker_0175f5b679210a827047530b2c938e50 = L.circleMarker(
+                [11.8, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_10942bc5b063e64b86d8b2a66a479ab5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6cf023c1588b234eb67ed9d8dfe2cddf = $(`<div id="html_6cf023c1588b234eb67ed9d8dfe2cddf" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.15</div>`)[0];
+                popup_10942bc5b063e64b86d8b2a66a479ab5.setContent(html_6cf023c1588b234eb67ed9d8dfe2cddf);
+            
+        
+
+        circle_marker_0175f5b679210a827047530b2c938e50.bindPopup(popup_10942bc5b063e64b86d8b2a66a479ab5)
+        ;
+
+        
+    
+    
+            var circle_marker_f6f28594066587a41bc379283798ede3 = L.circleMarker(
+                [11.8, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_71598e149540ac539f211b86fe755545 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6cfffe99954baf0157d45d5b497fd9f = $(`<div id="html_c6cfffe99954baf0157d45d5b497fd9f" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.34</div>`)[0];
+                popup_71598e149540ac539f211b86fe755545.setContent(html_c6cfffe99954baf0157d45d5b497fd9f);
+            
+        
+
+        circle_marker_f6f28594066587a41bc379283798ede3.bindPopup(popup_71598e149540ac539f211b86fe755545)
+        ;
+
+        
+    
+    
+            var circle_marker_744e7e614a4aa267bd50d316822864ce = L.circleMarker(
+                [11.8, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_18a45f1ebcea9d7d34c57a9a531b4e0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6b0ae9abfdac137ef0969c4ceceaced5 = $(`<div id="html_6b0ae9abfdac137ef0969c4ceceaced5" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.27</div>`)[0];
+                popup_18a45f1ebcea9d7d34c57a9a531b4e0c.setContent(html_6b0ae9abfdac137ef0969c4ceceaced5);
+            
+        
+
+        circle_marker_744e7e614a4aa267bd50d316822864ce.bindPopup(popup_18a45f1ebcea9d7d34c57a9a531b4e0c)
+        ;
+
+        
+    
+    
+            var circle_marker_c314a13494b8dd31b120369a3d871dba = L.circleMarker(
+                [15.2, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_2e6ef3e09b5aaf826ac27789a48b3044 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f94332ebd394974e16080b8b83669814 = $(`<div id="html_f94332ebd394974e16080b8b83669814" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Medium<br><b>Pollution Index:</b> 0.51</div>`)[0];
+                popup_2e6ef3e09b5aaf826ac27789a48b3044.setContent(html_f94332ebd394974e16080b8b83669814);
+            
+        
+
+        circle_marker_c314a13494b8dd31b120369a3d871dba.bindPopup(popup_2e6ef3e09b5aaf826ac27789a48b3044)
+        ;
+
+        
+    
+    
+            var circle_marker_c483445a7583fe7bc0172e8dd48aa013 = L.circleMarker(
+                [15.2, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_9bdce730d260a7e17daa97fa534ad168 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb9fd0933472852bdc513fa20a56b9be = $(`<div id="html_fb9fd0933472852bdc513fa20a56b9be" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.13</div>`)[0];
+                popup_9bdce730d260a7e17daa97fa534ad168.setContent(html_fb9fd0933472852bdc513fa20a56b9be);
+            
+        
+
+        circle_marker_c483445a7583fe7bc0172e8dd48aa013.bindPopup(popup_9bdce730d260a7e17daa97fa534ad168)
+        ;
+
+        
+    
+    
+            var circle_marker_4d66a26126a88aca0aecda487f5bb43e = L.circleMarker(
+                [15.2, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_840cb47b6f0bf31497292d9b52c2ebc0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7947b4690f32db398ffff94885a3b16e = $(`<div id="html_7947b4690f32db398ffff94885a3b16e" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.15</div>`)[0];
+                popup_840cb47b6f0bf31497292d9b52c2ebc0.setContent(html_7947b4690f32db398ffff94885a3b16e);
+            
+        
+
+        circle_marker_4d66a26126a88aca0aecda487f5bb43e.bindPopup(popup_840cb47b6f0bf31497292d9b52c2ebc0)
+        ;
+
+        
+    
+    
+            var circle_marker_2fd1e0d39ae8c99db6a6eaa720672bbe = L.circleMarker(
+                [15.2, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_e04434bd7e11160b40ea03afddbd8680 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04e4b2b2be1e6df59167e3021e8827ed = $(`<div id="html_04e4b2b2be1e6df59167e3021e8827ed" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.20</div>`)[0];
+                popup_e04434bd7e11160b40ea03afddbd8680.setContent(html_04e4b2b2be1e6df59167e3021e8827ed);
+            
+        
+
+        circle_marker_2fd1e0d39ae8c99db6a6eaa720672bbe.bindPopup(popup_e04434bd7e11160b40ea03afddbd8680)
+        ;
+
+        
+    
+    
+            var circle_marker_fcb48f670a71bc81b0496393785b449a = L.circleMarker(
+                [15.2, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_ba6262d04820688389b6f045aa1bb1d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bab46741181ba52a1545638ad806e867 = $(`<div id="html_bab46741181ba52a1545638ad806e867" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.35</div>`)[0];
+                popup_ba6262d04820688389b6f045aa1bb1d6.setContent(html_bab46741181ba52a1545638ad806e867);
+            
+        
+
+        circle_marker_fcb48f670a71bc81b0496393785b449a.bindPopup(popup_ba6262d04820688389b6f045aa1bb1d6)
+        ;
+
+        
+    
+    
+            var circle_marker_32c8887cdc371526551f38b25b107a9b = L.circleMarker(
+                [15.2, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_eeed45fb1c33904d3fd59369b2687f84 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bd7747537ddbdd6a4ca705e09f06a4c8 = $(`<div id="html_bd7747537ddbdd6a4ca705e09f06a4c8" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> High<br><b>Pollution Index:</b> 0.66</div>`)[0];
+                popup_eeed45fb1c33904d3fd59369b2687f84.setContent(html_bd7747537ddbdd6a4ca705e09f06a4c8);
+            
+        
+
+        circle_marker_32c8887cdc371526551f38b25b107a9b.bindPopup(popup_eeed45fb1c33904d3fd59369b2687f84)
+        ;
+
+        
+    
+    
+            var circle_marker_6619e7755156af930f854baeb390255f = L.circleMarker(
+                [18.6, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_5746cb0dce6352f447f1fd983110f5c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ccf4b5c857573fd28ac14d5f0665749 = $(`<div id="html_1ccf4b5c857573fd28ac14d5f0665749" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.25</div>`)[0];
+                popup_5746cb0dce6352f447f1fd983110f5c8.setContent(html_1ccf4b5c857573fd28ac14d5f0665749);
+            
+        
+
+        circle_marker_6619e7755156af930f854baeb390255f.bindPopup(popup_5746cb0dce6352f447f1fd983110f5c8)
+        ;
+
+        
+    
+    
+            var circle_marker_dda0449ca99686f7d32c17fb485dcb88 = L.circleMarker(
+                [18.6, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_1aab260dc129832374097c99f532764d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c02547c290aae3eae467f9a48039985 = $(`<div id="html_5c02547c290aae3eae467f9a48039985" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.38</div>`)[0];
+                popup_1aab260dc129832374097c99f532764d.setContent(html_5c02547c290aae3eae467f9a48039985);
+            
+        
+
+        circle_marker_dda0449ca99686f7d32c17fb485dcb88.bindPopup(popup_1aab260dc129832374097c99f532764d)
+        ;
+
+        
+    
+    
+            var circle_marker_072ae2358a024c43fc150fd6068e41f1 = L.circleMarker(
+                [18.6, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_a2446e8e9e7fe83e33da7b036e83f072 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe04c6c2c1b730a24206cecc59baab57 = $(`<div id="html_fe04c6c2c1b730a24206cecc59baab57" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.35</div>`)[0];
+                popup_a2446e8e9e7fe83e33da7b036e83f072.setContent(html_fe04c6c2c1b730a24206cecc59baab57);
+            
+        
+
+        circle_marker_072ae2358a024c43fc150fd6068e41f1.bindPopup(popup_a2446e8e9e7fe83e33da7b036e83f072)
+        ;
+
+        
+    
+    
+            var circle_marker_a5cdf2d63c02c605386b566a1d1424e5 = L.circleMarker(
+                [18.6, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_78463090a21a8330a0bdb3401f9126b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49c92fea2dc6d65b40e95eff1e3cbdfd = $(`<div id="html_49c92fea2dc6d65b40e95eff1e3cbdfd" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Medium<br><b>Pollution Index:</b> 0.57</div>`)[0];
+                popup_78463090a21a8330a0bdb3401f9126b3.setContent(html_49c92fea2dc6d65b40e95eff1e3cbdfd);
+            
+        
+
+        circle_marker_a5cdf2d63c02c605386b566a1d1424e5.bindPopup(popup_78463090a21a8330a0bdb3401f9126b3)
+        ;
+
+        
+    
+    
+            var circle_marker_babf82d3ecece3c4a2197ef52b6c623d = L.circleMarker(
+                [18.6, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_ba3ae2f3e7dc18c1d36507c1e1db7cf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff5267a2b4294e2deb618a5d556ca0c5 = $(`<div id="html_ff5267a2b4294e2deb618a5d556ca0c5" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.29</div>`)[0];
+                popup_ba3ae2f3e7dc18c1d36507c1e1db7cf6.setContent(html_ff5267a2b4294e2deb618a5d556ca0c5);
+            
+        
+
+        circle_marker_babf82d3ecece3c4a2197ef52b6c623d.bindPopup(popup_ba3ae2f3e7dc18c1d36507c1e1db7cf6)
+        ;
+
+        
+    
+    
+            var circle_marker_55345a2b3755c538138033a178be27b5 = L.circleMarker(
+                [18.6, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_8a5dadefa6f515bc89d7da895bd872d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_627c0d95e5276004b22d99ba07cebfd6 = $(`<div id="html_627c0d95e5276004b22d99ba07cebfd6" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.21</div>`)[0];
+                popup_8a5dadefa6f515bc89d7da895bd872d6.setContent(html_627c0d95e5276004b22d99ba07cebfd6);
+            
+        
+
+        circle_marker_55345a2b3755c538138033a178be27b5.bindPopup(popup_8a5dadefa6f515bc89d7da895bd872d6)
+        ;
+
+        
+    
+    
+            var circle_marker_ebbae94ab1600a74dab34479ae7e9a78 = L.circleMarker(
+                [22.0, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_197bc85708cfdf6ff13668bef6e67f01 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d51cbf312214ac51ca5a7489ba29ccbc = $(`<div id="html_d51cbf312214ac51ca5a7489ba29ccbc" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.17</div>`)[0];
+                popup_197bc85708cfdf6ff13668bef6e67f01.setContent(html_d51cbf312214ac51ca5a7489ba29ccbc);
+            
+        
+
+        circle_marker_ebbae94ab1600a74dab34479ae7e9a78.bindPopup(popup_197bc85708cfdf6ff13668bef6e67f01)
+        ;
+
+        
+    
+    
+            var circle_marker_52c2774a94e97d343e9b7d85eaae05da = L.circleMarker(
+                [22.0, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_be8bb7e5d99752a9d59e560afc959527 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19ddfd9e02e658748e37116632b1fcf1 = $(`<div id="html_19ddfd9e02e658748e37116632b1fcf1" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.31</div>`)[0];
+                popup_be8bb7e5d99752a9d59e560afc959527.setContent(html_19ddfd9e02e658748e37116632b1fcf1);
+            
+        
+
+        circle_marker_52c2774a94e97d343e9b7d85eaae05da.bindPopup(popup_be8bb7e5d99752a9d59e560afc959527)
+        ;
+
+        
+    
+    
+            var circle_marker_25fde73f95947046660b51e05ab70481 = L.circleMarker(
+                [22.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_0df686f37aff21ebad2c426c5ca27c0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9af44191f5ef50683788d87b813e7c82 = $(`<div id="html_9af44191f5ef50683788d87b813e7c82" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.29</div>`)[0];
+                popup_0df686f37aff21ebad2c426c5ca27c0f.setContent(html_9af44191f5ef50683788d87b813e7c82);
+            
+        
+
+        circle_marker_25fde73f95947046660b51e05ab70481.bindPopup(popup_0df686f37aff21ebad2c426c5ca27c0f)
+        ;
+
+        
+    
+    
+            var circle_marker_a51b21a1830ad5255e678ac2de1e7507 = L.circleMarker(
+                [22.0, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_a8f8e1a8671f025aa87591e241904921 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b26b11cba6ae436efb8e5f7ce99e5684 = $(`<div id="html_b26b11cba6ae436efb8e5f7ce99e5684" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Very Low<br><b>Pollution Index:</b> 0.15</div>`)[0];
+                popup_a8f8e1a8671f025aa87591e241904921.setContent(html_b26b11cba6ae436efb8e5f7ce99e5684);
+            
+        
+
+        circle_marker_a51b21a1830ad5255e678ac2de1e7507.bindPopup(popup_a8f8e1a8671f025aa87591e241904921)
+        ;
+
+        
+    
+    
+            var circle_marker_c10431efe97cec22880e6b9d1b8c5b31 = L.circleMarker(
+                [22.0, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_3393db37853e0eca8903f4e8b9c77069 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aaf84f66ba47a6d6fe9af7fab6efb4c8 = $(`<div id="html_aaf84f66ba47a6d6fe9af7fab6efb4c8" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.31</div>`)[0];
+                popup_3393db37853e0eca8903f4e8b9c77069.setContent(html_aaf84f66ba47a6d6fe9af7fab6efb4c8);
+            
+        
+
+        circle_marker_c10431efe97cec22880e6b9d1b8c5b31.bindPopup(popup_3393db37853e0eca8903f4e8b9c77069)
+        ;
+
+        
+    
+    
+            var circle_marker_a16fb5a3ef03c83a4003a454f7f00955 = L.circleMarker(
+                [22.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(map_a8c7531aa5b742b46f448e7615c1943c);
+        
+    
+        var popup_13952769b5e7b67c44f383a30bbdd147 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf46dbf094e37e1b9504c8a9638b5edc = $(`<div id="html_bf46dbf094e37e1b9504c8a9638b5edc" style="width: 100.0%; height: 100.0%;"><b>Region:</b> Bay of Bengal<br><b>Year:</b> 2022<br><hr><b>Severity:</b> Low<br><b>Pollution Index:</b> 0.31</div>`)[0];
+                popup_13952769b5e7b67c44f383a30bbdd147.setContent(html_bf46dbf094e37e1b9504c8a9638b5edc);
+            
+        
+
+        circle_marker_a16fb5a3ef03c83a4003a454f7f00955.bindPopup(popup_13952769b5e7b67c44f383a30bbdd147)
+        ;
+
+        
+    
+</script>
+</html>

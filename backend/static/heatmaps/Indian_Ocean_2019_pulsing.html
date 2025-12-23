@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_895c8c409d9f20bba19f0fdeb0bcb798 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <style>
+    .pulse {
+        border-radius: 50%;
+        position: absolute;
+        transform: translate(-50%, -50%);
+        animation: pulse-animation 2s infinite;
+    }
+
+    @keyframes pulse-animation {
+        0% {
+            transform: scale(0.3);
+            opacity: 0.8;
+        }
+        70% {
+            transform: scale(1.8);
+            opacity: 0;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+    </style>
+    
+    
+            <div class="folium-map" id="map_895c8c409d9f20bba19f0fdeb0bcb798" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_895c8c409d9f20bba19f0fdeb0bcb798 = L.map(
+                "map_895c8c409d9f20bba19f0fdeb0bcb798",
+                {
+                    center: [0.0, 75.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 3,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+
+            
+
+        
+    
+            var tile_layer_cab9a49e1be9c949f0b901d4159744e6 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_cab9a49e1be9c949f0b901d4159744e6.addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var heat_map_e456c5f26d4c99aeecdbeaad38118ba2 = L.heatLayer(
+                [[-20.0, 40.0, 0.48050888777178075], [-20.0, 52.0, 0.3867845237243557], [-20.0, 64.0, 0.31277344039041877], [-20.0, 76.0, 0.25251537104641486], [-20.0, 88.0, 0.41791499765341916], [-20.0, 100.0, 0.5192812173761766], [-12.0, 40.0, 0.5228865924017411], [-12.0, 52.0, 0.4242626378941795], [-12.0, 64.0, 0.5566732413322464], [-12.0, 76.0, 0.3346993649890561], [-12.0, 88.0, 0.8032522797947192], [-12.0, 100.0, 0.229154605712261], [-4.0, 40.0, 0.6133951202209583], [-4.0, 52.0, 0.7854224344171945], [-4.0, 64.0, 0.2914409988224697], [-4.0, 76.0, 0.46461837075707124], [-4.0, 88.0, 0.4517773553333534], [-4.0, 100.0, 0.7625638655485631], [4.0, 40.0, 0.800196032578616], [4.0, 52.0, 0.2747679664352509], [4.0, 64.0, 0.5110794520074219], [4.0, 76.0, 0.6081156884608283], [4.0, 88.0, 0.4300207293486324], [4.0, 100.0, 0.6978602076867947], [12.0, 40.0, 0.35498373352948387], [12.0, 52.0, 0.5014528050547867], [12.0, 64.0, 0.3057851984048927], [12.0, 76.0, 0.37485936931053926], [12.0, 88.0, 0.46024354615064045], [12.0, 100.0, 0.42397812568807824], [20.0, 40.0, 0.42814272177280804], [20.0, 52.0, 0.7867712307190496], [20.0, 64.0, 0.3946636123723623], [20.0, 76.0, 0.6370355857774798], [20.0, 88.0, 0.6060861732036911], [20.0, 100.0, 0.4589614172026033]],
+                {
+  "minOpacity": 0.4,
+  "maxZoom": 18,
+  "radius": 35,
+  "blur": 30,
+}
+            );
+        
+    
+            heat_map_e456c5f26d4c99aeecdbeaad38118ba2.addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var marker_63c626403ae1de3aed100b497a4d423e = L.marker(
+                [-20.0, 40.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_6147e499cabe2fa9caa4180a442090a7 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:20.72712442880493px;\n                height:20.72712442880493px;\n                background:#facc15;\n                animation-duration:1.0194911122282193s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_6bb97f77d207a01aa820d1bbe726a4a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_36d2376691ffe0cf43dc4ed9e379e980 = $(`<div id="html_36d2376691ffe0cf43dc4ed9e379e980" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.481<br><hr>         🛢 Oil Area: 0.37<br>         🧪 Oil Volume: 0.40<br>         🧴 Plastic Density: 0.73<br>         ⏱ Persistence: 0.61<br>         🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_6bb97f77d207a01aa820d1bbe726a4a4.setContent(html_36d2376691ffe0cf43dc4ed9e379e980);
+            
+        
+
+        marker_63c626403ae1de3aed100b497a4d423e.bindPopup(popup_6bb97f77d207a01aa820d1bbe726a4a4)
+        ;
+
+        
+    
+    
+                marker_63c626403ae1de3aed100b497a4d423e.setIcon(div_icon_6147e499cabe2fa9caa4180a442090a7);
+            
+    
+            var marker_47eec17e8240dc43adf3e9ab90401665 = L.marker(
+                [-20.0, 52.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_5fb61f87818dfbaacda8f3182e2a4e64 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.414983332140977px;\n                height:19.414983332140977px;\n                background:#84cc16;\n                animation-duration:1.1132154762756443s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_16a44dcb853f89703d2be553f7538a56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_498f3188690a235c76387433095af510 = $(`<div id="html_498f3188690a235c76387433095af510" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.387<br><hr>         🛢 Oil Area: 0.14<br>         🧪 Oil Volume: 0.06<br>         🧴 Plastic Density: 0.87<br>         ⏱ Persistence: 0.61<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_16a44dcb853f89703d2be553f7538a56.setContent(html_498f3188690a235c76387433095af510);
+            
+        
+
+        marker_47eec17e8240dc43adf3e9ab90401665.bindPopup(popup_16a44dcb853f89703d2be553f7538a56)
+        ;
+
+        
+    
+    
+                marker_47eec17e8240dc43adf3e9ab90401665.setIcon(div_icon_5fb61f87818dfbaacda8f3182e2a4e64);
+            
+    
+            var marker_9cc3d036d9fdb426f4f71d5a670a21f1 = L.marker(
+                [-20.0, 64.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_c2349a9854e446a48f7dd9e8aeeced9c = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:18.378828165465862px;\n                height:18.378828165465862px;\n                background:#84cc16;\n                animation-duration:1.1872265596095812s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_c6e0d8398afa07cf4ea113c09ef22230 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bdaa3b88e1fad0ab8e4fa2a1fad78cd2 = $(`<div id="html_bdaa3b88e1fad0ab8e4fa2a1fad78cd2" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.313<br><hr>         🛢 Oil Area: 0.00<br>         🧪 Oil Volume: 0.03<br>         🧴 Plastic Density: 0.84<br>         ⏱ Persistence: 0.21<br>         🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_c6e0d8398afa07cf4ea113c09ef22230.setContent(html_bdaa3b88e1fad0ab8e4fa2a1fad78cd2);
+            
+        
+
+        marker_9cc3d036d9fdb426f4f71d5a670a21f1.bindPopup(popup_c6e0d8398afa07cf4ea113c09ef22230)
+        ;
+
+        
+    
+    
+                marker_9cc3d036d9fdb426f4f71d5a670a21f1.setIcon(div_icon_c2349a9854e446a48f7dd9e8aeeced9c);
+            
+    
+            var marker_f603b24afd54cb53596126796e915c8a = L.marker(
+                [-20.0, 76.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_419e69f8ef1783d0e2dc8cc6be487180 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:17.53521519464981px;\n                height:17.53521519464981px;\n                background:#84cc16;\n                animation-duration:1.2474846289535853s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_adfc0d1e872326bb5d2b4443d9eedac7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04837561046b9d8910a14d2bf2724e9f = $(`<div id="html_04837561046b9d8910a14d2bf2724e9f" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.253<br><hr>         🛢 Oil Area: 0.17<br>         🧪 Oil Volume: 0.11<br>         🧴 Plastic Density: 0.52<br>         ⏱ Persistence: 0.43<br>         🔁 Frequency: 0.00         </div>         </div>`)[0];
+                popup_adfc0d1e872326bb5d2b4443d9eedac7.setContent(html_04837561046b9d8910a14d2bf2724e9f);
+            
+        
+
+        marker_f603b24afd54cb53596126796e915c8a.bindPopup(popup_adfc0d1e872326bb5d2b4443d9eedac7)
+        ;
+
+        
+    
+    
+                marker_f603b24afd54cb53596126796e915c8a.setIcon(div_icon_419e69f8ef1783d0e2dc8cc6be487180);
+            
+    
+            var marker_738cab1e669bb59743cf8f78427969a7 = L.marker(
+                [-20.0, 88.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_1e3f5cdcdc6790d8b7e867834ffa0804 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.850809967147867px;\n                height:19.850809967147867px;\n                background:#facc15;\n                animation-duration:1.082085002346581s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_47f0a5c85b1bb9456470f02a9f968791 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e80fa577e07f54fab175db3ba8cf31f3 = $(`<div id="html_e80fa577e07f54fab175db3ba8cf31f3" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.418<br><hr>         🛢 Oil Area: 0.52<br>         🧪 Oil Volume: 0.43<br>         🧴 Plastic Density: 0.02<br>         ⏱ Persistence: 0.99<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_47f0a5c85b1bb9456470f02a9f968791.setContent(html_e80fa577e07f54fab175db3ba8cf31f3);
+            
+        
+
+        marker_738cab1e669bb59743cf8f78427969a7.bindPopup(popup_47f0a5c85b1bb9456470f02a9f968791)
+        ;
+
+        
+    
+    
+                marker_738cab1e669bb59743cf8f78427969a7.setIcon(div_icon_1e3f5cdcdc6790d8b7e867834ffa0804);
+            
+    
+            var marker_5392a3a66cbab4749799b51bb655dfe3 = L.marker(
+                [-20.0, 100.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_23a3efdd1791a9e7f1206a6ddaa507ef = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:21.269937043266474px;\n                height:21.269937043266474px;\n                background:#facc15;\n                animation-duration:0.9807187826238234s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_5ce6316c32e057a9004dd9e52cae620b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b4af9dbbe072dc8541e32c90a350988 = $(`<div id="html_0b4af9dbbe072dc8541e32c90a350988" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.519<br><hr>         🛢 Oil Area: 0.37<br>         🧪 Oil Volume: 0.42<br>         🧴 Plastic Density: 0.46<br>         ⏱ Persistence: 0.87<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_5ce6316c32e057a9004dd9e52cae620b.setContent(html_0b4af9dbbe072dc8541e32c90a350988);
+            
+        
+
+        marker_5392a3a66cbab4749799b51bb655dfe3.bindPopup(popup_5ce6316c32e057a9004dd9e52cae620b)
+        ;
+
+        
+    
+    
+                marker_5392a3a66cbab4749799b51bb655dfe3.setIcon(div_icon_23a3efdd1791a9e7f1206a6ddaa507ef);
+            
+    
+            var marker_b3c99725e531a7bc6c5294f1935c0a98 = L.marker(
+                [-12.0, 40.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_a57db6021021db2f35c63dc52ca43c56 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:21.320412293624376px;\n                height:21.320412293624376px;\n                background:#facc15;\n                animation-duration:0.9771134075982589s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_8de02a26ce01c6cfcf44aa36fff2112c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5bed4317ab962768c4e1258054ea574 = $(`<div id="html_e5bed4317ab962768c4e1258054ea574" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.523<br><hr>         🛢 Oil Area: 0.45<br>         🧪 Oil Volume: 0.27<br>         🧴 Plastic Density: 0.95<br>         ⏱ Persistence: 0.57<br>         🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_8de02a26ce01c6cfcf44aa36fff2112c.setContent(html_e5bed4317ab962768c4e1258054ea574);
+            
+        
+
+        marker_b3c99725e531a7bc6c5294f1935c0a98.bindPopup(popup_8de02a26ce01c6cfcf44aa36fff2112c)
+        ;
+
+        
+    
+    
+                marker_b3c99725e531a7bc6c5294f1935c0a98.setIcon(div_icon_a57db6021021db2f35c63dc52ca43c56);
+            
+    
+            var marker_04f943db12ea8589257ee6f67d2c8fec = L.marker(
+                [-12.0, 52.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_7bc0d2d84b425ee5da05970fd67edd02 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.939676930518512px;\n                height:19.939676930518512px;\n                background:#facc15;\n                animation-duration:1.0757373621058206s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_0c42b985fa64002f79648da124dd6a29 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fdd50309a50fb60b3edb83f577f9bfdf = $(`<div id="html_fdd50309a50fb60b3edb83f577f9bfdf" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.424<br><hr>         🛢 Oil Area: 0.29<br>         🧪 Oil Volume: 0.18<br>         🧴 Plastic Density: 0.69<br>         ⏱ Persistence: 0.44<br>         🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_0c42b985fa64002f79648da124dd6a29.setContent(html_fdd50309a50fb60b3edb83f577f9bfdf);
+            
+        
+
+        marker_04f943db12ea8589257ee6f67d2c8fec.bindPopup(popup_0c42b985fa64002f79648da124dd6a29)
+        ;
+
+        
+    
+    
+                marker_04f943db12ea8589257ee6f67d2c8fec.setIcon(div_icon_7bc0d2d84b425ee5da05970fd67edd02);
+            
+    
+            var marker_f88e26dea15a99eb401e24d595291127 = L.marker(
+                [-12.0, 64.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_c1c6ded911855f7b4dec27dce755e39c = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:21.79342537865145px;\n                height:21.79342537865145px;\n                background:#facc15;\n                animation-duration:0.9433267586677536s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_680d8bbf4d6766e48b62d3985c3e34e4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2a8f5cafcddec8b2d13e21f4140b40f = $(`<div id="html_b2a8f5cafcddec8b2d13e21f4140b40f" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.557<br><hr>         🛢 Oil Area: 0.49<br>         🧪 Oil Volume: 0.31<br>         🧴 Plastic Density: 0.92<br>         ⏱ Persistence: 0.26<br>         🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_680d8bbf4d6766e48b62d3985c3e34e4.setContent(html_b2a8f5cafcddec8b2d13e21f4140b40f);
+            
+        
+
+        marker_f88e26dea15a99eb401e24d595291127.bindPopup(popup_680d8bbf4d6766e48b62d3985c3e34e4)
+        ;
+
+        
+    
+    
+                marker_f88e26dea15a99eb401e24d595291127.setIcon(div_icon_c1c6ded911855f7b4dec27dce755e39c);
+            
+    
+            var marker_ed9c870b026afdd035548b2a05497f5b = L.marker(
+                [-12.0, 76.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_4d48a92829631e1c8159e43cfa525d4f = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:18.685791109846786px;\n                height:18.685791109846786px;\n                background:#84cc16;\n                animation-duration:1.1653006350109438s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_f02eb2b7fa57804b5b245c39cc347ee4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff812fb2e519e22e978921903bf28b4e = $(`<div id="html_ff812fb2e519e22e978921903bf28b4e" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.335<br><hr>         🛢 Oil Area: 0.30<br>         🧪 Oil Volume: 0.26<br>         🧴 Plastic Density: 0.54<br>         ⏱ Persistence: 0.18<br>         🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_f02eb2b7fa57804b5b245c39cc347ee4.setContent(html_ff812fb2e519e22e978921903bf28b4e);
+            
+        
+
+        marker_ed9c870b026afdd035548b2a05497f5b.bindPopup(popup_f02eb2b7fa57804b5b245c39cc347ee4)
+        ;
+
+        
+    
+    
+                marker_ed9c870b026afdd035548b2a05497f5b.setIcon(div_icon_4d48a92829631e1c8159e43cfa525d4f);
+            
+    
+            var marker_26ab6db15373fd529c0b0f8a09f13eed = L.marker(
+                [-12.0, 88.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_2e86f5b167246d914a457c8cc8fe0ca4 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:25.24553191712607px;\n                height:25.24553191712607px;\n                background:#dc2626;\n                animation-duration:0.6967477202052808s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_666c459435584f026542556678353f75 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eda6a23d523343261852cb550b18f816 = $(`<div id="html_eda6a23d523343261852cb550b18f816" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🚨 Extreme Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.803<br><hr>         🛢 Oil Area: 0.78<br>         🧪 Oil Volume: 0.83<br>         🧴 Plastic Density: 0.90<br>         ⏱ Persistence: 0.61<br>         🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_666c459435584f026542556678353f75.setContent(html_eda6a23d523343261852cb550b18f816);
+            
+        
+
+        marker_26ab6db15373fd529c0b0f8a09f13eed.bindPopup(popup_666c459435584f026542556678353f75)
+        ;
+
+        
+    
+    
+                marker_26ab6db15373fd529c0b0f8a09f13eed.setIcon(div_icon_2e86f5b167246d914a457c8cc8fe0ca4);
+            
+    
+            var marker_5f53c0deacbfce690bd4bae8c8b097c9 = L.marker(
+                [-12.0, 100.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_90265f2ee78f676c7bd38cebdbef4d73 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:17.208164479971654px;\n                height:17.208164479971654px;\n                background:#84cc16;\n                animation-duration:1.270845394287739s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_c810477de2da5e0211af3081ce5ab28c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a3c7a8b6b927465f2442a8422a5544e = $(`<div id="html_6a3c7a8b6b927465f2442a8422a5544e" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.229<br><hr>         🛢 Oil Area: 0.03<br>         🧪 Oil Volume: 0.00<br>         🧴 Plastic Density: 0.38<br>         ⏱ Persistence: 0.27<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_c810477de2da5e0211af3081ce5ab28c.setContent(html_6a3c7a8b6b927465f2442a8422a5544e);
+            
+        
+
+        marker_5f53c0deacbfce690bd4bae8c8b097c9.bindPopup(popup_c810477de2da5e0211af3081ce5ab28c)
+        ;
+
+        
+    
+    
+                marker_5f53c0deacbfce690bd4bae8c8b097c9.setIcon(div_icon_90265f2ee78f676c7bd38cebdbef4d73);
+            
+    
+            var marker_7d35b356d508ccc0060c30115eeb2a5d = L.marker(
+                [-4.0, 40.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_c808fabb04dd8ee317022ff4a699b0f6 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:22.587531683093417px;\n                height:22.587531683093417px;\n                background:#fb923c;\n                animation-duration:0.8866048797790417s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_b43138a2cdbc909faba4eeddfb156ec1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e270f637e3162786ae9d11802d33c92 = $(`<div id="html_4e270f637e3162786ae9d11802d33c92" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.613<br><hr>         🛢 Oil Area: 0.59<br>         🧪 Oil Volume: 0.63<br>         🧴 Plastic Density: 0.60<br>         ⏱ Persistence: 0.28<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_b43138a2cdbc909faba4eeddfb156ec1.setContent(html_4e270f637e3162786ae9d11802d33c92);
+            
+        
+
+        marker_7d35b356d508ccc0060c30115eeb2a5d.bindPopup(popup_b43138a2cdbc909faba4eeddfb156ec1)
+        ;
+
+        
+    
+    
+                marker_7d35b356d508ccc0060c30115eeb2a5d.setIcon(div_icon_c808fabb04dd8ee317022ff4a699b0f6);
+            
+    
+            var marker_90a44db04357f143fdfe66327f1d1ddc = L.marker(
+                [-4.0, 52.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_6b6bf1c12dc5284d9cca408db3d4d3a1 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:24.995914081840723px;\n                height:24.995914081840723px;\n                background:#fb923c;\n                animation-duration:0.7145775655828055s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_103a998109167213dc51988dd198cd04 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c38839081a96130943186a78c75f3a81 = $(`<div id="html_c38839081a96130943186a78c75f3a81" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.785<br><hr>         🛢 Oil Area: 0.81<br>         🧪 Oil Volume: 0.56<br>         🧴 Plastic Density: 1.00<br>         ⏱ Persistence: 0.78<br>         🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_103a998109167213dc51988dd198cd04.setContent(html_c38839081a96130943186a78c75f3a81);
+            
+        
+
+        marker_90a44db04357f143fdfe66327f1d1ddc.bindPopup(popup_103a998109167213dc51988dd198cd04)
+        ;
+
+        
+    
+    
+                marker_90a44db04357f143fdfe66327f1d1ddc.setIcon(div_icon_6b6bf1c12dc5284d9cca408db3d4d3a1);
+            
+    
+            var marker_d891facfa35322ee60696d3234cd2a57 = L.marker(
+                [-4.0, 64.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_3ae345532e23426918c38ec90b0f9e2e = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:18.080173983514577px;\n                height:18.080173983514577px;\n                background:#84cc16;\n                animation-duration:1.2085590011775302s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_696cbae3e660fc1131b2f0d521842be9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63c587d6ae3cbb447f786826deafba88 = $(`<div id="html_63c587d6ae3cbb447f786826deafba88" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.291<br><hr>         🛢 Oil Area: 0.28<br>         🧪 Oil Volume: 0.16<br>         🧴 Plastic Density: 0.18<br>         ⏱ Persistence: 0.72<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_696cbae3e660fc1131b2f0d521842be9.setContent(html_63c587d6ae3cbb447f786826deafba88);
+            
+        
+
+        marker_d891facfa35322ee60696d3234cd2a57.bindPopup(popup_696cbae3e660fc1131b2f0d521842be9)
+        ;
+
+        
+    
+    
+                marker_d891facfa35322ee60696d3234cd2a57.setIcon(div_icon_3ae345532e23426918c38ec90b0f9e2e);
+            
+    
+            var marker_231e4d07bfc685589f0891a3a7b0990a = L.marker(
+                [-4.0, 76.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_9089f199650a2326b4507436e9eaea36 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:20.504657190598998px;\n                height:20.504657190598998px;\n                background:#facc15;\n                animation-duration:1.0353816292429288s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_1952910b0fc619ea6db7ed4563eb2673 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_41d1c0c2b7b5d7b490c1817751b78be3 = $(`<div id="html_41d1c0c2b7b5d7b490c1817751b78be3" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.465<br><hr>         🛢 Oil Area: 0.78<br>         🧪 Oil Volume: 0.53<br>         🧴 Plastic Density: 0.35<br>         ⏱ Persistence: 0.11<br>         🔁 Frequency: 0.00         </div>         </div>`)[0];
+                popup_1952910b0fc619ea6db7ed4563eb2673.setContent(html_41d1c0c2b7b5d7b490c1817751b78be3);
+            
+        
+
+        marker_231e4d07bfc685589f0891a3a7b0990a.bindPopup(popup_1952910b0fc619ea6db7ed4563eb2673)
+        ;
+
+        
+    
+    
+                marker_231e4d07bfc685589f0891a3a7b0990a.setIcon(div_icon_9089f199650a2326b4507436e9eaea36);
+            
+    
+            var marker_654a9959a35ad1efbd4d0d4b84b63a40 = L.marker(
+                [-4.0, 88.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_6308cab7bf776ad8ec0f6dadb20123d0 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:20.32488297466695px;\n                height:20.32488297466695px;\n                background:#facc15;\n                animation-duration:1.0482226446666467s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_a16805f1dfe8297fd45476affe1963fe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4476b33d5e0492152c907aa25dbbafed = $(`<div id="html_4476b33d5e0492152c907aa25dbbafed" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.452<br><hr>         🛢 Oil Area: 0.62<br>         🧪 Oil Volume: 0.49<br>         🧴 Plastic Density: 0.04<br>         ⏱ Persistence: 0.31<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_a16805f1dfe8297fd45476affe1963fe.setContent(html_4476b33d5e0492152c907aa25dbbafed);
+            
+        
+
+        marker_654a9959a35ad1efbd4d0d4b84b63a40.bindPopup(popup_a16805f1dfe8297fd45476affe1963fe)
+        ;
+
+        
+    
+    
+                marker_654a9959a35ad1efbd4d0d4b84b63a40.setIcon(div_icon_6308cab7bf776ad8ec0f6dadb20123d0);
+            
+    
+            var marker_147cc355e43ca7a204432d1cb2b036f7 = L.marker(
+                [-4.0, 100.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_9fe2fa52ce98a688166cee4308b92fe7 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:24.675894117679885px;\n                height:24.675894117679885px;\n                background:#fb923c;\n                animation-duration:0.7374361344514369s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_fcbc19151139a77cd46cbcd86f980ad6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67f837a1a4a55baf05ea7496685b30a9 = $(`<div id="html_67f837a1a4a55baf05ea7496685b30a9" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.763<br><hr>         🛢 Oil Area: 0.73<br>         🧪 Oil Volume: 0.68<br>         🧴 Plastic Density: 0.90<br>         ⏱ Persistence: 0.47<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_fcbc19151139a77cd46cbcd86f980ad6.setContent(html_67f837a1a4a55baf05ea7496685b30a9);
+            
+        
+
+        marker_147cc355e43ca7a204432d1cb2b036f7.bindPopup(popup_fcbc19151139a77cd46cbcd86f980ad6)
+        ;
+
+        
+    
+    
+                marker_147cc355e43ca7a204432d1cb2b036f7.setIcon(div_icon_9fe2fa52ce98a688166cee4308b92fe7);
+            
+    
+            var marker_a71af4b18c1523e60a6f02d978f4d91a = L.marker(
+                [4.0, 40.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_ef9f0f56a6fcd0023ffef4c1f66cf2c9 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:25.202744456100625px;\n                height:25.202744456100625px;\n                background:#dc2626;\n                animation-duration:0.699803967421384s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_02d0addd470ef3e892198b03a82720f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_450bf1bf0aa1a7f71985db609d7cf5e4 = $(`<div id="html_450bf1bf0aa1a7f71985db609d7cf5e4" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🚨 Extreme Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.800<br><hr>         🛢 Oil Area: 0.99<br>         🧪 Oil Volume: 1.00<br>         🧴 Plastic Density: 0.72<br>         ⏱ Persistence: 0.23<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_02d0addd470ef3e892198b03a82720f3.setContent(html_450bf1bf0aa1a7f71985db609d7cf5e4);
+            
+        
+
+        marker_a71af4b18c1523e60a6f02d978f4d91a.bindPopup(popup_02d0addd470ef3e892198b03a82720f3)
+        ;
+
+        
+    
+    
+                marker_a71af4b18c1523e60a6f02d978f4d91a.setIcon(div_icon_ef9f0f56a6fcd0023ffef4c1f66cf2c9);
+            
+    
+            var marker_249f9259c380e3172151cc2e31383ad2 = L.marker(
+                [4.0, 52.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_2857d51b41b65dc435b00390123bcd83 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:17.846751530093513px;\n                height:17.846751530093513px;\n                background:#84cc16;\n                animation-duration:1.225232033564749s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_7f3df7a2ddc69acb9f8d6fefc29871b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf89d3b9db8e09e072dea03b63e002f9 = $(`<div id="html_bf89d3b9db8e09e072dea03b63e002f9" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.275<br><hr>         🛢 Oil Area: 0.52<br>         🧪 Oil Volume: 0.43<br>         🧴 Plastic Density: 0.00<br>         ⏱ Persistence: 0.11<br>         🔁 Frequency: 0.00         </div>         </div>`)[0];
+                popup_7f3df7a2ddc69acb9f8d6fefc29871b2.setContent(html_bf89d3b9db8e09e072dea03b63e002f9);
+            
+        
+
+        marker_249f9259c380e3172151cc2e31383ad2.bindPopup(popup_7f3df7a2ddc69acb9f8d6fefc29871b2)
+        ;
+
+        
+    
+    
+                marker_249f9259c380e3172151cc2e31383ad2.setIcon(div_icon_2857d51b41b65dc435b00390123bcd83);
+            
+    
+            var marker_17963dd8b9f5f6326e303e1b177d9a54 = L.marker(
+                [4.0, 64.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_4c5ddde58c3afe6ecf40a08a0fa9d8b7 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:21.155112328103908px;\n                height:21.155112328103908px;\n                background:#facc15;\n                animation-duration:0.9889205479925781s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_75b711f8b85fe7bcae6316d03d9c2a4d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_065d8affaf8da03f648891b6bc721d91 = $(`<div id="html_065d8affaf8da03f648891b6bc721d91" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.511<br><hr>         🛢 Oil Area: 0.30<br>         🧪 Oil Volume: 0.26<br>         🧴 Plastic Density: 0.92<br>         ⏱ Persistence: 0.25<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_75b711f8b85fe7bcae6316d03d9c2a4d.setContent(html_065d8affaf8da03f648891b6bc721d91);
+            
+        
+
+        marker_17963dd8b9f5f6326e303e1b177d9a54.bindPopup(popup_75b711f8b85fe7bcae6316d03d9c2a4d)
+        ;
+
+        
+    
+    
+                marker_17963dd8b9f5f6326e303e1b177d9a54.setIcon(div_icon_4c5ddde58c3afe6ecf40a08a0fa9d8b7);
+            
+    
+            var marker_96f72ab4c693d236b536c1dcb546bfa3 = L.marker(
+                [4.0, 76.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_9218189e6a4c6258bc06197d20c1a336 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:22.513619638451594px;\n                height:22.513619638451594px;\n                background:#fb923c;\n                animation-duration:0.8918843115391717s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_d968caff696d52645427abbcf493661a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ca1a6c9d93eb2498bd923789948b113 = $(`<div id="html_0ca1a6c9d93eb2498bd923789948b113" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.608<br><hr>         🛢 Oil Area: 0.54<br>         🧪 Oil Volume: 0.39<br>         🧴 Plastic Density: 0.95<br>         ⏱ Persistence: 0.61<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_d968caff696d52645427abbcf493661a.setContent(html_0ca1a6c9d93eb2498bd923789948b113);
+            
+        
+
+        marker_96f72ab4c693d236b536c1dcb546bfa3.bindPopup(popup_d968caff696d52645427abbcf493661a)
+        ;
+
+        
+    
+    
+                marker_96f72ab4c693d236b536c1dcb546bfa3.setIcon(div_icon_9218189e6a4c6258bc06197d20c1a336);
+            
+    
+            var marker_84758896971d13bb04b2a5d26417679e = L.marker(
+                [4.0, 88.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_7484d1cd7e0880f6f448f48459bbd44f = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:20.02029021088085px;\n                height:20.02029021088085px;\n                background:#facc15;\n                animation-duration:1.0699792706513676s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_73b41390af3cf3111ac1676794ca3868 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0a6bf9156cf4e77a32d868873ad647a1 = $(`<div id="html_0a6bf9156cf4e77a32d868873ad647a1" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.430<br><hr>         🛢 Oil Area: 0.15<br>         🧪 Oil Volume: 0.17<br>         🧴 Plastic Density: 0.81<br>         ⏱ Persistence: 0.64<br>         🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_73b41390af3cf3111ac1676794ca3868.setContent(html_0a6bf9156cf4e77a32d868873ad647a1);
+            
+        
+
+        marker_84758896971d13bb04b2a5d26417679e.bindPopup(popup_73b41390af3cf3111ac1676794ca3868)
+        ;
+
+        
+    
+    
+                marker_84758896971d13bb04b2a5d26417679e.setIcon(div_icon_7484d1cd7e0880f6f448f48459bbd44f);
+            
+    
+            var marker_04b675f278afb33b0f79ff95e08aff53 = L.marker(
+                [4.0, 100.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_698908a0e4da400a9d63e1d0bfb57af0 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:23.770042907615128px;\n                height:23.770042907615128px;\n                background:#fb923c;\n                animation-duration:0.8021397923132053s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_4cb22c07b661a0baf126fc4d8b49c93c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_415095ec3879987e2111ba28746f126a = $(`<div id="html_415095ec3879987e2111ba28746f126a" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.698<br><hr>         🛢 Oil Area: 0.81<br>         🧪 Oil Volume: 0.60<br>         🧴 Plastic Density: 0.90<br>         ⏱ Persistence: 0.55<br>         🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_4cb22c07b661a0baf126fc4d8b49c93c.setContent(html_415095ec3879987e2111ba28746f126a);
+            
+        
+
+        marker_04b675f278afb33b0f79ff95e08aff53.bindPopup(popup_4cb22c07b661a0baf126fc4d8b49c93c)
+        ;
+
+        
+    
+    
+                marker_04b675f278afb33b0f79ff95e08aff53.setIcon(div_icon_698908a0e4da400a9d63e1d0bfb57af0);
+            
+    
+            var marker_409eb90f6a44ebbaaf36074afb3940c6 = L.marker(
+                [12.0, 40.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_6792ea41e3bc1e0b2c6e88533129a9a5 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:18.969772269412772px;\n                height:18.969772269412772px;\n                background:#84cc16;\n                animation-duration:1.1450162664705161s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_0907a617ae9ce35f2e0901c5ab3a2644 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53a569f54500b7b4551082dfd1e8a8dc = $(`<div id="html_53a569f54500b7b4551082dfd1e8a8dc" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.355<br><hr>         🛢 Oil Area: 0.11<br>         🧪 Oil Volume: 0.07<br>         🧴 Plastic Density: 0.92<br>         ⏱ Persistence: 0.27<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_0907a617ae9ce35f2e0901c5ab3a2644.setContent(html_53a569f54500b7b4551082dfd1e8a8dc);
+            
+        
+
+        marker_409eb90f6a44ebbaaf36074afb3940c6.bindPopup(popup_0907a617ae9ce35f2e0901c5ab3a2644)
+        ;
+
+        
+    
+    
+                marker_409eb90f6a44ebbaaf36074afb3940c6.setIcon(div_icon_6792ea41e3bc1e0b2c6e88533129a9a5);
+            
+    
+            var marker_55669155ade5fe3facd745fd217d2cbb = L.marker(
+                [12.0, 52.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_c63a50659624f80a83d22f7024ecb769 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:21.020339270767014px;\n                height:21.020339270767014px;\n                background:#facc15;\n                animation-duration:0.9985471949452133s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_67ac7881dda7113d0f13eee650081b6a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d5fda19271c9ae51b2e134cd0fd1521 = $(`<div id="html_8d5fda19271c9ae51b2e134cd0fd1521" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.501<br><hr>         🛢 Oil Area: 0.42<br>         🧪 Oil Volume: 0.43<br>         🧴 Plastic Density: 0.87<br>         ⏱ Persistence: 0.00<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_67ac7881dda7113d0f13eee650081b6a.setContent(html_8d5fda19271c9ae51b2e134cd0fd1521);
+            
+        
+
+        marker_55669155ade5fe3facd745fd217d2cbb.bindPopup(popup_67ac7881dda7113d0f13eee650081b6a)
+        ;
+
+        
+    
+    
+                marker_55669155ade5fe3facd745fd217d2cbb.setIcon(div_icon_c63a50659624f80a83d22f7024ecb769);
+            
+    
+            var marker_5a21a0b47f63e9f1a727af3c2dc45a12 = L.marker(
+                [12.0, 64.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_bea585f4baf72d754950b8c7f8e41a59 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:18.280992777668498px;\n                height:18.280992777668498px;\n                background:#84cc16;\n                animation-duration:1.1942148015951073s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_e44a02d231c6452034f0f5bb9c682307 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_108d1830dc2a2431067bcd86b57ba25a = $(`<div id="html_108d1830dc2a2431067bcd86b57ba25a" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.306<br><hr>         🛢 Oil Area: 0.41<br>         🧪 Oil Volume: 0.29<br>         🧴 Plastic Density: 0.10<br>         ⏱ Persistence: 0.34<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_e44a02d231c6452034f0f5bb9c682307.setContent(html_108d1830dc2a2431067bcd86b57ba25a);
+            
+        
+
+        marker_5a21a0b47f63e9f1a727af3c2dc45a12.bindPopup(popup_e44a02d231c6452034f0f5bb9c682307)
+        ;
+
+        
+    
+    
+                marker_5a21a0b47f63e9f1a727af3c2dc45a12.setIcon(div_icon_bea585f4baf72d754950b8c7f8e41a59);
+            
+    
+            var marker_1912fb4076846065a2d273e3215048cd = L.marker(
+                [12.0, 76.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_412c6d78fde4e8a44e01170e7acdc6eb = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.24803117034755px;\n                height:19.24803117034755px;\n                background:#84cc16;\n                animation-duration:1.1251406306894607s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_75b8eef15690277e7525e2be64293329 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3eb64516897f9477538f1e50f8c5acf = $(`<div id="html_d3eb64516897f9477538f1e50f8c5acf" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.375<br><hr>         🛢 Oil Area: 0.31<br>         🧪 Oil Volume: 0.27<br>         🧴 Plastic Density: 0.70<br>         ⏱ Persistence: 0.37<br>         🔁 Frequency: 0.00         </div>         </div>`)[0];
+                popup_75b8eef15690277e7525e2be64293329.setContent(html_d3eb64516897f9477538f1e50f8c5acf);
+            
+        
+
+        marker_1912fb4076846065a2d273e3215048cd.bindPopup(popup_75b8eef15690277e7525e2be64293329)
+        ;
+
+        
+    
+    
+                marker_1912fb4076846065a2d273e3215048cd.setIcon(div_icon_412c6d78fde4e8a44e01170e7acdc6eb);
+            
+    
+            var marker_24e64d3d354dc3b5489409fc8e022e21 = L.marker(
+                [12.0, 88.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_db633b91c777a7b32553a696799eeae8 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:20.443409646108968px;\n                height:20.443409646108968px;\n                background:#facc15;\n                animation-duration:1.0397564538493596s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_bf8a7652096bf74ceb69a63eb640d0cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16a7980036c938214a1fd1fa228368f8 = $(`<div id="html_16a7980036c938214a1fd1fa228368f8" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.460<br><hr>         🛢 Oil Area: 0.24<br>         🧪 Oil Volume: 0.17<br>         🧴 Plastic Density: 0.70<br>         ⏱ Persistence: 0.72<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_bf8a7652096bf74ceb69a63eb640d0cd.setContent(html_16a7980036c938214a1fd1fa228368f8);
+            
+        
+
+        marker_24e64d3d354dc3b5489409fc8e022e21.bindPopup(popup_bf8a7652096bf74ceb69a63eb640d0cd)
+        ;
+
+        
+    
+    
+                marker_24e64d3d354dc3b5489409fc8e022e21.setIcon(div_icon_db633b91c777a7b32553a696799eeae8);
+            
+    
+            var marker_be4aeaf9947c897178ac2c30c4188212 = L.marker(
+                [12.0, 100.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_065ee3f5494c9096647b278199b36437 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.935693759633097px;\n                height:19.935693759633097px;\n                background:#facc15;\n                animation-duration:1.0760218743119219s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_9fc6a53c6deb5b8735b8792ab94c2d5a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23502dc681ffee61e54708e2fa5f8dbd = $(`<div id="html_23502dc681ffee61e54708e2fa5f8dbd" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.424<br><hr>         🛢 Oil Area: 0.27<br>         🧪 Oil Volume: 0.16<br>         🧴 Plastic Density: 0.61<br>         ⏱ Persistence: 0.51<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_9fc6a53c6deb5b8735b8792ab94c2d5a.setContent(html_23502dc681ffee61e54708e2fa5f8dbd);
+            
+        
+
+        marker_be4aeaf9947c897178ac2c30c4188212.bindPopup(popup_9fc6a53c6deb5b8735b8792ab94c2d5a)
+        ;
+
+        
+    
+    
+                marker_be4aeaf9947c897178ac2c30c4188212.setIcon(div_icon_065ee3f5494c9096647b278199b36437);
+            
+    
+            var marker_ba601468b88e43aa64c608c1ffd54c7f = L.marker(
+                [20.0, 40.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_db678354a5d0668410262384d3eed418 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.993998104819312px;\n                height:19.993998104819312px;\n                background:#facc15;\n                animation-duration:1.071857278227192s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_429ed36665cfaaebe1bb7fb3d78a002b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2560b9a32782c95a0610ccd38456ba97 = $(`<div id="html_2560b9a32782c95a0610ccd38456ba97" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.428<br><hr>         🛢 Oil Area: 0.34<br>         🧪 Oil Volume: 0.31<br>         🧴 Plastic Density: 0.68<br>         ⏱ Persistence: 0.54<br>         🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_429ed36665cfaaebe1bb7fb3d78a002b.setContent(html_2560b9a32782c95a0610ccd38456ba97);
+            
+        
+
+        marker_ba601468b88e43aa64c608c1ffd54c7f.bindPopup(popup_429ed36665cfaaebe1bb7fb3d78a002b)
+        ;
+
+        
+    
+    
+                marker_ba601468b88e43aa64c608c1ffd54c7f.setIcon(div_icon_db678354a5d0668410262384d3eed418);
+            
+    
+            var marker_ee1ae38c8db767463cfe08e5ed11a758 = L.marker(
+                [20.0, 52.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_6d27143b83ba753f86d442362144d604 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:25.014797230066694px;\n                height:25.014797230066694px;\n                background:#fb923c;\n                animation-duration:0.7132287692809504s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_ddd6570422f07e58d1035636709deac6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6942ca0c86b5b274f1c004503f033a62 = $(`<div id="html_6942ca0c86b5b274f1c004503f033a62" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.787<br><hr>         🛢 Oil Area: 1.00<br>         🧪 Oil Volume: 0.77<br>         🧴 Plastic Density: 0.67<br>         ⏱ Persistence: 0.77<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_ddd6570422f07e58d1035636709deac6.setContent(html_6942ca0c86b5b274f1c004503f033a62);
+            
+        
+
+        marker_ee1ae38c8db767463cfe08e5ed11a758.bindPopup(popup_ddd6570422f07e58d1035636709deac6)
+        ;
+
+        
+    
+    
+                marker_ee1ae38c8db767463cfe08e5ed11a758.setIcon(div_icon_6d27143b83ba753f86d442362144d604);
+            
+    
+            var marker_77fc243dc7a08c84ea001ad3b161110f = L.marker(
+                [20.0, 64.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_7394b849c660956bf9ca1c54c6c3b7de = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:19.525290573213073px;\n                height:19.525290573213073px;\n                background:#84cc16;\n                animation-duration:1.1053363876276376s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_f9330017d2bc186f08a8ae678b8c7063 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67c9e458f45016d5a98255b59f538516 = $(`<div id="html_67c9e458f45016d5a98255b59f538516" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟡 Low Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.395<br><hr>         🛢 Oil Area: 0.23<br>         🧪 Oil Volume: 0.24<br>         🧴 Plastic Density: 0.46<br>         ⏱ Persistence: 1.00<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_f9330017d2bc186f08a8ae678b8c7063.setContent(html_67c9e458f45016d5a98255b59f538516);
+            
+        
+
+        marker_77fc243dc7a08c84ea001ad3b161110f.bindPopup(popup_f9330017d2bc186f08a8ae678b8c7063)
+        ;
+
+        
+    
+    
+                marker_77fc243dc7a08c84ea001ad3b161110f.setIcon(div_icon_7394b849c660956bf9ca1c54c6c3b7de);
+            
+    
+            var marker_707dbfc41f1abd6b2bcb91a7422818cb = L.marker(
+                [20.0, 76.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_8899b1ff8bb65265ad06083093e7acac = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:22.918498200884716px;\n                height:22.918498200884716px;\n                background:#fb923c;\n                animation-duration:0.8629644142225202s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_50fe2ebcac2be20891449a13798185c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58b826984b30060a4c5161dd4c8c53af = $(`<div id="html_58b826984b30060a4c5161dd4c8c53af" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.637<br><hr>         🛢 Oil Area: 0.82<br>         🧪 Oil Volume: 0.82<br>         🧴 Plastic Density: 0.13<br>         ⏱ Persistence: 0.52<br>         🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_50fe2ebcac2be20891449a13798185c6.setContent(html_58b826984b30060a4c5161dd4c8c53af);
+            
+        
+
+        marker_707dbfc41f1abd6b2bcb91a7422818cb.bindPopup(popup_50fe2ebcac2be20891449a13798185c6)
+        ;
+
+        
+    
+    
+                marker_707dbfc41f1abd6b2bcb91a7422818cb.setIcon(div_icon_8899b1ff8bb65265ad06083093e7acac);
+            
+    
+            var marker_f21e460d4bc28c4f156fa2770be3d7cf = L.marker(
+                [20.0, 88.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_4af9a0bd10083d7615f5d76500d9cb0f = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:22.485206424851675px;\n                height:22.485206424851675px;\n                background:#fb923c;\n                animation-duration:0.8939138267963089s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_aac9d02da4dd3fe37a668251ee398214 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52b6fea32b1deef554dad555903f4881 = $(`<div id="html_52b6fea32b1deef554dad555903f4881" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🔴 High Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.606<br><hr>         🛢 Oil Area: 0.87<br>         🧪 Oil Volume: 0.69<br>         🧴 Plastic Density: 0.20<br>         ⏱ Persistence: 0.72<br>         🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_aac9d02da4dd3fe37a668251ee398214.setContent(html_52b6fea32b1deef554dad555903f4881);
+            
+        
+
+        marker_f21e460d4bc28c4f156fa2770be3d7cf.bindPopup(popup_aac9d02da4dd3fe37a668251ee398214)
+        ;
+
+        
+    
+    
+                marker_f21e460d4bc28c4f156fa2770be3d7cf.setIcon(div_icon_4af9a0bd10083d7615f5d76500d9cb0f);
+            
+    
+            var marker_74897069775db9c97cd5db460f9347a1 = L.marker(
+                [20.0, 100.0],
+                {
+}
+            ).addTo(map_895c8c409d9f20bba19f0fdeb0bcb798);
+        
+    
+            var div_icon_e755ed09988fee0d7b9abb862acce846 = L.divIcon({
+  "html": "\n        \u003cdiv class=\"pulse\"\n             style=\"\n                width:20.425459840836446px;\n                height:20.425459840836446px;\n                background:#facc15;\n                animation-duration:1.0410385827973967s;\n             \"\u003e\n        \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+        var popup_9937e02e2ec9fae124856681bef23cda = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1e07a7fa65ae5b280e772f8b5ed4c9e = $(`<div id="html_d1e07a7fa65ae5b280e772f8b5ed4c9e" style="width: 100.0%; height: 100.0%;">         <div style="font-size:14px">         <b>🟠 Medium Severity</b><br><hr>         <b>Year:</b> 2019<br>         <b>Severity Index:</b> 0.459<br><hr>         🛢 Oil Area: 0.34<br>         🧪 Oil Volume: 0.21<br>         🧴 Plastic Density: 0.95<br>         ⏱ Persistence: 0.40<br>         🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_9937e02e2ec9fae124856681bef23cda.setContent(html_d1e07a7fa65ae5b280e772f8b5ed4c9e);
+            
+        
+
+        marker_74897069775db9c97cd5db460f9347a1.bindPopup(popup_9937e02e2ec9fae124856681bef23cda)
+        ;
+
+        
+    
+    
+                marker_74897069775db9c97cd5db460f9347a1.setIcon(div_icon_e755ed09988fee0d7b9abb862acce846);
+            
+</script>
+</html>

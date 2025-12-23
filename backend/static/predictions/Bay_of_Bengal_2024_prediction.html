@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_47ae1617036c719513f7e2b62561e261 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_47ae1617036c719513f7e2b62561e261" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_47ae1617036c719513f7e2b62561e261 = L.map(
+                "map_47ae1617036c719513f7e2b62561e261",
+                {
+                    center: [15.0, 90.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1327ab2c1fc9caf366331d0b03674163 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1327ab2c1fc9caf366331d0b03674163.addTo(map_47ae1617036c719513f7e2b62561e261);
+        
+    
+            var heat_map_7292234b0abec86f7c64bd48cdaf031a = L.heatLayer(
+                [[5.0, 80.0, 4444.823999999993], [5.0, 84.0, 3803.372000000032], [5.0, 88.0, 5741.84600000002], [5.0, 92.0, 4021.928], [5.0, 96.0, 4876.401000000071], [5.0, 100.0, 4691.83600000001], [8.4, 80.0, 5371.080000000016], [8.4, 84.0, 4327.347999999998], [8.4, 88.0, 3108.8450000000303], [8.4, 92.0, 3833.246999999974], [8.4, 96.0, 4537.232000000018], [8.4, 100.0, 3414.179999999935], [11.8, 80.0, 4075.5229999999865], [11.8, 84.0, 5332.355000000098], [11.8, 88.0, 3890.6699999999837], [11.8, 92.0, 4787.955000000016], [11.8, 96.0, 3070.0160000000615], [11.8, 100.0, 4385.515999999996], [15.2, 80.0, 4203.365000000005], [15.2, 84.0, 4076.2559999999357], [15.2, 88.0, 5130.022000000055], [15.2, 92.0, 4880.206000000006], [15.2, 96.0, 5973.966999999946], [15.2, 100.0, 5507.042000000132], [18.6, 80.0, 3554.3429999999935], [18.6, 84.0, 6090.699999999953], [18.6, 88.0, 4463.088999999993], [18.6, 92.0, 3806.7700000000186], [18.6, 96.0, 1930.75], [18.6, 100.0, 4792.798999999999], [22.0, 80.0, 4361.3429999999935], [22.0, 84.0, 4242.748000000021], [22.0, 88.0, 4117.917000000016], [22.0, 92.0, 3681.741000000009], [22.0, 96.0, 2799.4619999999413], [22.0, 100.0, 3583.246999999974]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 18,
+}
+            );
+        
+    
+            heat_map_7292234b0abec86f7c64bd48cdaf031a.addTo(map_47ae1617036c719513f7e2b62561e261);
+        
+</script>
+</html>

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_41a68cf605b635cba57f1fab7ae40fcd {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_41a68cf605b635cba57f1fab7ae40fcd" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_41a68cf605b635cba57f1fab7ae40fcd = L.map(
+                "map_41a68cf605b635cba57f1fab7ae40fcd",
+                {
+                    center: [15.0, 90.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3e8c7db01192ab6c0eda059b2019a4eb = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3e8c7db01192ab6c0eda059b2019a4eb.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_d9fb98c632abdbdb00bf89ac025bd471 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_3eb3f64462db0fe61935b40a5bb7e103 = L.heatLayer(
+                [[5.0, 80.0, 0.6821793825710415], [5.0, 84.0, 0.24281140426912182], [5.0, 88.0, 0.21902735888765096], [5.0, 92.0, 0.6493555688636341], [5.0, 96.0, 0.1549010463650895], [5.0, 100.0, 0.8461320165197938], [8.4, 80.0, 0.4018731072603865], [8.4, 84.0, 0.7576735643205718], [8.4, 88.0, 0.40588229359318645], [8.4, 92.0, 0.48995897789025833], [8.4, 96.0, 0.2116315286209834], [8.4, 100.0, 0.4873474269366054], [11.8, 80.0, 0.6651410414562229], [11.8, 84.0, 0.5220485652254432], [11.8, 88.0, 0.46173008128021575], [11.8, 92.0, 0.6069922732878159], [11.8, 96.0, 0.6964457646706171], [11.8, 100.0, 0.20328564740437727], [15.2, 80.0, 0.29976779463530556], [15.2, 84.0, 0.44892051931986054], [15.2, 88.0, 0.4698921426867316], [15.2, 92.0, 0.23851391267980782], [15.2, 96.0, 0.472888130153725], [15.2, 100.0, 0.6046483026216124], [18.6, 80.0, 0.12079706740814165], [18.6, 84.0, 0.1917509825750427], [18.6, 88.0, 0.4966282972146637], [18.6, 92.0, 0.7048065779319038], [18.6, 96.0, 0.61622900799405], [18.6, 100.0, 0.6309795109088874], [22.0, 80.0, 0.5334342941457688], [22.0, 84.0, 0.5413949362303089], [22.0, 88.0, 0.5993541508463642], [22.0, 92.0, 0.281783075688701], [22.0, 96.0, 0.6248676020157246], [22.0, 100.0, 0.5848522208640357]],
+                {
+  "minOpacity": 0.4,
+  "maxZoom": 18,
+  "radius": 35,
+  "blur": 25,
+}
+            );
+        
+    
+            heat_map_3eb3f64462db0fe61935b40a5bb7e103.addTo(feature_group_d9fb98c632abdbdb00bf89ac025bd471);
+        
+    
+            feature_group_d9fb98c632abdbdb00bf89ac025bd471.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_c02554af5b76e8575fabda6deb00a907 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_bddd3b92d13e0aae4c6feaa1d7924d7f = L.heatLayer(
+                [[5.0, 80.0, 0.8720843052315892], [5.0, 84.0, 0.23821226257914024], [5.0, 88.0, 0.1835221592802399], [5.0, 92.0, 1.0], [5.0, 96.0, 0.011121292902365881], [5.0, 100.0, 0.9102382539153615], [8.4, 80.0, 0.35350716427857376], [8.4, 84.0, 0.8625458180606465], [8.4, 88.0, 0.3042319226924358], [8.4, 92.0, 0.5867210929690102], [8.4, 96.0, 0.0209930023325558], [8.4, 100.0, 0.14270243252249248], [11.8, 80.0, 0.7173858713762078], [11.8, 84.0, 0.5979256914361878], [11.8, 88.0, 0.7475424858380539], [11.8, 92.0, 0.6196684438520492], [11.8, 96.0, 0.8703348883705428], [11.8, 100.0, 0.17073475508163938], [15.2, 80.0, 0.06864378540486504], [15.2, 84.0, 0.30698100633122294], [15.2, 88.0, 0.5013328890369876], [15.2, 92.0, 0.05114961679440183], [15.2, 96.0, 0.49141952682439183], [15.2, 100.0, 0.7144285238253915], [18.6, 80.0, 0.0], [18.6, 84.0, 0.09296901032989002], [18.6, 88.0, 0.19035321559480173], [18.6, 92.0, 0.7879873375541485], [18.6, 96.0, 0.5072475841386205], [18.6, 100.0, 0.610171609463512], [22.0, 80.0, 0.7588303898700431], [22.0, 84.0, 0.49137787404198596], [22.0, 88.0, 0.6687770743085637], [22.0, 92.0, 0.07772409196934355], [22.0, 96.0, 0.5936771076307897], [22.0, 100.0, 0.6493252249250249]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 20,
+}
+            );
+        
+    
+            heat_map_bddd3b92d13e0aae4c6feaa1d7924d7f.addTo(feature_group_c02554af5b76e8575fabda6deb00a907);
+        
+    
+            feature_group_c02554af5b76e8575fabda6deb00a907.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_bc46dd0b4e3c989f21535f39daf1813e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_908105bb213157c6f3f933bc93495278 = L.heatLayer(
+                [[5.0, 80.0, 0.8523805505206536], [5.0, 84.0, 0.23716711552714803], [5.0, 88.0, 0.18737112078138413], [5.0, 92.0, 1.0], [5.0, 96.0, 0.0], [5.0, 100.0, 0.810363173382451], [8.4, 80.0, 0.26549485950789237], [8.4, 84.0, 0.6708929265948], [8.4, 88.0, 0.33835702387155003], [8.4, 92.0, 0.6166994444892897], [8.4, 96.0, 0.019855655275150236], [8.4, 100.0, 0.17204687717856332], [11.8, 80.0, 0.6562236279178988], [11.8, 84.0, 0.45015447160437655], [11.8, 88.0, 0.5121706012284344], [11.8, 92.0, 0.5499464302749668], [11.8, 96.0, 0.6965733721774992], [11.8, 100.0, 0.1863951244211901], [15.2, 80.0, 0.10425182173756703], [15.2, 84.0, 0.28001739181483953], [15.2, 88.0, 0.37726662312597686], [15.2, 92.0, 0.06065487154273469], [15.2, 96.0, 0.38601389877523457], [15.2, 100.0, 0.5828294354631578], [18.6, 80.0, 0.04968041622942518], [18.6, 84.0, 0.1340857555899641], [18.6, 88.0, 0.17957782653682736], [18.6, 92.0, 0.7303516522224096], [18.6, 96.0, 0.3708786168737295], [18.6, 100.0, 0.6428238583410997], [22.0, 80.0, 0.5456975438647986], [22.0, 84.0, 0.4980480072796119], [22.0, 88.0, 0.6049232778801066], [22.0, 92.0, 0.1000598072957562], [22.0, 96.0, 0.5783970910905474], [22.0, 100.0, 0.6507217236242486]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 20,
+}
+            );
+        
+    
+            heat_map_908105bb213157c6f3f933bc93495278.addTo(feature_group_bc46dd0b4e3c989f21535f39daf1813e);
+        
+    
+            feature_group_bc46dd0b4e3c989f21535f39daf1813e.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_8ba9b8b650952f2ae1f1b43caa10a515 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_50f453a05aa50c6ab92231c57cd12155 = L.heatLayer(
+                [[5.0, 80.0, 0.4099405255274906], [5.0, 84.0, 0.014715933051229424], [5.0, 88.0, 0.2370981110674868], [5.0, 92.0, 0.13825997178961447], [5.0, 96.0, 0.20625863397751887], [5.0, 100.0, 0.7111983597260394], [8.4, 80.0, 0.38113975773967934], [8.4, 84.0, 0.7823379720513604], [8.4, 88.0, 0.7719263040032571], [8.4, 92.0, 0.474149689540345], [8.4, 96.0, 0.5459814742107636], [8.4, 100.0, 0.996675827771234], [11.8, 80.0, 0.8319591676482136], [11.8, 84.0, 0.558748854861929], [11.8, 88.0, 0.13717518067734003], [11.8, 92.0, 0.6715933051229479], [11.8, 96.0, 0.7793627942823074], [11.8, 100.0, 0.07893382192557696], [15.2, 80.0, 0.4396719452078697], [15.2, 84.0, 0.47922465064200437], [15.2, 88.0, 0.5441579781587633], [15.2, 92.0, 0.6021783070860416], [15.2, 96.0, 0.35248440431008143], [15.2, 100.0, 0.24546525323910484], [18.6, 80.0, 0.0], [18.6, 84.0, 0.1339208073405168], [18.6, 88.0, 0.8832235454928821], [18.6, 92.0, 0.6432898544402275], [18.6, 96.0, 1.0], [18.6, 100.0, 0.5604065785455654], [22.0, 80.0, 0.11199813869621478], [22.0, 84.0, 0.8543180793671568], [22.0, 88.0, 0.36587706670156606], [22.0, 92.0, 0.34060986781834846], [22.0, 96.0, 0.5426922014279689], [22.0, 100.0, 0.6215387747386178]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 20,
+}
+            );
+        
+    
+            heat_map_50f453a05aa50c6ab92231c57cd12155.addTo(feature_group_8ba9b8b650952f2ae1f1b43caa10a515);
+        
+    
+            feature_group_8ba9b8b650952f2ae1f1b43caa10a515.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_f3d01120c27fa85bf226810998dce64e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_392706bc0e8998f4e0bc4743d33f2e17 = L.heatLayer(
+                [[5.0, 80.0, 0.5497382198952876], [5.0, 84.0, 0.08376963350785349], [5.0, 88.0, 0.07853403141361248], [5.0, 92.0, 0.39790575916230364], [5.0, 96.0, 0.0], [5.0, 100.0, 0.9267015706806283], [8.4, 80.0, 0.5916230366492143], [8.4, 84.0, 0.3560209424083767], [8.4, 88.0, 0.120418848167539], [8.4, 92.0, 0.16230366492146597], [8.4, 96.0, 0.6387434554973821], [8.4, 100.0, 0.5235602094240834], [11.8, 80.0, 0.5287958115183244], [11.8, 84.0, 0.6544502617801047], [11.8, 88.0, 0.25130890052356003], [11.8, 92.0, 0.15706806282722496], [11.8, 96.0, 0.4136125654450258], [11.8, 100.0, 0.6073298429319369], [15.2, 80.0, 0.9319371727748689], [15.2, 84.0, 0.6701570680628268], [15.2, 88.0, 0.1413612565445026], [15.2, 92.0, 0.32460732984293195], [15.2, 96.0, 0.4083769633507852], [15.2, 100.0, 0.8324607329842928], [18.6, 80.0, 0.08376963350785349], [18.6, 84.0, 0.9685863874345546], [18.6, 88.0, 0.7382198952879582], [18.6, 92.0, 0.9999999999999998], [18.6, 96.0, 0.963350785340314], [18.6, 100.0, 0.4712041884816751], [22.0, 80.0, 0.4136125654450258], [22.0, 84.0, 0.30890052356020914], [22.0, 88.0, 0.5602094240837696], [22.0, 92.0, 0.7329842931937172], [22.0, 96.0, 0.6649214659685863], [22.0, 100.0, 0.2198952879581153]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 20,
+}
+            );
+        
+    
+            heat_map_392706bc0e8998f4e0bc4743d33f2e17.addTo(feature_group_f3d01120c27fa85bf226810998dce64e);
+        
+    
+            feature_group_f3d01120c27fa85bf226810998dce64e.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_3c2cd666a92aa2b164d7bfefd09195ea = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_4b5d932827c67edf7962d62ad0050ba2 = L.heatLayer(
+                [[5.0, 80.0, 0.5], [5.0, 84.0, 1.0], [5.0, 88.0, 0.5], [5.0, 92.0, 0.25], [5.0, 96.0, 1.0], [5.0, 100.0, 1.0], [8.4, 80.0, 0.75], [8.4, 84.0, 1.0], [8.4, 88.0, 0.25], [8.4, 92.0, 0.25], [8.4, 96.0, 0.0], [8.4, 100.0, 1.0], [11.8, 80.0, 0.25], [11.8, 84.0, 0.25], [11.8, 88.0, 0.5], [11.8, 92.0, 1.0], [11.8, 96.0, 0.25], [11.8, 100.0, 0.25], [15.2, 80.0, 0.5], [15.2, 84.0, 1.0], [15.2, 88.0, 0.75], [15.2, 92.0, 0.25], [15.2, 96.0, 1.0], [15.2, 100.0, 1.0], [18.6, 80.0, 1.0], [18.6, 84.0, 0.0], [18.6, 88.0, 1.0], [18.6, 92.0, 0.25], [18.6, 96.0, 0.25], [18.6, 100.0, 1.0], [22.0, 80.0, 1.0], [22.0, 84.0, 0.25], [22.0, 88.0, 1.0], [22.0, 92.0, 0.75], [22.0, 96.0, 1.0], [22.0, 100.0, 0.5]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 20,
+}
+            );
+        
+    
+            heat_map_4b5d932827c67edf7962d62ad0050ba2.addTo(feature_group_3c2cd666a92aa2b164d7bfefd09195ea);
+        
+    
+            feature_group_3c2cd666a92aa2b164d7bfefd09195ea.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var feature_group_7d3116bfed94c0df4a548c7774d962ef = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_5c2d6e1b99b416fa9a4b8dae59dcd368 = L.circleMarker(
+                [5.0, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_be70806b3da822680fb78cec1635d4aa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4490f06e65b9fb5ff3158d7fb8ca22f5 = $(`<div id="html_4490f06e65b9fb5ff3158d7fb8ca22f5" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.682<br><hr>             🛢 Oil Area: 0.87<br>             🧪 Oil Volume: 0.85<br>             🧴 Plastic Density: 0.41<br>             ⏱ Persistence: 0.55<br>             🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_be70806b3da822680fb78cec1635d4aa.setContent(html_4490f06e65b9fb5ff3158d7fb8ca22f5);
+            
+        
+
+        circle_marker_5c2d6e1b99b416fa9a4b8dae59dcd368.bindPopup(popup_be70806b3da822680fb78cec1635d4aa)
+        ;
+
+        
+    
+    
+            var circle_marker_deb469d8f6e46bee950893ce319b6523 = L.circleMarker(
+                [5.0, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_a0b56142367e4634ccc5b050fe658048 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_abfa1685e3ac4014533b828b91550adf = $(`<div id="html_abfa1685e3ac4014533b828b91550adf" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.243<br><hr>             🛢 Oil Area: 0.24<br>             🧪 Oil Volume: 0.24<br>             🧴 Plastic Density: 0.01<br>             ⏱ Persistence: 0.08<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_a0b56142367e4634ccc5b050fe658048.setContent(html_abfa1685e3ac4014533b828b91550adf);
+            
+        
+
+        circle_marker_deb469d8f6e46bee950893ce319b6523.bindPopup(popup_a0b56142367e4634ccc5b050fe658048)
+        ;
+
+        
+    
+    
+            var circle_marker_244e21d65e4bd24b027aa352162949f1 = L.circleMarker(
+                [5.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_07f4b977075cee314c61340d966cd160 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ae808cf937bdbf7375a48188f5203379 = $(`<div id="html_ae808cf937bdbf7375a48188f5203379" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.219<br><hr>             🛢 Oil Area: 0.18<br>             🧪 Oil Volume: 0.19<br>             🧴 Plastic Density: 0.24<br>             ⏱ Persistence: 0.08<br>             🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_07f4b977075cee314c61340d966cd160.setContent(html_ae808cf937bdbf7375a48188f5203379);
+            
+        
+
+        circle_marker_244e21d65e4bd24b027aa352162949f1.bindPopup(popup_07f4b977075cee314c61340d966cd160)
+        ;
+
+        
+    
+    
+            var circle_marker_ca39d19d8b03e967213e6c4f8c8a412f = L.circleMarker(
+                [5.0, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_5868b3518112f117f6f52e396f7e6d61 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_720d534c064aaffeacd6f81eb61d726c = $(`<div id="html_720d534c064aaffeacd6f81eb61d726c" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.649<br><hr>             🛢 Oil Area: 1.00<br>             🧪 Oil Volume: 1.00<br>             🧴 Plastic Density: 0.14<br>             ⏱ Persistence: 0.40<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_5868b3518112f117f6f52e396f7e6d61.setContent(html_720d534c064aaffeacd6f81eb61d726c);
+            
+        
+
+        circle_marker_ca39d19d8b03e967213e6c4f8c8a412f.bindPopup(popup_5868b3518112f117f6f52e396f7e6d61)
+        ;
+
+        
+    
+    
+            var circle_marker_3c6500f947c88b55f35a0c363169748a = L.circleMarker(
+                [5.0, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_d9ba8c58a64761b07d0a3f4430b1bcee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6740b416f8f600dcc91905699a844851 = $(`<div id="html_6740b416f8f600dcc91905699a844851" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#004d00">                 Very Low             </span><br>             <b>Severity Index:</b> 0.155<br><hr>             🛢 Oil Area: 0.01<br>             🧪 Oil Volume: 0.00<br>             🧴 Plastic Density: 0.21<br>             ⏱ Persistence: 0.00<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_d9ba8c58a64761b07d0a3f4430b1bcee.setContent(html_6740b416f8f600dcc91905699a844851);
+            
+        
+
+        circle_marker_3c6500f947c88b55f35a0c363169748a.bindPopup(popup_d9ba8c58a64761b07d0a3f4430b1bcee)
+        ;
+
+        
+    
+    
+            var circle_marker_f27e637b9042fabf172fc6ef6838d9ea = L.circleMarker(
+                [5.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5a0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_011da27a93d3f6080c03f83fe6fea6f6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6e9273713f241489dabfd1e9bd35f33 = $(`<div id="html_f6e9273713f241489dabfd1e9bd35f33" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#5a0000">                 Extreme             </span><br>             <b>Severity Index:</b> 0.846<br><hr>             🛢 Oil Area: 0.91<br>             🧪 Oil Volume: 0.81<br>             🧴 Plastic Density: 0.71<br>             ⏱ Persistence: 0.93<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_011da27a93d3f6080c03f83fe6fea6f6.setContent(html_f6e9273713f241489dabfd1e9bd35f33);
+            
+        
+
+        circle_marker_f27e637b9042fabf172fc6ef6838d9ea.bindPopup(popup_011da27a93d3f6080c03f83fe6fea6f6)
+        ;
+
+        
+    
+    
+            var circle_marker_8b2b259084fa2a7ef8419697f6a14d86 = L.circleMarker(
+                [8.4, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_b5e4529712c83ab1fc2e8cdff9c61393 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44e1d875e1d8fddbefee56fcbcfb7ed3 = $(`<div id="html_44e1d875e1d8fddbefee56fcbcfb7ed3" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.402<br><hr>             🛢 Oil Area: 0.35<br>             🧪 Oil Volume: 0.27<br>             🧴 Plastic Density: 0.38<br>             ⏱ Persistence: 0.59<br>             🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_b5e4529712c83ab1fc2e8cdff9c61393.setContent(html_44e1d875e1d8fddbefee56fcbcfb7ed3);
+            
+        
+
+        circle_marker_8b2b259084fa2a7ef8419697f6a14d86.bindPopup(popup_b5e4529712c83ab1fc2e8cdff9c61393)
+        ;
+
+        
+    
+    
+            var circle_marker_c77237846bf6b2b24ea7b31aef36f755 = L.circleMarker(
+                [8.4, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_f6aa3d9fe8465b7d6f19558273bc791c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3e399145e23e109f8a9ac61eab63356f = $(`<div id="html_3e399145e23e109f8a9ac61eab63356f" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.758<br><hr>             🛢 Oil Area: 0.86<br>             🧪 Oil Volume: 0.67<br>             🧴 Plastic Density: 0.78<br>             ⏱ Persistence: 0.36<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_f6aa3d9fe8465b7d6f19558273bc791c.setContent(html_3e399145e23e109f8a9ac61eab63356f);
+            
+        
+
+        circle_marker_c77237846bf6b2b24ea7b31aef36f755.bindPopup(popup_f6aa3d9fe8465b7d6f19558273bc791c)
+        ;
+
+        
+    
+    
+            var circle_marker_347617d83b0f497379ac92f4d8ea92fe = L.circleMarker(
+                [8.4, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_d1c8be3e18bcf246a8f7fbae72107af4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_208b90d1675bc54df2afd4564aefd41c = $(`<div id="html_208b90d1675bc54df2afd4564aefd41c" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.406<br><hr>             🛢 Oil Area: 0.30<br>             🧪 Oil Volume: 0.34<br>             🧴 Plastic Density: 0.77<br>             ⏱ Persistence: 0.12<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_d1c8be3e18bcf246a8f7fbae72107af4.setContent(html_208b90d1675bc54df2afd4564aefd41c);
+            
+        
+
+        circle_marker_347617d83b0f497379ac92f4d8ea92fe.bindPopup(popup_d1c8be3e18bcf246a8f7fbae72107af4)
+        ;
+
+        
+    
+    
+            var circle_marker_5048d7af73361e42094834f899a58c48 = L.circleMarker(
+                [8.4, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_918da91a4bb7538450e216289ca95e89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10b23eaf539606297d5c4b360e2966f9 = $(`<div id="html_10b23eaf539606297d5c4b360e2966f9" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.490<br><hr>             🛢 Oil Area: 0.59<br>             🧪 Oil Volume: 0.62<br>             🧴 Plastic Density: 0.47<br>             ⏱ Persistence: 0.16<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_918da91a4bb7538450e216289ca95e89.setContent(html_10b23eaf539606297d5c4b360e2966f9);
+            
+        
+
+        circle_marker_5048d7af73361e42094834f899a58c48.bindPopup(popup_918da91a4bb7538450e216289ca95e89)
+        ;
+
+        
+    
+    
+            var circle_marker_e1b930c4383c4d6c1ecb82eb8f2fb3a7 = L.circleMarker(
+                [8.4, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_09b6bf6a867b85b4e7d17d5ff3ca3ada = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0a8ec68ce98c6b30efbaf9a9665993b = $(`<div id="html_b0a8ec68ce98c6b30efbaf9a9665993b" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.212<br><hr>             🛢 Oil Area: 0.02<br>             🧪 Oil Volume: 0.02<br>             🧴 Plastic Density: 0.55<br>             ⏱ Persistence: 0.64<br>             🔁 Frequency: 0.00         </div>         </div>`)[0];
+                popup_09b6bf6a867b85b4e7d17d5ff3ca3ada.setContent(html_b0a8ec68ce98c6b30efbaf9a9665993b);
+            
+        
+
+        circle_marker_e1b930c4383c4d6c1ecb82eb8f2fb3a7.bindPopup(popup_09b6bf6a867b85b4e7d17d5ff3ca3ada)
+        ;
+
+        
+    
+    
+            var circle_marker_4b109933e2874a85cbd83c9b66d2826b = L.circleMarker(
+                [8.4, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_1b85c0611ce35979fc6de74e659a9baf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_664ce5c7052a2c3557e42c47564da902 = $(`<div id="html_664ce5c7052a2c3557e42c47564da902" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.487<br><hr>             🛢 Oil Area: 0.14<br>             🧪 Oil Volume: 0.17<br>             🧴 Plastic Density: 1.00<br>             ⏱ Persistence: 0.52<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_1b85c0611ce35979fc6de74e659a9baf.setContent(html_664ce5c7052a2c3557e42c47564da902);
+            
+        
+
+        circle_marker_4b109933e2874a85cbd83c9b66d2826b.bindPopup(popup_1b85c0611ce35979fc6de74e659a9baf)
+        ;
+
+        
+    
+    
+            var circle_marker_fd59efeb48e64a106fd694b43e66cdae = L.circleMarker(
+                [11.8, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_54bf82dd9655e7561eab2fa535aec00a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb6c8f4f078d2b3544ad407116bbd2c2 = $(`<div id="html_cb6c8f4f078d2b3544ad407116bbd2c2" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.665<br><hr>             🛢 Oil Area: 0.72<br>             🧪 Oil Volume: 0.66<br>             🧴 Plastic Density: 0.83<br>             ⏱ Persistence: 0.53<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_54bf82dd9655e7561eab2fa535aec00a.setContent(html_cb6c8f4f078d2b3544ad407116bbd2c2);
+            
+        
+
+        circle_marker_fd59efeb48e64a106fd694b43e66cdae.bindPopup(popup_54bf82dd9655e7561eab2fa535aec00a)
+        ;
+
+        
+    
+    
+            var circle_marker_c93d737ebc6402a6e57535cf1e4e8894 = L.circleMarker(
+                [11.8, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_9cca7668dac47e2e0c7dcf493887d007 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5bb6dbfebc22870b50d5d97b35c2aa71 = $(`<div id="html_5bb6dbfebc22870b50d5d97b35c2aa71" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.522<br><hr>             🛢 Oil Area: 0.60<br>             🧪 Oil Volume: 0.45<br>             🧴 Plastic Density: 0.56<br>             ⏱ Persistence: 0.65<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_9cca7668dac47e2e0c7dcf493887d007.setContent(html_5bb6dbfebc22870b50d5d97b35c2aa71);
+            
+        
+
+        circle_marker_c93d737ebc6402a6e57535cf1e4e8894.bindPopup(popup_9cca7668dac47e2e0c7dcf493887d007)
+        ;
+
+        
+    
+    
+            var circle_marker_471cf24db4868d9317fc21a1d74f16c8 = L.circleMarker(
+                [11.8, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_2c422ee44b1df4fd918236876d899ef1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_157a2a7a7fbaec301dc579361a585ae9 = $(`<div id="html_157a2a7a7fbaec301dc579361a585ae9" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.462<br><hr>             🛢 Oil Area: 0.75<br>             🧪 Oil Volume: 0.51<br>             🧴 Plastic Density: 0.14<br>             ⏱ Persistence: 0.25<br>             🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_2c422ee44b1df4fd918236876d899ef1.setContent(html_157a2a7a7fbaec301dc579361a585ae9);
+            
+        
+
+        circle_marker_471cf24db4868d9317fc21a1d74f16c8.bindPopup(popup_2c422ee44b1df4fd918236876d899ef1)
+        ;
+
+        
+    
+    
+            var circle_marker_c0b6286453a80c767d5050944bd389b1 = L.circleMarker(
+                [11.8, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_11ab505278afba94a62336ecd40a88af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0c2db6e2e2ae7a75d50a266a3790e32 = $(`<div id="html_e0c2db6e2e2ae7a75d50a266a3790e32" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.607<br><hr>             🛢 Oil Area: 0.62<br>             🧪 Oil Volume: 0.55<br>             🧴 Plastic Density: 0.67<br>             ⏱ Persistence: 0.16<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_11ab505278afba94a62336ecd40a88af.setContent(html_e0c2db6e2e2ae7a75d50a266a3790e32);
+            
+        
+
+        circle_marker_c0b6286453a80c767d5050944bd389b1.bindPopup(popup_11ab505278afba94a62336ecd40a88af)
+        ;
+
+        
+    
+    
+            var circle_marker_5bcb131193d52db996d2065abecc6b40 = L.circleMarker(
+                [11.8, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_62637f327ca0c2334b48020721ae9e93 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_361d9ddeb923c362af9cf9a76ac9111d = $(`<div id="html_361d9ddeb923c362af9cf9a76ac9111d" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.696<br><hr>             🛢 Oil Area: 0.87<br>             🧪 Oil Volume: 0.70<br>             🧴 Plastic Density: 0.78<br>             ⏱ Persistence: 0.41<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_62637f327ca0c2334b48020721ae9e93.setContent(html_361d9ddeb923c362af9cf9a76ac9111d);
+            
+        
+
+        circle_marker_5bcb131193d52db996d2065abecc6b40.bindPopup(popup_62637f327ca0c2334b48020721ae9e93)
+        ;
+
+        
+    
+    
+            var circle_marker_6cf729da4df7a14e3a8d115604b49a63 = L.circleMarker(
+                [11.8, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_b1700d744897861ccd3319a115e9934e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f8b33d4ffa13009debbf328d2512e68 = $(`<div id="html_8f8b33d4ffa13009debbf328d2512e68" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.203<br><hr>             🛢 Oil Area: 0.17<br>             🧪 Oil Volume: 0.19<br>             🧴 Plastic Density: 0.08<br>             ⏱ Persistence: 0.61<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_b1700d744897861ccd3319a115e9934e.setContent(html_8f8b33d4ffa13009debbf328d2512e68);
+            
+        
+
+        circle_marker_6cf729da4df7a14e3a8d115604b49a63.bindPopup(popup_b1700d744897861ccd3319a115e9934e)
+        ;
+
+        
+    
+    
+            var circle_marker_ccd3b482667f52e58c754ea0c995e719 = L.circleMarker(
+                [15.2, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_86b63e650340eeb0c3bbf9cb989d4c0a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_acc1deb22ebab648ae5713775f2218cc = $(`<div id="html_acc1deb22ebab648ae5713775f2218cc" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.300<br><hr>             🛢 Oil Area: 0.07<br>             🧪 Oil Volume: 0.10<br>             🧴 Plastic Density: 0.44<br>             ⏱ Persistence: 0.93<br>             🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_86b63e650340eeb0c3bbf9cb989d4c0a.setContent(html_acc1deb22ebab648ae5713775f2218cc);
+            
+        
+
+        circle_marker_ccd3b482667f52e58c754ea0c995e719.bindPopup(popup_86b63e650340eeb0c3bbf9cb989d4c0a)
+        ;
+
+        
+    
+    
+            var circle_marker_dfb0c3f6c1a6c6d99538900c785f73e1 = L.circleMarker(
+                [15.2, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_d9ceb5a14607d877c412db2d343779a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3144e6557c072b5b8c514fb4ca3f325a = $(`<div id="html_3144e6557c072b5b8c514fb4ca3f325a" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.449<br><hr>             🛢 Oil Area: 0.31<br>             🧪 Oil Volume: 0.28<br>             🧴 Plastic Density: 0.48<br>             ⏱ Persistence: 0.67<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_d9ceb5a14607d877c412db2d343779a0.setContent(html_3144e6557c072b5b8c514fb4ca3f325a);
+            
+        
+
+        circle_marker_dfb0c3f6c1a6c6d99538900c785f73e1.bindPopup(popup_d9ceb5a14607d877c412db2d343779a0)
+        ;
+
+        
+    
+    
+            var circle_marker_a1c7117d45a90c3e4695c74a609c5beb = L.circleMarker(
+                [15.2, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_d74b259f393e8bcee42bfa1c8adf7a19 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d6c48daafae830f2fe87ae7c2cf1f19 = $(`<div id="html_9d6c48daafae830f2fe87ae7c2cf1f19" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.470<br><hr>             🛢 Oil Area: 0.50<br>             🧪 Oil Volume: 0.38<br>             🧴 Plastic Density: 0.54<br>             ⏱ Persistence: 0.14<br>             🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_d74b259f393e8bcee42bfa1c8adf7a19.setContent(html_9d6c48daafae830f2fe87ae7c2cf1f19);
+            
+        
+
+        circle_marker_a1c7117d45a90c3e4695c74a609c5beb.bindPopup(popup_d74b259f393e8bcee42bfa1c8adf7a19)
+        ;
+
+        
+    
+    
+            var circle_marker_2ab38090f02e1f6fe2be5a123d01a22b = L.circleMarker(
+                [15.2, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_1aa5fa6f29d55074a78f1a0ffbecaee6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ea0e576dee80eba4bf9449ecdaab7df = $(`<div id="html_8ea0e576dee80eba4bf9449ecdaab7df" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.239<br><hr>             🛢 Oil Area: 0.05<br>             🧪 Oil Volume: 0.06<br>             🧴 Plastic Density: 0.60<br>             ⏱ Persistence: 0.32<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_1aa5fa6f29d55074a78f1a0ffbecaee6.setContent(html_8ea0e576dee80eba4bf9449ecdaab7df);
+            
+        
+
+        circle_marker_2ab38090f02e1f6fe2be5a123d01a22b.bindPopup(popup_1aa5fa6f29d55074a78f1a0ffbecaee6)
+        ;
+
+        
+    
+    
+            var circle_marker_163f5ba725235b1807a89967dcf72d3f = L.circleMarker(
+                [15.2, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_e10de8acb4f7bae7994ef37d4edf5f08 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a61d2e716a1238695572b3c8da3d75f2 = $(`<div id="html_a61d2e716a1238695572b3c8da3d75f2" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.473<br><hr>             🛢 Oil Area: 0.49<br>             🧪 Oil Volume: 0.39<br>             🧴 Plastic Density: 0.35<br>             ⏱ Persistence: 0.41<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_e10de8acb4f7bae7994ef37d4edf5f08.setContent(html_a61d2e716a1238695572b3c8da3d75f2);
+            
+        
+
+        circle_marker_163f5ba725235b1807a89967dcf72d3f.bindPopup(popup_e10de8acb4f7bae7994ef37d4edf5f08)
+        ;
+
+        
+    
+    
+            var circle_marker_12ec4667586e7cb3401d21651688b6c3 = L.circleMarker(
+                [15.2, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_b3dd8f4dde5128a81cfb3f4b35022e75 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c0840fe395bbef8ef18ab51827c70c0 = $(`<div id="html_9c0840fe395bbef8ef18ab51827c70c0" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.605<br><hr>             🛢 Oil Area: 0.71<br>             🧪 Oil Volume: 0.58<br>             🧴 Plastic Density: 0.25<br>             ⏱ Persistence: 0.83<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_b3dd8f4dde5128a81cfb3f4b35022e75.setContent(html_9c0840fe395bbef8ef18ab51827c70c0);
+            
+        
+
+        circle_marker_12ec4667586e7cb3401d21651688b6c3.bindPopup(popup_b3dd8f4dde5128a81cfb3f4b35022e75)
+        ;
+
+        
+    
+    
+            var circle_marker_4100bf0ed52ef6e55d113c9c7bfb2978 = L.circleMarker(
+                [18.6, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_ce7c17b4f66786ea5b9f06a16d1bfe4d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9812d95371ebe8e78da0ea0dc6ba9d20 = $(`<div id="html_9812d95371ebe8e78da0ea0dc6ba9d20" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#004d00">                 Very Low             </span><br>             <b>Severity Index:</b> 0.121<br><hr>             🛢 Oil Area: 0.00<br>             🧪 Oil Volume: 0.05<br>             🧴 Plastic Density: 0.00<br>             ⏱ Persistence: 0.08<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_ce7c17b4f66786ea5b9f06a16d1bfe4d.setContent(html_9812d95371ebe8e78da0ea0dc6ba9d20);
+            
+        
+
+        circle_marker_4100bf0ed52ef6e55d113c9c7bfb2978.bindPopup(popup_ce7c17b4f66786ea5b9f06a16d1bfe4d)
+        ;
+
+        
+    
+    
+            var circle_marker_0b939a3eb1d609bdd5b4517e93d781d2 = L.circleMarker(
+                [18.6, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#004d00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_0e52f2ac18b68ccf7e92a3d52358df54 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e845c36281a00b5d342521a2f190554 = $(`<div id="html_7e845c36281a00b5d342521a2f190554" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#004d00">                 Very Low             </span><br>             <b>Severity Index:</b> 0.192<br><hr>             🛢 Oil Area: 0.09<br>             🧪 Oil Volume: 0.13<br>             🧴 Plastic Density: 0.13<br>             ⏱ Persistence: 0.97<br>             🔁 Frequency: 0.00         </div>         </div>`)[0];
+                popup_0e52f2ac18b68ccf7e92a3d52358df54.setContent(html_7e845c36281a00b5d342521a2f190554);
+            
+        
+
+        circle_marker_0b939a3eb1d609bdd5b4517e93d781d2.bindPopup(popup_0e52f2ac18b68ccf7e92a3d52358df54)
+        ;
+
+        
+    
+    
+            var circle_marker_1f11fa65baaf71eab30fd3f3035933fa = L.circleMarker(
+                [18.6, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_1d82c6fff6ac5600ccf1c56d0e8a124d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5738cf9cd65fa8c90ebc36c1ca23f440 = $(`<div id="html_5738cf9cd65fa8c90ebc36c1ca23f440" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.497<br><hr>             🛢 Oil Area: 0.19<br>             🧪 Oil Volume: 0.18<br>             🧴 Plastic Density: 0.88<br>             ⏱ Persistence: 0.74<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_1d82c6fff6ac5600ccf1c56d0e8a124d.setContent(html_5738cf9cd65fa8c90ebc36c1ca23f440);
+            
+        
+
+        circle_marker_1f11fa65baaf71eab30fd3f3035933fa.bindPopup(popup_1d82c6fff6ac5600ccf1c56d0e8a124d)
+        ;
+
+        
+    
+    
+            var circle_marker_f98cfaf77fa31f9c73b52982a4b6c264 = L.circleMarker(
+                [18.6, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_ff08aaa917482de0e4a2ea4592338a58 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2b6ff430902c36827dd241d15340b55b = $(`<div id="html_2b6ff430902c36827dd241d15340b55b" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.705<br><hr>             🛢 Oil Area: 0.79<br>             🧪 Oil Volume: 0.73<br>             🧴 Plastic Density: 0.64<br>             ⏱ Persistence: 1.00<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_ff08aaa917482de0e4a2ea4592338a58.setContent(html_2b6ff430902c36827dd241d15340b55b);
+            
+        
+
+        circle_marker_f98cfaf77fa31f9c73b52982a4b6c264.bindPopup(popup_ff08aaa917482de0e4a2ea4592338a58)
+        ;
+
+        
+    
+    
+            var circle_marker_932c2b7ab75895402c25465ce2f76e81 = L.circleMarker(
+                [18.6, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_06f6182736ad1393b7c9d3e0630bd634 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d34d7082f42c969c778b3a803dba0de1 = $(`<div id="html_d34d7082f42c969c778b3a803dba0de1" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.616<br><hr>             🛢 Oil Area: 0.51<br>             🧪 Oil Volume: 0.37<br>             🧴 Plastic Density: 1.00<br>             ⏱ Persistence: 0.96<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_06f6182736ad1393b7c9d3e0630bd634.setContent(html_d34d7082f42c969c778b3a803dba0de1);
+            
+        
+
+        circle_marker_932c2b7ab75895402c25465ce2f76e81.bindPopup(popup_06f6182736ad1393b7c9d3e0630bd634)
+        ;
+
+        
+    
+    
+            var circle_marker_9d87c0102f35acf5ac1fa05fde8a4572 = L.circleMarker(
+                [18.6, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_8b1cf5b22a3e0ba29efb6a8bb813c3a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6aa1a0bc070a2cccabc5132790238305 = $(`<div id="html_6aa1a0bc070a2cccabc5132790238305" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.631<br><hr>             🛢 Oil Area: 0.61<br>             🧪 Oil Volume: 0.64<br>             🧴 Plastic Density: 0.56<br>             ⏱ Persistence: 0.47<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_8b1cf5b22a3e0ba29efb6a8bb813c3a0.setContent(html_6aa1a0bc070a2cccabc5132790238305);
+            
+        
+
+        circle_marker_9d87c0102f35acf5ac1fa05fde8a4572.bindPopup(popup_8b1cf5b22a3e0ba29efb6a8bb813c3a0)
+        ;
+
+        
+    
+    
+            var circle_marker_34083e9dd2321a8012e4b7f6a6d5b96e = L.circleMarker(
+                [22.0, 80.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_29c5878aee05cfc2b001c277420ab918 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b223e4539a7a8460852439f54ecbe18 = $(`<div id="html_5b223e4539a7a8460852439f54ecbe18" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.533<br><hr>             🛢 Oil Area: 0.76<br>             🧪 Oil Volume: 0.55<br>             🧴 Plastic Density: 0.11<br>             ⏱ Persistence: 0.41<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_29c5878aee05cfc2b001c277420ab918.setContent(html_5b223e4539a7a8460852439f54ecbe18);
+            
+        
+
+        circle_marker_34083e9dd2321a8012e4b7f6a6d5b96e.bindPopup(popup_29c5878aee05cfc2b001c277420ab918)
+        ;
+
+        
+    
+    
+            var circle_marker_1dee622e2c6d1aa99ce00ca4858781e5 = L.circleMarker(
+                [22.0, 84.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_213fdf8fdc8bae7a80efc321ef29503d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_462b0c060bf80db2920bd7dae91beed0 = $(`<div id="html_462b0c060bf80db2920bd7dae91beed0" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.541<br><hr>             🛢 Oil Area: 0.49<br>             🧪 Oil Volume: 0.50<br>             🧴 Plastic Density: 0.85<br>             ⏱ Persistence: 0.31<br>             🔁 Frequency: 0.25         </div>         </div>`)[0];
+                popup_213fdf8fdc8bae7a80efc321ef29503d.setContent(html_462b0c060bf80db2920bd7dae91beed0);
+            
+        
+
+        circle_marker_1dee622e2c6d1aa99ce00ca4858781e5.bindPopup(popup_213fdf8fdc8bae7a80efc321ef29503d)
+        ;
+
+        
+    
+    
+            var circle_marker_a11027aea7e85980f903d0ad795c5369 = L.circleMarker(
+                [22.0, 88.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_1cda8671a5a1b0043978d482af5b8c51 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e3a1e9ef584c0fc1caee436115ad8c1 = $(`<div id="html_9e3a1e9ef584c0fc1caee436115ad8c1" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.599<br><hr>             🛢 Oil Area: 0.67<br>             🧪 Oil Volume: 0.60<br>             🧴 Plastic Density: 0.37<br>             ⏱ Persistence: 0.56<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_1cda8671a5a1b0043978d482af5b8c51.setContent(html_9e3a1e9ef584c0fc1caee436115ad8c1);
+            
+        
+
+        circle_marker_a11027aea7e85980f903d0ad795c5369.bindPopup(popup_1cda8671a5a1b0043978d482af5b8c51)
+        ;
+
+        
+    
+    
+            var circle_marker_195631585644c753f63e84d4a537884b = L.circleMarker(
+                [22.0, 92.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#66cc66", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_08589b302f8631cb5dcd63c3683eace9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c0c8559dee1355304bf9a760433b96e = $(`<div id="html_5c0c8559dee1355304bf9a760433b96e" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#66cc66">                 Low             </span><br>             <b>Severity Index:</b> 0.282<br><hr>             🛢 Oil Area: 0.08<br>             🧪 Oil Volume: 0.10<br>             🧴 Plastic Density: 0.34<br>             ⏱ Persistence: 0.73<br>             🔁 Frequency: 0.75         </div>         </div>`)[0];
+                popup_08589b302f8631cb5dcd63c3683eace9.setContent(html_5c0c8559dee1355304bf9a760433b96e);
+            
+        
+
+        circle_marker_195631585644c753f63e84d4a537884b.bindPopup(popup_08589b302f8631cb5dcd63c3683eace9)
+        ;
+
+        
+    
+    
+            var circle_marker_a2e636798dcd5ad5cf2293bfb005981a = L.circleMarker(
+                [22.0, 96.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff0000", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_c4d618bd1206a051581c14ff267725d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_34d1465345926701a79ec50898f764c1 = $(`<div id="html_34d1465345926701a79ec50898f764c1" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ff0000">                 High             </span><br>             <b>Severity Index:</b> 0.625<br><hr>             🛢 Oil Area: 0.59<br>             🧪 Oil Volume: 0.58<br>             🧴 Plastic Density: 0.54<br>             ⏱ Persistence: 0.66<br>             🔁 Frequency: 1.00         </div>         </div>`)[0];
+                popup_c4d618bd1206a051581c14ff267725d5.setContent(html_34d1465345926701a79ec50898f764c1);
+            
+        
+
+        circle_marker_a2e636798dcd5ad5cf2293bfb005981a.bindPopup(popup_c4d618bd1206a051581c14ff267725d5)
+        ;
+
+        
+    
+    
+            var circle_marker_cddeb47607d74b64ad07c9a8555ab263 = L.circleMarker(
+                [22.0, 100.0],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffff00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_7d3116bfed94c0df4a548c7774d962ef);
+        
+    
+        var popup_f6dba6ce948916c193d9cfbe6aed0dc5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb68057f64ca16511f8cc3a489b06f64 = $(`<div id="html_bb68057f64ca16511f8cc3a489b06f64" style="width: 100.0%; height: 100.0%;">         <div style="font-size:13px">             <b>Region:</b> Bay of Bengal<br>             <b>Year:</b> 2019<br><hr>             <b>Severity:</b>             <span style="color:#ffff00">                 Medium             </span><br>             <b>Severity Index:</b> 0.585<br><hr>             🛢 Oil Area: 0.65<br>             🧪 Oil Volume: 0.65<br>             🧴 Plastic Density: 0.62<br>             ⏱ Persistence: 0.22<br>             🔁 Frequency: 0.50         </div>         </div>`)[0];
+                popup_f6dba6ce948916c193d9cfbe6aed0dc5.setContent(html_bb68057f64ca16511f8cc3a489b06f64);
+            
+        
+
+        circle_marker_cddeb47607d74b64ad07c9a8555ab263.bindPopup(popup_f6dba6ce948916c193d9cfbe6aed0dc5)
+        ;
+
+        
+    
+    
+            feature_group_7d3116bfed94c0df4a548c7774d962ef.addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+        
+    
+            var layer_control_4131d22497141bdbfa60c39141147a7c_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_3e8c7db01192ab6c0eda059b2019a4eb,
+                },
+                overlays :  {
+                    "Overall Pollution Heat" : feature_group_d9fb98c632abdbdb00bf89ac025bd471,
+                    "Oil Spill Area" : feature_group_c02554af5b76e8575fabda6deb00a907,
+                    "Oil Volume" : feature_group_bc46dd0b4e3c989f21535f39daf1813e,
+                    "Plastic Density" : feature_group_8ba9b8b650952f2ae1f1b43caa10a515,
+                    "Persistence" : feature_group_f3d01120c27fa85bf226810998dce64e,
+                    "Spill Frequency" : feature_group_3c2cd666a92aa2b164d7bfefd09195ea,
+                    "Severity Markers" : feature_group_7d3116bfed94c0df4a548c7774d962ef,
+                },
+            };
+            let layer_control_4131d22497141bdbfa60c39141147a7c = L.control.layers(
+                layer_control_4131d22497141bdbfa60c39141147a7c_layers.base_layers,
+                layer_control_4131d22497141bdbfa60c39141147a7c_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_41a68cf605b635cba57f1fab7ae40fcd);
+
+        
+</script>
+</html>
